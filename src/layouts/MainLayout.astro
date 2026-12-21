@@ -6,6 +6,7 @@ import "../styles/global.css";
 import doktorlarData from '../data/doktorlar.json';
 import { klinikler as TUM_KLINIK } from '../yuceler/data/klinikler-tum.js';
 import { SITE, MARKA, SAYFA, baslikYap } from '../data/seo.js';
+import { FIYAT } from '../data/fiyatlar.js';
 
 const { title, description, lang, schema } = Astro.props;
 
@@ -52,11 +53,23 @@ const subeler = TUM_KLINIK.filter((k) => ['silivri', 'catalca'].includes(k.id)).
   parentOrganization: { '@id': SITE },
   availableLanguage: ['tr', 'en', 'de', 'bg']
 }));
+const FIYAT_AD = [
+  ['muayene', 'Muayene, röntgen ve 3D tomografi'], ['medigma', 'Medigma implant (Almanya)'], ['bego', 'Bego implant (Almanya)'],
+  ['medentika', 'Medentika implant (Almanya)'], ['straumann', 'Straumann implant (İsviçre)'], ['allOn4', 'All-on-4 (4 Alman implant + 12 zirkonyum diş)'],
+  ['allOn6', 'All-on-6 tam ağız (12 Alman implant + 24 zirkonyum diş)'], ['hollywood', 'Hollywood Smile (16 Alman zirkonyum)'],
+  ['zirkonyum', 'Zirkonyum kaplama (tek diş)'], ['implantUstuZirkonyum', 'İmplant üstü zirkonyum'], ['lamine', 'Lamine porselen'], ['emax', 'E-max porselen'],
+  ['kanal1', 'Tek kök kanal tedavisi (dolgu dahil)'], ['dolgu', 'Diş dolgusu'], ['cekim', 'Diş çekimi'], ['disTasi', 'Diş taşı temizliği'], ['beyazlatma', 'Diş beyazlatma']
+];
+const fiyatKatalogu = {
+  '@type': 'OfferCatalog', '@id': `${SITE}/#fiyatlar`, name: 'Diş tedavi ve implant fiyat listesi', url: `${SITE}/tr/fiyat-listesi-en-int/`,
+  itemListElement: FIYAT_AD.map(([k, ad]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: ad }, price: String(FIYAT[k]), priceCurrency: 'TRY', seller: { '@id': SITE } }))
+};
 const grafik = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: MARKA, inLanguage: DILLER, publisher: { '@id': SITE } },
     ...subeler,
+    fiyatKatalogu,
     { '@type': 'WebPage', '@id': `${kanonik}#sayfa`, url: kanonik, name: sayfaBasligi, description: metaDescription, inLanguage: currentLang, isPartOf: { '@id': `${SITE}/#website` } },
     ...(schema ? [].concat(schema) : [])
   ]
@@ -181,85 +194,7 @@ const grafik = {
           "name": "Çene Cerrahisi ve 20'lik Diş Çekimi",
           "description": "Uzman Çene Cerrahları tarafından ağrısız ve konforlu bir şekilde gerçekleştirilen gömülü yirmilik diş çekimleri ve kist operasyonları."
         }
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Diş Tedavi ve İmplant Fiyat Listesi",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Medigma İmplant"
-            },
-            "price": "7700",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Alman Bego İmplant"
-            },
-            "price": "9500",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Alman Medentika İmplant"
-            },
-            "price": "14000",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Nobel Biocare İmplant"
-            },
-            "price": "30750",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Straumann İmplant"
-            },
-            "price": "40000",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "All On Four İmplant Tedavisi"
-            },
-            "price": "95000",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Zirkonyum Tek Diş Kaplama"
-            },
-            "price": "6700",
-            "priceCurrency": "TRY"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Muayene, Röngten ve 3D Tomografi"
-            },
-            "price": "0",
-            "priceCurrency": "TRY"
-          }
-        ]
-      }
+      ]
     }
     </script>
 
