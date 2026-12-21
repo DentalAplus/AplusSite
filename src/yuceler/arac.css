@@ -1,0 +1,9 @@
+/* yucelerdis.com araçlarının (randevu sihirbazı, tedavi planı) Aplus renklerine uyarlanması */
+.yuceler-arac{--lacivert:#3a3a3c;--lacivert-k:#006e35;--zemin:#f8fafc;--kart:#fff;--cizgi:#e5e7eb;--yazi:#3a3a3c;--soluk:#5f6672;--wa:#1f9d55;--r-buyuk:2rem;--r:1rem;--gen:1200px;--kenar:16px;--serif:'Satoshi',system-ui,sans-serif;color:var(--yazi)}
+.yuceler-arac .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--cizgi);cursor:pointer;background:#fff;color:var(--yazi)}
+.yuceler-arac .btn-koyu{background:#3a3a3c;border-color:#3a3a3c;color:#fff}
+.yuceler-arac .btn-koyu:hover{background:#006e35;border-color:#006e35}
+.yuceler-arac .rs-bas h2,.yuceler-arac .tp-bolum h2,.yuceler-arac .tp-sayfa h1{font-family:var(--serif);font-weight:800;color:#3a3a3c;letter-spacing:-.01em}
+.yuceler-arac .rs-kartlar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yuceler-arac .tp{--lac:#3a3a3c;--lac-k:#006e35;--yap:#006e35;--yap-a:#e3f3ea}
+.yuceler-arac .tp-bolum{max-width:1480px;margin:0 auto;padding:64px 16px}

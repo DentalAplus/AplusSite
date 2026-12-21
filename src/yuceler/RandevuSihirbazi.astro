@@ -1,0 +1,496 @@
+---
+// Ana sayfa: online randevu → Yüceler ERP "Web Randevu Talepleri" (çağrı merkezi arayıp seçilen gün/saati teyit eder).
+// Her ekranda tek soru (yaşlı hastalar düşünülerek): 1 Klinik (telefonda konumla en yakını söylenir, seçimi hasta yapar)
+// → 2 Tedavi → 3 Hekim (isteğe bağlı) → 4 Gün → 5 Saat → 6 Bilgiler + SMS kodu.
+// Soru üstte; altında seçilen kliniğin bilgileri; en altta duraklı adım hattı (geçilen durağa dokununca geri dönülür).
+import { klinikler, adresMetni, yolTarifi } from './data/klinikler.js';
+import { doktorlar } from './data/doktorlar.js';
+import { ceviri, yol, TARIH_DIL } from './i18n/index.js';
+const { dil = 'tr' } = Astro.props;
+const _ = ceviri(dil);
+
+const hekimler = (await doktorlar(dil)).filter((d) => d.klinikler.length);
+const veri = {
+  klinikler: klinikler.map((k) => ({
+    id: k.id, ad: k.ad, il: k.adres.il, lat: k.konum[0], lng: k.konum[1],
+    adres: adresMetni(k), tel: k.tel, telGoster: k.telGoster, yol: yolTarifi(k), saat: (k.saat || []).map(([g, x]) => [_(g), _(x)])
+  })),
+  hekimler: hekimler.map((d) => ({ id: d.id, ad: d.ad, alt: d.alt || '', foto: d.foto, klinikler: d.klinikler })),
+  dil, tarihDil: TARIH_DIL[dil]
+};
+const tedaviler = ['Muayene / kontrol', 'İmplant', 'All-on-4 / All-on-6', 'Zirkonyum / kaplama', 'Gülüş tasarımı', 'Dolgu', 'Kanal tedavisi', 'Diş çekimi', 'Ortodonti / şeffaf plak', 'Diş beyazlatma', 'Çocuk diş hekimliği', 'Diş eti tedavisi', 'Diğer'];
+const duraklar = ['Klinik', 'Tedavi', 'Hekim', 'Gün', 'Saat', 'Bilgiler'];
+---
+<section class="rs" id="randevu-al" aria-labelledby="rs-bas" data-rs>
+  <div class="rs-ic">
+    <header class="rs-bas">
+      <h2 id="rs-bas">{_('Online randevu oluşturun')}</h2>
+      <p>{_('Kliniğinizi, tedavinizi, gününüzü ve saatinizi seçin; randevunuzu oluşturalım.')}</p>
+    </header>
+
+    <div class="rs-soru">
+      <!-- 1 -->
+      <div class="rs-adim" data-adim="1">
+        <h3>{_('Hangi kliniğimize gelmek istersiniz?')}</h3>
+        <button type="button" class="rs-konum" data-konum hidden>📍 {_('Bana en yakın kliniği bul')}</button>
+        <p class="rs-not" data-konum-not></p>
+        <div class="rs-yakin" data-yakin-kutu hidden>
+          <p data-yakin-yazi></p>
+          <button type="button" class="btn btn-koyu" data-yakin-sec></button>
+          <small>{_('Başka bir kliniğimize gelmek isterseniz aşağıdan seçebilirsiniz.')}</small>
+        </div>
+        <div class="rs-kartlar">
+          {veri.klinikler.map((k) => (
+            <button type="button" class="rs-kart" data-klinik={k.id}><em class="rs-rozet" hidden>📍 {_('En yakın')}</em><b>{k.ad}</b><small>{k.il}</small></button>
+          ))}
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rs-adim" data-adim="2" hidden>
+        <h3>{_('Hangi tedavi için randevu oluşturalım?')}</h3>
+        <div class="rs-cipler rs-tedaviler">
+          {tedaviler.map((t) => <button type="button" class="rs-cip" data-tedavi={t} data-ad={_(t)}>{_(t)}</button>)}
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="rs-adim" data-adim="3" hidden>
+        <h3>{_('Tercih ettiğiniz bir hekim var mı?')}</h3>
+        <div class="rs-hekimler" data-hekim-liste></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="rs-adim" data-adim="4" hidden>
+        <h3>{_('Size hangi gün uygun?')}</h3>
+        <div class="rs-cipler rs-gunler" data-gunler></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="rs-adim" data-adim="5" hidden>
+        <h3>{_('Hangi saatler size uygun?')}</h3>
+        <p class="rs-secilen" data-secilen-gun></p>
+        <div class="rs-cipler rs-saatler">
+          {['Sabah (09:00–12:00)', 'Öğle (12:00–15:00)', 'Akşamüstü (15:00–19:00)', 'Fark etmez'].map((x) => <button type="button" class="rs-cip" data-saat={x} data-ad={_(x)}>{_(x)}</button>)}
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="rs-adim" data-adim="6" hidden>
+        <h3>{_('Online randevu için bilgileriniz')}</h3>
+        <p class="rs-acik">{dil === 'tr' ? 'Lütfen bilgilerinizi eksiksiz girin. Telefonunuza gelecek kodla randevunuzu onaylayın.' : _('Lütfen bilgilerinizi eksiksiz girin. Ekibimiz sizi arayarak ya da WhatsApp\'tan yazarak randevunuzu teyit edecek.')}</p>
+        <form class="rs-form" novalidate data-rs-form>
+          <label>{_('Ad soyad')}<input name="ad" autocomplete="name" maxlength="80" /></label>
+          <label>{_('Cep telefonu')}<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder={dil === 'tr' ? '05xx xxx xx xx' : _('Ülke koduyla, ör. +90 5xx xxx xx xx')} maxlength="20" /></label>
+          <label class="rs-genis">{_('Notunuz (isteğe bağlı)')}<textarea name="not" rows="2" maxlength="500"></textarea></label>
+          <label class="rs-onay rs-genis"><input type="checkbox" name="kvkk" /> <span>{_('Bilgilerimin randevu için işlenmesine ve benimle iletişime geçilmesine onay veriyorum.')} <a href={yol(dil, 'gizlilik-politikasi')} target="_blank">{_('Aydınlatma metni')}</a></span></label>
+          <div class="rs-kod rs-genis" hidden data-kod-alani>
+            <label>{_('SMS ile gelen kod')}<input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder={_('6 haneli kod')} /></label>
+            <button type="button" class="rs-link" data-yeniden hidden>{_('Kodu tekrar gönder')}</button>
+            <button type="button" class="rs-link" data-kodsuz hidden>{_('Kod gelmedi, randevumu kodsuz oluştur')}</button>
+          </div>
+          <p class="rs-mesaj rs-genis" role="status" aria-live="polite" data-mesaj></p>
+          <div class="rs-genis rs-butonlar">
+            <button type="button" class="btn btn-koyu" data-kod-gonder>{_('Onay kodu gönder')}</button>
+            <button type="submit" class="btn btn-koyu" data-gonder hidden>{_('Randevumu oluştur')}</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="rs-adim rs-tamam" data-adim="tamam" hidden>
+        <h3>{_('Randevunuz oluşturuldu')} ✓</h3>
+        <p class="rs-tamam-ozet" data-tamam-ozet></p>
+        <p>{_('Ekibimiz kısa süre içinde sizi arayarak randevu saatinizi teyit edecek.')}</p>
+      </div>
+
+      <button type="button" class="rs-geri" data-geri hidden>← {_('Geri')}</button>
+    </div>
+
+    <aside class="rs-klinik" data-klinik-kart hidden>
+      <div>
+        <span class="rs-klinik-et">{_('Seçtiğiniz klinik')}</span>
+        <b data-kk-ad></b>
+        <p data-kk-adres></p>
+        <p data-kk-saat></p>
+      </div>
+      <div class="rs-klinik-btn">
+        <a class="btn" data-kk-yol target="_blank" rel="noopener">📍 {_('Yol tarifi')}</a>
+        <a class="btn" data-kk-tel>📞 {_('Ara')}</a>
+      </div>
+    </aside>
+
+    <ol class="rs-hat" aria-label={_('Randevu adımları')}>
+      {duraklar.map((d, i) => (
+        <li data-durak={i + 1}><button type="button" disabled><span class="rs-nokta">{i + 1}</span><span class="rs-ad">{_(d)}</span><span class="rs-deger"></span></button></li>
+      ))}
+    </ol>
+  </div>
+  <script type="application/json" data-rs-veri set:html={JSON.stringify(veri)} />
+</section>
+
+<style is:global>
+  .rs [hidden] { display: none !important; }
+  .rs { max-width: var(--gen); margin: clamp(28px, 4vw, 56px) auto; padding: 0 var(--kenar); scroll-margin-top: 90px; }
+  .rs-ic { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r-buyuk); padding: clamp(18px, 3vw, 40px); display: grid; gap: 22px; }
+  .rs-bas h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 40px); color: var(--lacivert); margin: 0 0 6px; }
+  .rs-bas p { color: var(--soluk); line-height: 1.5; margin: 0; }
+  .rs-adim h3 { font-size: clamp(20px, 2vw, 26px); color: var(--yazi); margin: 0 0 14px; }
+  .rs-acik { margin: -6px 0 14px; color: var(--soluk); }
+  .rs-kartlar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .rs-kart { display: grid; gap: 2px; align-content: start; text-align: left; padding: 16px; border: 1px solid var(--cizgi); border-radius: var(--r); background: #fff; cursor: pointer; font: inherit; color: var(--yazi); }
+  .rs-kart b { font-size: 18px; overflow-wrap: anywhere; }
+  .rs-kart small { color: var(--soluk); }
+  @media (hover: hover) { .rs-kart:hover, .rs-cip:hover, .rs-hekim:hover { border-color: var(--lacivert); } }
+  .rs-kart.secili, .rs-cip.secili, .rs-hekim.secili { border-color: var(--lacivert); box-shadow: inset 0 0 0 2px var(--lacivert); }
+  .rs-rozet { justify-self: start; font-style: normal; font-size: 12px; font-weight: 700; color: #9a3412; background: #ffedd5; border-radius: 999px; padding: 2px 8px; margin-bottom: 4px; }
+  .rs-konum { display: inline-flex; margin-bottom: 10px; padding: 12px 16px; border-radius: 999px; border: 0; background: var(--wa); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .rs-not { margin: 0 0 10px; font-size: 14px; color: var(--soluk); }
+  .rs-not:empty { display: none; }
+  .rs-yakin { background: #fff7ed; border: 2px solid #fb923c; border-radius: var(--r); padding: 14px 16px; margin: 0 0 14px; display: grid; gap: 10px; }
+  .rs-yakin p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--yazi); }
+  .rs-yakin b { color: #c2410c; }
+  .rs-yakin .btn { justify-self: start; font-size: 17px; padding: 14px 22px; }
+  .rs-yakin small { color: var(--soluk); font-size: 13.5px; }
+  .rs-cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rs-cip { padding: 12px 16px; border: 1px solid var(--cizgi); border-radius: 999px; background: #fff; font: inherit; font-size: 15px; color: var(--yazi); cursor: pointer; }
+  .rs-cip small { color: var(--soluk); margin-left: 6px; font-size: 13px; }
+  .rs-secilen { margin: -6px 0 14px; color: var(--soluk); }
+  .rs-secilen b { color: var(--yazi); }
+  .rs-secilen button { background: none; border: 0; padding: 0 0 0 6px; color: var(--lacivert); text-decoration: underline; font: inherit; cursor: pointer; }
+  .rs-hekimler { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .rs-hekim { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px; border: 1px solid var(--cizgi); border-radius: var(--r); background: #fff; cursor: pointer; font: inherit; color: var(--yazi); }
+  .rs-hekim img, .rs-hekim .bas-harf { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; background: var(--zemin); display: grid; place-items: center; font-weight: 700; color: var(--lacivert); }
+  .rs-hekim b { display: block; font-size: 15px; line-height: 1.25; }
+  .rs-hekim small { display: block; color: var(--soluk); font-size: 12.5px; line-height: 1.3; margin-top: 2px; }
+  .rs-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; max-width: 760px; }
+  .rs-form label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; color: var(--yazi); }
+  .rs-form input:not([type=checkbox]), .rs-form textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 12px; border: 1px solid var(--cizgi); border-radius: var(--r); width: 100%; box-sizing: border-box; }
+  .rs-genis { grid-column: 1 / -1; }
+  .rs-onay { display: flex !important; gap: 10px !important; align-items: flex-start; font-weight: 400 !important; color: var(--soluk) !important; }
+  .rs-onay input { margin-top: 3px; width: 20px; height: 20px; flex: none; }
+  .rs-onay a { color: var(--lacivert); }
+  .rs-kod { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+  .rs-kod label { min-width: 180px; }
+  .rs-kod input { letter-spacing: .3em; font-size: 20px !important; }
+  .rs-kod input::placeholder { letter-spacing: normal; font-size: 16px; }
+  .rs-link { background: none; border: 0; padding: 6px 0; color: var(--lacivert); text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; }
+  .rs-mesaj { margin: 0; min-height: 1.4em; font-size: 15px; color: var(--soluk); }
+  .rs-mesaj.hata { color: #b42318; }
+  .rs-mesaj.iyi { color: var(--wa); }
+  .rs-butonlar { display: flex; gap: 10px; }
+  .rs-butonlar .btn { font-size: 17px; padding: 14px 24px; }
+  .rs-tamam h3 { color: var(--wa); font-family: var(--serif); font-size: 30px; }
+  .rs-tamam p { color: var(--soluk); font-size: 16px; }
+  .rs-tamam-ozet { color: var(--yazi) !important; font-weight: 600; }
+  .rs-geri { justify-self: start; background: none; border: 0; padding: 10px 0 0; font: inherit; color: var(--soluk); cursor: pointer; display: block; }
+
+  /* Seçilen kliniğin bilgileri */
+  .rs-klinik { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; background: var(--zemin); border-radius: var(--r); padding: 14px 18px; }
+  .rs-klinik-et { display: block; font-size: 13px; font-weight: 700; color: var(--soluk); }
+  .rs-klinik b { font-size: 19px; color: var(--lacivert); }
+  .rs-klinik p { margin: 2px 0 0; color: var(--yazi); font-size: 14.5px; line-height: 1.45; }
+  .rs-klinik-btn { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rs-klinik-btn .btn { background: #fff; border: 1.5px solid var(--lacivert); color: var(--lacivert); padding: 10px 16px; }
+
+  /* Duraklı adım hattı */
+  .rs-hat { list-style: none; margin: 0; padding: 8px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+  .rs-hat::before { content: ''; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 25px; border-top: 3px dotted #c4cdd9; }
+  .rs-hat li { position: relative; min-width: 0; }
+  .rs-hat button { width: 100%; display: grid; justify-items: center; gap: 4px; background: none; border: 0; padding: 0 2px; font: inherit; color: var(--soluk); cursor: default; }
+  .rs-nokta { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: #fff; border: 2px solid #c4cdd9; color: #8a97a8; }
+  .rs-ad { font-size: 13px; font-weight: 700; }
+  .rs-deger { font-size: 12px; color: var(--yazi); text-align: center; line-height: 1.25; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .rs-hat li.gecti .rs-nokta { background: var(--lacivert); border-color: var(--lacivert); color: #fff; }
+  .rs-hat li.gecti button { cursor: pointer; color: var(--lacivert); }
+  .rs-hat li.simdi .rs-nokta { border-color: var(--wa); color: var(--wa); box-shadow: 0 0 0 4px rgba(22, 140, 80, .15); }
+  .rs-hat li.simdi .rs-ad { color: var(--wa); }
+
+  @media (max-width: 980px) { .rs-kartlar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 820px) {
+    .rs-kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rs-kart { padding: 14px; }
+    .rs-kart b { font-size: 16px; }
+    .rs-form { grid-template-columns: 1fr; }
+    .rs-hekimler { grid-template-columns: 1fr; }
+    .rs-cip { min-height: 52px; font-size: 16px; }
+    .rs-tedaviler { display: grid; grid-template-columns: 1fr 1fr; }
+    .rs-tedaviler .rs-cip { border-radius: var(--r); text-align: left; }
+    .rs-gunler { display: grid; grid-template-columns: 1fr 1fr; }
+    .rs-gunler .rs-cip { display: grid; justify-items: start; text-align: left; padding: 10px 14px; border-radius: var(--r); }
+    .rs-gunler .rs-cip small { margin: 0; }
+    .rs-saatler { display: grid; grid-template-columns: 1fr; }
+    .rs-saatler .rs-cip { border-radius: var(--r); text-align: left; padding: 14px 16px; }
+    .rs-yakin .btn, .rs-butonlar .btn { width: 100%; justify-content: center; }
+    .rs-butonlar { flex-direction: column; }
+    .rs-klinik-btn { width: 100%; }
+    .rs-klinik-btn .btn { flex: 1; justify-content: center; white-space: nowrap; }
+    /* Telefonda duraklar sağda, yukarıdan aşağıya (metrobüs hattı gibi); kaydırınca sabit kalır */
+    .rs-ic { grid-template-columns: minmax(0, 1fr) 54px; column-gap: 10px; padding-right: 10px; }
+    .rs-bas { grid-column: 1 / -1; }
+    .rs-soru, .rs-klinik { grid-column: 1; }
+    .rs-hat { grid-column: 2; grid-row: 2 / span 2; align-self: start; position: sticky; top: 96px; grid-template-columns: 1fr; gap: 14px; padding: 4px 0; }
+    .rs-hat::before { left: 50%; right: auto; top: 18px; bottom: 30px; margin-left: -1.5px; border-top: 0; border-left: 3px dotted #c4cdd9; }
+    .rs-hat button { padding: 0; gap: 2px; }
+    .rs-nokta { width: 28px; height: 28px; font-size: 12px; }
+    .rs-ad { font-size: 10.5px; background: var(--kart); position: relative; z-index: 1; padding: 0 1px; }
+    .rs-deger { display: none; }
+    .rs-kartlar { gap: 8px; }
+    .rs-kart { padding: 12px 10px; }
+    .rs-kart b { font-size: 15px; overflow-wrap: normal; }
+    .rs-tedaviler, .rs-gunler { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<script>
+  import { _ } from './i18n/tarayici.js';
+  const API = 'https://dentgoo.app/api/randevu';
+  const GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const UNVAN = /^(Prof\.\s*Dr\.|Doç\.\s*Dr\.|Uzm\.\s*Dt\.|Dr\.\s*Dt\.|Dt\.|Dr\.)\s*/i;
+
+  document.querySelectorAll('[data-rs]').forEach((kok) => {
+    const veri = JSON.parse(kok.querySelector('[data-rs-veri]').textContent);
+    const $ = (q) => kok.querySelector(q);
+    const $$ = (q) => kok.querySelectorAll(q);
+    const s = { adim: 1, klinik: '', tedavi: '', hekim: null, hekimSecildi: false, gun: '', gunAd: '', saat: '' };
+    const gecmis = [];
+    const klinik = () => veri.klinikler.find((k) => k.id === s.klinik);
+    const yabanci = veri.dil !== 'tr';
+    // Ekranda gösterilen gün adı (dile göre); ERP'ye giden değer Türkçe kalır (çağrı merkezi okur)
+    const gunGoster = (d, uz = 'long') => d.toLocaleDateString(veri.tarihDil, { weekday: uz });
+    const ayGoster = (d, uz = 'long') => d.toLocaleDateString(veri.tarihDil, { day: 'numeric', month: uz });
+    const adOf = (sec, deger) => (deger ? ($(`[${sec}="${CSS.escape(deger)}"]`)?.dataset.ad || deger) : '');
+
+    // Durak hattı: geçilenler dolu ✓ (dokununca o adıma dönülür), bulunulan vurgulu, altında seçilen bilgi
+    const degerler = () => [
+      klinik()?.ad || '',
+      adOf('data-tedavi', s.tedavi),
+      s.hekimSecildi ? (s.hekim ? s.hekim.ad.replace(UNVAN, '') : _('Fark etmez')) : '',
+      s.gunAd,
+      s.saat ? adOf('data-saat', s.saat).split(' (')[0] : '',
+      ''
+    ];
+    const hatCiz = () => {
+      const d = degerler();
+      $$('[data-durak]').forEach((li) => {
+        const n = Number(li.dataset.durak);
+        const bitti = s.adim === 'tamam' || n < s.adim;
+        li.classList.toggle('gecti', bitti);
+        li.classList.toggle('simdi', n === s.adim);
+        li.querySelector('button').disabled = !(bitti && s.adim !== 'tamam');
+        li.querySelector('.rs-nokta').textContent = bitti ? '✓' : String(n);
+        li.querySelector('.rs-deger').textContent = bitti ? d[n - 1] : '';
+      });
+    };
+    $$('[data-durak] button').forEach((b) => b.addEventListener('click', () => goster(Number(b.closest('li').dataset.durak))));
+
+    // Seçilen kliniğin adresi, saatleri, yol tarifi ve telefonu
+    const klinikKart = () => {
+      const k = klinik();
+      $('[data-klinik-kart]').hidden = !k;
+      if (!k) return;
+      $('[data-kk-ad]').textContent = k.ad;
+      $('[data-kk-adres]').textContent = k.adres;
+      $('[data-kk-saat]').textContent = (k.saat || []).map((x) => `${x[0]}: ${x[1]}`).join(' · ');
+      $('[data-kk-yol]').href = k.yol;
+      const tel = $('[data-kk-tel]');
+      tel.href = `tel:${k.tel}`;
+      tel.textContent = window.innerWidth < 820 ? `📞 ${_('Ara')}` : `📞 ${k.telGoster}`;
+      tel.dataset.takipKlinik = k.id;
+    };
+
+    const goster = (n, ileri = true) => {
+      if (ileri && s.adim !== n && typeof s.adim === 'number') gecmis.push(s.adim);
+      s.adim = n;
+      $$('[data-adim]').forEach((el) => { el.hidden = el.dataset.adim !== String(n); });
+      $('[data-geri]').hidden = !gecmis.length || n === 'tamam' || n === 1;
+      if (n === 3) hekimCiz();
+      if (n === 4) gunCiz();
+      if (n === 5) {
+        const p = $('[data-secilen-gun]');
+        p.innerHTML = '';
+        const b = document.createElement('b'); b.textContent = s.gunAd;
+        const d = document.createElement('button'); d.type = 'button'; d.textContent = _('değiştir'); d.addEventListener('click', () => goster(4));
+        p.append(`${_('Seçtiğiniz gün')}: `, b, d);
+      }
+      hatCiz();
+      klinikKart();
+      if (window.innerWidth < 820) kok.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    $('[data-geri]').addEventListener('click', () => { if (gecmis.length) goster(gecmis.pop(), false); });
+
+    // 1) Klinik — telefonda konumla en yakını söylenir; seçimi hasta yapar. Bilgisayarda elle seçilir.
+    const telefon = matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024;
+    if (telefon && 'geolocation' in navigator) $('[data-konum]').hidden = false;
+    const klinikSec = (id) => {
+      s.klinik = id;
+      if (s.hekim && !s.hekim.klinikler.some((k) => k.id === id)) { s.hekim = null; s.hekimSecildi = false; }
+      $$('[data-klinik]').forEach((b) => b.classList.toggle('secili', b.dataset.klinik === id));
+      goster(2);
+    };
+    $$('[data-klinik]').forEach((b) => b.addEventListener('click', () => klinikSec(b.dataset.klinik)));
+    $('[data-konum]').addEventListener('click', () => {
+      const not = $('[data-konum-not]');
+      not.textContent = _('Konumunuz alınıyor…');
+      navigator.geolocation.getCurrentPosition((p) => {
+        const r = Math.PI / 180;
+        const km = (k) => { const dLa = (k.lat - p.coords.latitude) * r, dLo = (k.lng - p.coords.longitude) * r; const a = Math.sin(dLa / 2) ** 2 + Math.cos(p.coords.latitude * r) * Math.cos(k.lat * r) * Math.sin(dLo / 2) ** 2; return 12742 * Math.asin(Math.sqrt(a)); };
+        const en = [...veri.klinikler].sort((a, b) => km(a) - km(b))[0];
+        const kap = $('.rs-kartlar');
+        $$('[data-klinik]').forEach((b) => { b.querySelector('.rs-rozet').hidden = b.dataset.klinik !== en.id; });
+        kap.prepend(kap.querySelector(`[data-klinik="${en.id}"]`));
+        not.textContent = '';
+        const yazi = $('[data-yakin-yazi]');
+        yazi.innerHTML = _('Size en yakın kliniğimiz <b></b>, yaklaşık <b></b> uzaklıkta. Lütfen <b></b> kliniğini seçin.');
+        yazi.children[0].textContent = en.ad;
+        yazi.children[1].textContent = `${Math.max(1, Math.round(km(en)))} km`;
+        yazi.children[2].textContent = en.ad;
+        const sec = $('[data-yakin-sec]');
+        sec.textContent = _('{ad} kliniğini seç', { ad: en.ad });
+        sec.onclick = () => klinikSec(en.id);
+        $('[data-yakin-kutu]').hidden = false;
+        $('[data-konum]').hidden = true;
+        document.dispatchEvent(new CustomEvent('takip', { detail: { t: 'yakin', el: $('[data-konum]') } }));
+      }, () => { not.textContent = _('Konum izni verilmedi. Kliniği aşağıdan seçebilirsiniz.'); }, { timeout: 10000, maximumAge: 600000 });
+    });
+
+    // 2) Tedavi
+    $$('[data-tedavi]').forEach((b) => b.addEventListener('click', () => {
+      s.tedavi = b.dataset.tedavi;
+      $$('[data-tedavi]').forEach((x) => x.classList.toggle('secili', x === b));
+      goster(3);
+    }));
+
+    // 3) Hekim
+    const basHarf = (ad) => ad.replace(UNVAN, '').split(/\s+/).slice(0, 2).map((x) => x[0]).join('');
+    const hekimCiz = () => {
+      const liste = veri.hekimler.filter((d) => d.klinikler.some((k) => k.id === s.klinik));
+      const kap = $('[data-hekim-liste]');
+      kap.innerHTML = '';
+      const kart = (d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `rs-hekim${s.hekimSecildi && (d ? s.hekim?.id === d.id : !s.hekim) ? ' secili' : ''}`;
+        if (d) {
+          const gunler = d.klinikler.find((k) => k.id === s.klinik)?.gunler || [];
+          const foto = d.foto ? Object.assign(document.createElement('img'), { src: d.foto, alt: '', loading: 'lazy' }) : Object.assign(document.createElement('span'), { className: 'bas-harf', textContent: basHarf(d.ad) });
+          const yazi = document.createElement('span');
+          yazi.innerHTML = '<b></b><small></small><small></small>';
+          yazi.children[0].textContent = d.ad;
+          yazi.children[1].textContent = d.alt || '';
+          yazi.children[2].textContent = gunler.map((g) => _(g)).join(', ');
+          b.append(foto, yazi);
+        } else {
+          b.innerHTML = `<span class="bas-harf">✓</span><span><b>${_('Fark etmez')}</b><small>${_('Uygun olan hekimimiz')}</small></span>`;
+        }
+        b.addEventListener('click', () => { s.hekim = d; s.hekimSecildi = true; goster(4); });
+        return b;
+      };
+      kap.append(kart(null), ...liste.map(kart));
+    };
+
+    // 4) Gün — önümüzdeki 7 çalışma günü (Pazar kapalı); hekim seçildiyse yalnızca onun o klinikteki günleri
+    const gunCiz = () => {
+      const kap = $('[data-gunler]');
+      kap.innerHTML = '';
+      const izinli = s.hekim ? (s.hekim.klinikler.find((k) => k.id === s.klinik)?.gunler || []) : null;
+      const bugun = new Date();
+      const ekle = (etiket, alt, tam, ad) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `rs-cip${s.gun === tam ? ' secili' : ''}`;
+        b.innerHTML = '<span></span><small></small>';
+        b.children[0].textContent = etiket;
+        b.children[1].textContent = alt;
+        b.addEventListener('click', () => { s.gun = tam; s.gunAd = ad; goster(5); });
+        kap.append(b);
+      };
+      let eklenen = 0;
+      for (let i = 0; i < 21 && eklenen < 7; i += 1) {
+        const d = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + i);
+        if (d.getDay() === 0) continue;
+        if (izinli && izinli.length && !izinli.includes(GUN[d.getDay()])) continue;
+        if (i === 0 && bugun.getHours() >= 17) continue;
+        const etiket = i === 0 ? _('Bugün') : i === 1 ? _('Yarın') : (yabanci ? gunGoster(d) : GUN[d.getDay()]);
+        const tam = `${d.getDate()} ${AY[d.getMonth()]} ${GUN[d.getDay()]}`;
+        const kisa = yabanci ? ayGoster(d, 'short') : `${d.getDate()} ${AY[d.getMonth()].slice(0, 3)}`;
+        const uzun = yabanci ? `${ayGoster(d)}, ${gunGoster(d)}` : tam;
+        ekle(etiket, kisa, tam, i < 2 ? `${etiket}, ${yabanci ? ayGoster(d) : `${d.getDate()} ${AY[d.getMonth()]}`}` : uzun);
+        eklenen += 1;
+      }
+      ekle(_('İlk uygun gün'), '', 'Fark etmez', _('İlk uygun gün'));
+    };
+
+    // 5) Saat
+    $$('[data-saat]').forEach((b) => b.addEventListener('click', () => {
+      s.saat = b.dataset.saat;
+      $$('[data-saat]').forEach((x) => x.classList.toggle('secili', x === b));
+      goster(6);
+    }));
+
+    // 6) Bilgiler + SMS kodu
+    const form = $('[data-rs-form]');
+    const f$ = (q) => form.querySelector(q);
+    const mesaj = (m, tur = '') => { const p = f$('[data-mesaj]'); p.textContent = m; p.className = `rs-mesaj rs-genis ${tur}`; };
+    let zamanlayici;
+    const istek = async (islem, govde) => {
+      const r = await fetch(`${API}?islem=${islem}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(govde) });
+      let b = {};
+      try { b = await r.json(); } catch {}
+      if (!r.ok) throw new Error((yabanci ? '' : b.error) || _('Şu an gönderilemedi, lütfen kliniği arayın.'));
+      return b;
+    };
+    const alanlar = () => { const d = new FormData(form); return { ad: String(d.get('ad') || '').trim(), tel: String(d.get('tel') || '').trim(), not: String(d.get('not') || ''), kvkk: Boolean(d.get('kvkk')), kod: String(d.get('kod') || '').trim() }; };
+    const trCep = (t) => /^(90|0)?5\d{9}$/.test(t.replace(/\D/g, '').replace(/^0090/, '90'));
+    const yabanciTel = (t) => /^\+?\d[\d\s()-]{7,18}$/.test(t.trim()) && t.replace(/\D/g, '').length >= 9;
+    const kontrol = (a) => {
+      if (a.ad.length < 3) return _('Lütfen adınızı ve soyadınızı yazın.');
+      if (yabanci ? !(trCep(a.tel) || yabanciTel(a.tel)) : !trCep(a.tel)) return yabanci ? _('Lütfen telefon numaranızı ülke koduyla yazın (ör. +359 …).') : 'Lütfen 05 ile başlayan cep telefonu numaranızı yazın.';
+      if (!a.kvkk) return _('Devam etmek için onay kutusunu işaretleyin.');
+      return '';
+    };
+    const kodGonder = async () => {
+      const a = alanlar(); const h = kontrol(a); if (h) return mesaj(h, 'hata');
+      // Yurt dışı numaraya SMS kodu gitmez: talep doğrudan alınır, ekibimiz arayarak / WhatsApp'tan teyit eder
+      if (!trCep(a.tel)) return gonder(true);
+      const btn = f$('[data-kod-gonder]'); btn.disabled = true; mesaj(_('Onay kodu gönderiliyor…'));
+      try {
+        await istek('kod', { tel: a.tel });
+        f$('[data-kod-alani]').hidden = false; btn.hidden = true; f$('[data-gonder]').hidden = false; f$('[name=kod]').focus();
+        mesaj(_('Telefonunuza 6 haneli bir kod gönderdik. Kodu yazıp "Randevumu oluştur"a basın.'), 'iyi');
+        clearTimeout(zamanlayici);
+        zamanlayici = setTimeout(() => { f$('[data-kodsuz]').hidden = false; f$('[data-yeniden]').hidden = false; }, 30000);
+      } catch (e) {
+        mesaj(e.message, 'hata'); f$('[data-kod-alani]').hidden = false; f$('[data-kodsuz]').hidden = false;
+      } finally { btn.disabled = false; }
+    };
+    const gonder = async (kodsuz) => {
+      const a = alanlar(); const h = kontrol(a); if (h) return mesaj(h, 'hata');
+      if (!kodsuz && !/^\d{6}$/.test(a.kod)) return mesaj(_('Lütfen SMS ile gelen 6 haneli kodu yazın.'), 'hata');
+      let k = {}; try { k = JSON.parse(localStorage.getItem('ykaynak') || 'null') || {}; } catch {}
+      mesaj(_('Randevunuz oluşturuluyor…'));
+      try {
+        await istek('talep', {
+          ad: a.ad, tel: a.tel, kvkk: a.kvkk, kod: kodsuz ? '' : a.kod, not: yabanci ? `[${veri.dil.toUpperCase()}] ${a.not}`.trim() : a.not, dil: veri.dil,
+          klinik: s.klinik, tedavi: s.tedavi, hekim: s.hekim ? s.hekim.ad : '',
+          gun: s.gun === 'Fark etmez' ? `İlk uygun gün · ${s.saat}` : `${s.gun} · ${s.saat}`,
+          s: k.s || '', c: k.c || '', w: 'aplus'
+        });
+        clearTimeout(zamanlayici);
+        document.dispatchEvent(new CustomEvent('takip', { detail: { t: 'form', el: form } }));
+        const d = degerler();
+        $('[data-tamam-ozet]').textContent = [d[0], d[1], s.hekim ? s.hekim.ad : _('Hekim: fark etmez'), d[3], adOf('data-saat', s.saat)].filter(Boolean).join(' · ');
+        goster('tamam');
+      } catch (e) { mesaj(e.message, 'hata'); }
+    };
+    f$('[data-kod-gonder]').addEventListener('click', kodGonder);
+    f$('[data-yeniden]').addEventListener('click', kodGonder);
+    f$('[data-kodsuz]').addEventListener('click', () => gonder(true));
+    form.addEventListener('submit', (e) => { e.preventDefault(); gonder(false); });
+
+    // Bağlantıyla seçili klinik: ?klinik=silivri#randevu-al
+    const q = new URLSearchParams(location.search).get('klinik');
+    if (q && veri.klinikler.some((k) => k.id === q)) klinikSec(q);
+    else hatCiz();
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+// yucelerdis.com'daki tedavi planı aracı (plan ERP'ye gider, fiyatlı plan hastanın WhatsApp'ına gönderilir; kaynak: aplus)
+import TedaviPlani from './TedaviPlani.astro';
+import { ceviri, istemciSozlugu } from './i18n/index.js';
+import './arac.css';
+const { dil = 'tr', sayfa = false } = Astro.props;
+const _ = ceviri(dil);
+const sz = istemciSozlugu(dil);
+const Bas = sayfa ? 'h1' : 'h2';
+---
+{sz && <script is:inline set:html={`window.__SZ=Object.assign(window.__SZ||{},${JSON.stringify(sz)});`} />}
+<div class="yuceler-arac bg-white border-t border-gray-100">
+  <section class="tp-bolum" id="tedavi-plani" style={sayfa ? 'padding-top:120px' : undefined}>
+    <Bas class="text-3xl md:text-4xl font-extrabold text-klinik-koyu mb-3">{_('Tedavi planınızı oluşturun')}</Bas>
+    <p class="tp-giris">{_('Dişlerinize dokunarak ihtiyacınız olan tedavileri seçin. Planınızı size özel olarak gönderelim.')}</p>
+    <TedaviPlani dil={dil} />
+  </section>
+</div>
