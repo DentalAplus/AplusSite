@@ -2,7 +2,7 @@
   {
     "id": "adnan-ege-koseler",
     "isim": "Uzm. Dt. Adnan Ege Köseler",
-    "resim": "/images/adnan-ege-koseler.webp",
+    "resim": "/images/doktorlar/adnan-ege-koseler.jpg",
     "klinikler": [
       "silivri"
     ],
@@ -43,7 +43,7 @@
   {
     "id": "masum-demirtas",
     "isim": "Uzm. Dt. Masum Demirtaş",
-    "resim": "/images/doktor-placeholder.webp",
+    "resim": "/images/doktorlar/masum-demirtas.jpg",
     "klinikler": [
       "silivri"
     ],
@@ -93,7 +93,7 @@
   {
     "id": "ugur-alpar",
     "isim": "Uzm. Dt. Uğur Alpar",
-    "resim": "/images/ugur-alpar.webp",
+    "resim": "/images/doktorlar/ugur-alpar.jpg",
     "klinikler": [
       "silivri"
     ],
@@ -140,7 +140,7 @@
   {
     "id": "bedirhan-dokulmez",
     "isim": "Dr. Dt. Bedirhan Dökülmez",
-    "resim": "/images/bedirhan-dokulmez.webp",
+    "resim": "/images/doktorlar/bedirhan-dokulmez.jpg",
     "klinikler": [
       "silivri"
     ],
@@ -193,7 +193,7 @@
   {
     "id": "busra-kayaoglu",
     "isim": "Dr. Dt. Büşra Kayaoğlu",
-    "resim": "/images/doktor-placeholder.webp",
+    "resim": "/images/doktorlar/busra-kayaoglu.jpg",
     "klinikler": [
       "catalca"
     ],
@@ -242,7 +242,7 @@
   {
     "id": "ezgi-yazar",
     "isim": "Dr. Dt. Ezgi Yazar",
-    "resim": "/images/doktor-placeholder.webp",
+    "resim": "/images/doktorlar/ezgi-yazar.jpg",
     "klinikler": [
       "catalca"
     ],
@@ -292,7 +292,7 @@
   {
     "id": "zeynep-karaca",
     "isim": "Dr. Dt. Zeynep Karaca",
-    "resim": "/images/doktor-placeholder.webp",
+    "resim": "/images/doktorlar/zeynep-karaca.jpg",
     "klinikler": [
       "catalca"
     ],
@@ -341,7 +341,7 @@
   {
     "id": "ahmet-firat-cokyasa",
     "isim": "Dt. Ahmet Fırat Çokyaşa",
-    "resim": "/images/ahmet-firat-cokyasa.webp",
+    "resim": "/images/doktorlar/ahmet-firat-cokyasa.jpg",
     "klinikler": [
       "silivri"
     ],
@@ -395,7 +395,7 @@
   {
     "id": "begum-sanli",
     "isim": "Dt. Begüm Şanlı",
-    "resim": "/images/doktor-placeholder.webp",
+    "resim": "/images/doktorlar/begum-sanli.jpg",
     "klinikler": [
       "catalca"
     ],
@@ -444,7 +444,7 @@
   {
     "id": "meltem-ileri-bekcioglu",
     "isim": "Dt. Meltem İleri Bekçioğlu",
-    "resim": "/images/meltem-ileri-bekcioglu.webp",
+    "resim": "/images/doktorlar/meltem-ileri-bekcioglu.jpg",
     "klinikler": [
       "catalca"
     ],
@@ -502,7 +502,7 @@
   {
     "id": "yasar-ozyurt",
     "isim": "Dt. Yaşar Özyurt",
-    "resim": "/images/yasar-ozyurt.webp",
+    "resim": "/images/doktorlar/yasar-ozyurt.jpg",
     "klinikler": [
       "silivri"
     ],
@@ -544,7 +544,7 @@
   {
     "id": "yusuf-enes-celik",
     "isim": "Dt. Yusuf Enes Çelik",
-    "resim": "/images/yusuf-enes-celik.webp",
+    "resim": "/images/doktorlar/yusuf-enes-celik.jpg",
     "klinikler": [
       "catalca"
     ],
