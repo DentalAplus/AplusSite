@@ -14,6 +14,41 @@
       "source": "/index.php/(.*)",
       "destination": "/tr",
       "permanent": true
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/mehmet-aksan",
+      "destination": "/:dil",
+      "permanent": false
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/furkan-akagunduz",
+      "destination": "/:dil",
+      "permanent": false
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/ahmet-emin-kirtas",
+      "destination": "/:dil",
+      "permanent": false
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/ecem-salmaz",
+      "destination": "/:dil",
+      "permanent": false
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/asli-baskan-onal",
+      "destination": "/:dil",
+      "permanent": false
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/mert-cobanoglu",
+      "destination": "/:dil",
+      "permanent": false
+    },
+    {
+      "source": "/:dil(tr|en|de|bg)/doktorlar/ilyas-mert-yalcin",
+      "destination": "/:dil",
+      "permanent": false
     }
   ]
 }
