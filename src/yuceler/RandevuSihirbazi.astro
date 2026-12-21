@@ -6,7 +6,8 @@
 import { klinikler, adresMetni, yolTarifi } from './data/klinikler.js';
 import { doktorlar } from './data/doktorlar.js';
 import { ceviri, yol, TARIH_DIL } from './i18n/index.js';
-const { dil = 'tr' } = Astro.props;
+const { dil = 'tr', sayfa = false } = Astro.props;
+const Bas = sayfa ? 'h1' : 'h2';
 const _ = ceviri(dil);
 
 const hekimler = (await doktorlar(dil)).filter((d) => d.klinikler.length);
@@ -24,7 +25,7 @@ const duraklar = ['Klinik', 'Tedavi', 'Hekim', 'Gün', 'Saat', 'Bilgiler'];
 <section class="rs" id="randevu-al" aria-labelledby="rs-bas" data-rs>
   <div class="rs-ic">
     <header class="rs-bas">
-      <h2 id="rs-bas">{_('Online randevu oluşturun')}</h2>
+      <Bas id="rs-bas">{_('Online randevu oluşturun')}</Bas>
       <p>{_('Kliniğinizi, tedavinizi, gününüzü ve saatinizi seçin; randevunuzu oluşturalım.')}</p>
     </header>
 
@@ -114,8 +115,8 @@ const duraklar = ['Klinik', 'Tedavi', 'Hekim', 'Gün', 'Saat', 'Bilgiler'];
         <p data-kk-saat></p>
       </div>
       <div class="rs-klinik-btn">
-        <a class="btn" data-kk-yol target="_blank" rel="noopener">📍 {_('Yol tarifi')}</a>
-        <a class="btn" data-kk-tel>📞 {_('Ara')}</a>
+        <a class="btn" data-kk-yol href={veri.klinikler[0].yol} target="_blank" rel="noopener">📍 {_('Yol tarifi')}</a>
+        <a class="btn" data-kk-tel href={`tel:${veri.klinikler[0].tel}`}>📞 {_('Ara')}</a>
       </div>
     </aside>
 
@@ -132,7 +133,7 @@ const duraklar = ['Klinik', 'Tedavi', 'Hekim', 'Gün', 'Saat', 'Bilgiler'];
   .rs [hidden] { display: none !important; }
   .rs { max-width: var(--gen); margin: clamp(28px, 4vw, 56px) auto; padding: 0 var(--kenar); scroll-margin-top: 90px; }
   .rs-ic { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r-buyuk); padding: clamp(18px, 3vw, 40px); display: grid; gap: 22px; }
-  .rs-bas h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 40px); color: var(--lacivert); margin: 0 0 6px; }
+  .rs-bas h2, .rs-bas h1 { font-family: var(--serif); font-size: clamp(26px, 3vw, 40px); color: var(--lacivert); margin: 0 0 6px; }
   .rs-bas p { color: var(--soluk); line-height: 1.5; margin: 0; }
   .rs-adim h3 { font-size: clamp(20px, 2vw, 26px); color: var(--yazi); margin: 0 0 14px; }
   .rs-acik { margin: -6px 0 14px; color: var(--soluk); }

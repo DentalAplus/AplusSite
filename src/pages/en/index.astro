@@ -59,7 +59,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
             <p class="text-base md:text-lg text-gray-200 mb-8 max-w-lg leading-relaxed">
                 Achieve your dream smile with the light translucency and durability of Zirconium. Personalized restorations with digital design technology.
             </p>
-            <a href={`/${currentLang}/treatments/zirconium-crowns`} class="inline-block bg-klinik-turuncu text-white font-bold py-4 px-8 rounded-full shadow-xl hover:bg-orange-600 transition-all text-base">
+            <a href={`/${currentLang}/tedaviler/zirkonyum-disler`} class="inline-block bg-klinik-turuncu text-white font-bold py-4 px-8 rounded-full shadow-xl hover:bg-orange-600 transition-all text-base">
                 {t.review}
             </a>
         </div>
@@ -67,8 +67,8 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
     </div>
 
     <div class="absolute bottom-10 left-6 z-30 flex gap-2">
-        <button class="w-10 h-1 rounded-full bg-white transition-all" id="dot-1"></button>
-        <button class="w-10 h-1 rounded-full bg-white/30 transition-all" id="dot-2"></button>
+        <button class="w-10 h-1 rounded-full bg-white transition-all" id="dot-1" aria-label="Slide 1"></button>
+        <button class="w-10 h-1 rounded-full bg-white/30 transition-all" id="dot-2" aria-label="Slide 2"></button>
     </div>
   </section>
 
@@ -165,7 +165,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <a href={`/${currentLang}/treatments/implants`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
+        <a href={`/${currentLang}/tedaviler/implantlar`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
           <div class="w-16 h-16 bg-klinik-yesil/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 p-2">
             <img src="/icons/implant.svg" alt="Implant" class="w-full h-full object-contain" />
           </div>
@@ -175,7 +175,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
           <div class="absolute bottom-0 left-0 w-full h-1 bg-klinik-yesil transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
         </a>
 
-        <a href={`/${currentLang}/treatments/smile-design`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
+        <a href={`/${currentLang}/tedaviler/gulus-tasarimi`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
           <div class="w-16 h-16 bg-klinik-yesil/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 p-2">
             <img src="/icons/gulus.svg" alt="Smile" class="w-full h-full object-contain" />
           </div>
@@ -185,7 +185,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
           <div class="absolute bottom-0 left-0 w-full h-1 bg-klinik-yesil transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
         </a>
 
-        <a href={`/${currentLang}/treatments/zirconium-crowns`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
+        <a href={`/${currentLang}/tedaviler/zirkonyum-disler`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
           <div class="w-16 h-16 bg-klinik-yesil/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 p-2">
             <img src="/icons/zirkonyum.svg" alt="Zirconium" class="w-full h-full object-contain" />
           </div>
@@ -195,7 +195,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
           <div class="absolute bottom-0 left-0 w-full h-1 bg-klinik-yesil transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
         </a>
 
-        <a href={`/${currentLang}/treatments/aesthetic-dentistry`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
+        <a href={`/${currentLang}/tedaviler/estetik-dis-hekimligi`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
           <div class="w-16 h-16 bg-klinik-yesil/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 p-2">
             <img src="/icons/estetik.svg" alt="Aesthetic" class="w-full h-full object-contain" />
           </div>
@@ -205,7 +205,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
           <div class="absolute bottom-0 left-0 w-full h-1 bg-klinik-yesil transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
         </a>
 
-        <a href={`/${currentLang}/treatments/orthodontics`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
+        <a href={`/${currentLang}/tedaviler/ortodonti`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
           <div class="w-16 h-16 bg-klinik-yesil/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 p-2">
             <img src="/icons/ortodonti.svg" alt="Orthodontics" class="w-full h-full object-contain" />
           </div>
@@ -215,7 +215,7 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
           <div class="absolute bottom-0 left-0 w-full h-1 bg-klinik-yesil transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
         </a>
 
-        <a href={`/${currentLang}/treatments/oral-surgery`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
+        <a href={`/${currentLang}/tedaviler/cene-cerrahisi`} class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 flex flex-col h-full relative overflow-hidden text-left">
           <div class="w-16 h-16 bg-klinik-yesil/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 p-2">
             <img src="/icons/cerrahi.svg" alt="Surgery" class="w-full h-full object-contain" />
           </div>
@@ -273,10 +273,10 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
         ))}
       </div>
       <div class="flex justify-center gap-4 mt-8 relative z-10">
-        <button id="slideLeftBtn" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-500 hover:bg-klinik-yesil hover:border-klinik-yesil hover:text-white transition-all shadow-md bg-white">
+        <button id="slideLeftBtn" aria-label="Previous" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-500 hover:bg-klinik-yesil hover:border-klinik-yesil hover:text-white transition-all shadow-md bg-white">
           <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
         </button>
-        <button id="slideRightBtn" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-500 hover:bg-klinik-yesil hover:border-klinik-yesil hover:text-white transition-all shadow-md bg-white">
+        <button id="slideRightBtn" aria-label="Next" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-500 hover:bg-klinik-yesil hover:border-klinik-yesil hover:text-white transition-all shadow-md bg-white">
           <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
         </button>
       </div>
