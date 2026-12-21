@@ -1,4 +1,5 @@
 ---
+import RandevuFormu from '../../../components/RandevuFormu.astro';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import UygulayanDoktorlar from '../../../components/UygulayanDoktorlar.astro';
 
@@ -67,34 +68,7 @@ const pageDescription = "We are at your service in our modern dental clinic in S
           <p class="text-gray-600 mb-8">You can fill out the form below to make an appointment, ask for price information, or get information about our treatments. Our expert patient consultants will get back to you as soon as possible.</p>
           
           <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-            <form id="silivriContactForm" class="space-y-5">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
-                  <input type="text" placeholder="Full Name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white" />
-                </div>
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
-                  <input type="tel" placeholder="+90 XXX XXX XX XX" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white" />
-                </div>
-              </div>
-              
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">E-Mail Address (Optional)</label>
-                <input type="email" placeholder="example@mail.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Your Message / Complaint</label>
-                <textarea rows="4" placeholder="How can we help you?" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white resize-none"></textarea>
-              </div>
-
-              <button type="submit" class="w-full bg-klinik-koyu text-white font-bold py-4 rounded-xl hover:bg-klinik-yesil transition-colors flex justify-center items-center gap-2">
-                Send Message
-                <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>
-              </button>
-              <p class="text-xs text-gray-400 text-center mt-2">Your personal data is protected within the scope of GDPR (KVKK).</p>
-            </form>
+            <RandevuFormu lang="en" klinik="silivri" />
           </div>
         </div>
 
