@@ -38,10 +38,10 @@ const menu = [
       <div class="grid sm:grid-cols-2 gap-3">
         {KL.map((k) => (
           <div class="rounded-2xl bg-white/5 p-4 text-sm leading-relaxed flex flex-col gap-1">
-            <a href={`/${dil}/klinikler/${k.id}`} class="text-white font-bold text-base hover:text-klinik-turuncu">{t.klinikAd[k.id]}</a>
+            <a href={`/${dil}/klinikler/${k.id}`} class="text-white font-bold text-base hover:text-[#f7b48f]">{t.klinikAd[k.id]}</a>
             <address class="not-italic">{adresMetni(k)}</address>
             <a href={`tel:${k.tel}`} class="hover:text-white">{k.telGoster}</a>
-            <a href={haritaLinki(k)} target="_blank" rel="noopener" class="text-klinik-turuncu hover:underline">{t.harita}</a>
+            <a href={haritaLinki(k)} target="_blank" rel="noopener" class="text-[#f7b48f] hover:underline">{t.harita}</a>
           </div>
         ))}
       </div>
@@ -54,11 +54,11 @@ const menu = [
     </nav>
   </div>
   <section class="container mx-auto max-w-6xl mt-10 pt-8 border-t border-white/10" aria-labelledby="yasal-bas">
-    <h2 id="yasal-bas" class="text-klinik-turuncu font-bold text-base mb-2">{t.yasalBas}</h2>
+    <h2 id="yasal-bas" class="text-[#f7b48f] font-bold text-base mb-2">{t.yasalBas}</h2>
     <p class="text-sm leading-relaxed max-w-4xl">{t.yasal}</p>
-    <p class="mt-3 text-xs flex flex-wrap gap-x-6 gap-y-1"><span>{t.guncel}: <b class="text-white">{GUNCELLEME}</b></span><span>{t.editor}: <a href="mailto:bilgi@dentalimplanttrakya.com" class="text-klinik-turuncu hover:underline">bilgi@dentalimplanttrakya.com</a></span><span>{t.cagri}: <a href="tel:+902124000013" class="text-klinik-turuncu">+90 212 400 00 13</a></span></p>
+    <p class="mt-3 text-xs flex flex-wrap gap-x-6 gap-y-1"><span>{t.guncel}: <b class="text-white">{GUNCELLEME}</b></span><span>{t.editor}: <a href="mailto:bilgi@dentalimplanttrakya.com" class="text-[#f7b48f] underline">bilgi@dentalimplanttrakya.com</a></span><span>{t.cagri}: <a href="tel:+902124000013" class="text-[#f7b48f] underline">+90 212 400 00 13</a></span></p>
   </section>
-  <p class="container mx-auto max-w-6xl mt-8 text-xs flex flex-wrap gap-x-6 gap-y-2 text-gray-400">
+  <p class="container mx-auto max-w-6xl mt-8 text-xs flex flex-wrap gap-x-6 gap-y-2 text-gray-300">
     <span>© {new Date().getFullYear()} Dental Implant Clinic A Plus</span>
     <a href={`/${dil}/hakkimizda`} class="hover:text-white">{t.hakkimizda}</a>
     <a href={`/${dil}/kvkk`} class="hover:text-white">KVKK</a>

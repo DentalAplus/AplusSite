@@ -861,6 +861,7 @@ document.querySelectorAll('[data-ciz]').forEach((e) => { e.innerHTML = ceneCizim
 
 // Başlangıç
 araclariCiz(); ciz();
+document.getElementById("tedavi-plani-arac")?.classList.add("hazir"); // betik çizdi: aşağıdaki bölümler artık görünür (kayma sayılmasın)
 
 // Menüden gelince mobil menüyü kapat
 document.querySelectorAll('.mobil-panel a[href$="#tedavi-plani"]').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));

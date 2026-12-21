@@ -3,10 +3,10 @@
 import RandevuSihirbazi from './RandevuSihirbazi.astro';
 import { istemciSozlugu } from './i18n/index.js';
 import './arac.css';
-const { dil = 'tr' } = Astro.props;
+const { dil = 'tr', sayfa = false } = Astro.props;
 const sz = istemciSozlugu(dil);
 ---
 {sz && <script is:inline set:html={`window.__SZ=Object.assign(window.__SZ||{},${JSON.stringify(sz)});`} />}
 <div class="yuceler-arac bg-[#F8FAFC] py-4">
-  <RandevuSihirbazi dil={dil} />
+  <RandevuSihirbazi dil={dil} sayfa={sayfa} />
 </div>
