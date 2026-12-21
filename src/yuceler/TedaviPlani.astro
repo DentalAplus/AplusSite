@@ -1,0 +1,939 @@
+---
+// Tedavi planı: etkileşimli diş şeması (mevcut durum + tedavi seçimi).
+// Fiyatlar burada YOK: hasta formu doldurup SMS koduyla onaylayınca plan Yüceler ERP'ye gider, fiyatı ERP hesaplar
+// ve hastaya özel bağlantı (dentgoo.app/plan/...) WhatsApp'tan (yoksa SMS'ten) gönderilir.
+import { klinikler } from './data/klinikler.js';
+import { ceviri, yol } from './i18n/index.js';
+const { dil = 'tr' } = Astro.props;
+const _ = ceviri(dil);
+---
+<div class="tp" id="tedavi-plani-arac" data-dil={dil}>
+<ol class="tp-adimlar" aria-label={_('Nasıl çalışır')}>
+  <li><span>1</span>{_('Dişlerinizi işaretleyin')}</li>
+  <li><span>2</span>{_('Tedaviyi seçin')}</li>
+  <li class="son"><span>3</span>{_("Ücretli planınız WhatsApp'ınıza gelsin")}</li>
+</ol>
+<div class="sayfa">
+  <aside class="sol">
+    <div class="panel">
+      <div class="mod" role="group" aria-label={_('Mod')}>
+        <button type="button" data-mod="durum" aria-pressed="false"><span class="adim-no">1</span>{_('Dişlerimin durumu')}</button>
+        <button type="button" data-mod="tedavi" aria-pressed="true"><span class="adim-no">2</span>{_('İstediğim tedavi')}</button>
+      </div>
+      <p class="yonerge" id="tp-yonerge"></p>
+      <h2 id="tp-arac-bas" class="gizli-bas">{_('İşlemler')}</h2>
+      <div class="araclar" id="tp-araclar" role="group" aria-labelledby="tp-arac-bas"></div>
+      <div class="impl-sec" id="tp-implSec"></div>
+      <div class="alt-sec" id="tp-altSec" hidden></div>
+      <div class="kopru-not" id="tp-kopruNot">{_('Köprü: başlangıç ve bitiş dişine dokunun. Aradaki dişler köprünün gövdesi olur.')}</div>
+      <div class="cene" id="tp-ceneBolum">
+        <h2>{_('Dişlerin tamamı eksikse')}</h2>
+        <div class="cene-kartlar">
+          <div class="cene-kart"><span class="cene-ciz" data-ciz="allon4"></span><div class="cene-yazi"><b>All-on-4</b><small>{_('4 implant üzerine sabit, çıkmayan diş')}</small></div>
+            <div class="cene-sec"><button type="button" data-allon="ust-4">{_('Üst çene')}</button><button type="button" data-allon="alt-4">{_('Alt çene')}</button></div></div>
+          <div class="cene-kart"><span class="cene-ciz" data-ciz="allon6"></span><div class="cene-yazi"><b>All-on-6</b><small>{_('6 implant üzerine sabit, daha güçlü tutunma')}</small></div>
+            <div class="cene-sec"><button type="button" data-allon="ust-6">{_('Üst çene')}</button><button type="button" data-allon="alt-6">{_('Alt çene')}</button></div></div>
+          <div class="cene-kart"><span class="cene-ciz" data-ciz="protez"></span><div class="cene-yazi"><b>{_('Tam protez')}</b><small>{_('Damaklı, takılıp çıkarılan diş seti (implantsız)')}</small></div>
+            <div class="cene-sec"><button type="button" data-protez="ust">{_('Üst çene')}</button><button type="button" data-protez="alt">{_('Alt çene')}</button></div></div>
+        </div>
+        <h2 class="agiz-bas">{_('Tüm ağız')}</h2>
+        <div class="agiz-sec">
+          <button type="button" data-agiz="dtt"><b>{_('Diş taşı temizliği')}</b><small>{_('Tam ağız, ultrasonik (detertraj)')}</small></button>
+          <button type="button" data-agiz="beyaz_dtt"><b>{_('Beyazlatma + diş taşı temizliği')}</b><small>{_('Kombine paket')}</small></button>
+        </div>
+      </div>
+      <p class="ipucu">{_('İpucu: Aynı dişe tekrar dokunmak işareti kaldırır. Parmağınızı basılı tutup kaydırarak birden çok dişi seçebilirsiniz.')}</p>
+    </div>
+  </aside>
+
+  <section class="orta">
+    
+    
+    <div class="sema-yapiskan">
+      <button type="button" class="secili-islem" id="tp-seciliIslem" aria-live="polite"></button>
+      <div class="sema-kart"><svg id="tp-sema" viewBox="0 0 780 372" role="img" aria-label={_('Diş şeması')}></svg></div>
+      <div class="m-alt" id="tp-mAlt"></div>
+      <p class="m-not" id="tp-mNot"></p>
+      <div class="legend" id="tp-legend"></div>
+    </div>
+  </section>
+
+  <aside class="sag">
+    <div class="panel">
+      <h2>{_('Bulgular')}</h2>
+      <div id="tp-bulgular" class="bulgu-liste"></div>
+    </div>
+    <div class="panel">
+      <h2>{_('Önerilen tedaviler')}</h2>
+      <div id="tp-plan"></div>
+      <p class="fiyat-not">{_('Kesin tedavi planı ve ücret, muayene ve 3D tomografi sonrası hekiminizle birlikte belirlenir.')}</p>
+      <div class="alt-tus"><button type="button" id="tp-geri">{_('Geri al')}</button><button type="button" id="tp-temizle">{_('Temizle')}</button></div>
+      <p class="ucret-bilgi"><span aria-hidden="true">🔒</span><span><b>{_("Ücret bilgisi WhatsApp'ınıza gelir.")}</b> {dil === 'tr' ? "Planınızın ücretlerini sitede göstermiyoruz. Numaranızı doğruladığınızda kişisel planınız PDF olarak WhatsApp'ınıza gönderilir. 1 dakika sürer." : _("Planınızın ücretlerini sitede göstermiyoruz. Kişisel planınız WhatsApp'ınıza gönderilir; ekibimiz ayrıca sizinle iletişime geçer.")}</span></p>
+      <button type="button" class="gonder" id="tp-gonder" data-takip="plan">{_("Ücretli planımı WhatsApp'ıma gönder")}</button>
+      <p class="gonder-not" id="tp-gonderNot" hidden></p>
+      <form class="tp-form" id="tp-form" novalidate hidden>
+        <p class="tp-form-bas">{_("Planınız WhatsApp'ınıza gelsin")}</p>
+        <label>{_('Hangi kliniğimiz?')}
+          <select name="klinik">
+            <option value="">{_('Seçin')}</option>
+            {klinikler.map((k) => <option value={k.id}>{k.ad}</option>)}
+          </select>
+        </label>
+        <label>{_('Ad soyad')}<input name="ad" autocomplete="name" maxlength="80" /></label>
+        <label>{_('Cep telefonu')}<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder={dil === 'tr' ? '05xx xxx xx xx' : _('Ülke koduyla, ör. +90 5xx xxx xx xx')} maxlength="20" /></label>
+        <label class="tp-onay"><input type="checkbox" name="kvkk" /> <span>{_('Bilgilerimin tedavi planı için işlenmesine ve benimle iletişime geçilmesine onay veriyorum.')} <a href={yol(dil, 'gizlilik-politikasi')} target="_blank">{_('Aydınlatma metni')}</a></span></label>
+        <div class="tp-kod" id="tp-kodAlani" hidden>
+          <label>{_('SMS ile gelen kod')}<input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder={_('6 haneli kod')} /></label>
+          <button type="button" class="tp-link" id="tp-yeniden" hidden>{_('Kodu tekrar gönder')}</button>
+        </div>
+        <label class="tp-tuzak" aria-hidden="true">Web sitesi<input name="web" tabindex="-1" autocomplete="off" /></label>
+        <p class="tp-mesaj" id="tp-mesaj" role="status" aria-live="polite"></p>
+        <button type="button" class="gonder" id="tp-kodGonder">{dil === 'tr' ? 'Onay kodu gönder' : _('Devam')}</button>
+        <button type="submit" class="gonder" id="tp-planGonder" hidden>{_('Planımı gönder')}</button>
+      </form>
+      <div class="tp-tamam" id="tp-tamam" hidden></div>
+    </div>
+  </aside>
+</div>
+<div class="ipucu-kutu" id="tp-ipucu"></div>
+<div class="uyari" id="tp-uyari" hidden role="alert"></div>
+<!-- Telefon: işlem listesi (alttan açılır) ve sabit alt çubuk -->
+<div class="tp-sheet" id="tp-sheet" hidden>
+  <div class="tp-sheet-perde" data-sheet-kapat></div>
+  <div class="tp-sheet-kutu" role="dialog" aria-modal="true" aria-labelledby="tp-sheet-bas">
+    <div class="tp-sheet-tut"></div>
+    <button type="button" class="tp-sheet-x" data-sheet-kapat aria-label={_('Kapat')}>✕</button>
+    <h3 id="tp-sheet-bas"></h3>
+    <div id="tp-sheetIc"></div>
+  </div>
+</div>
+<div class="tp-mbar" id="tp-mBar" hidden>
+  <div><small>{_('Planım')}</small><b id="tp-mSay">{_('henüz tedavi yok')}</b></div>
+  <button type="button" id="tp-mGonder">{_("Ücretleri WhatsApp'ta gör")}</button>
+</div>
+<div class="tp-soru" id="tp-soru" hidden role="dialog" aria-modal="true" aria-labelledby="tp-soru-bas">
+  <div class="tp-soru-kart">
+    <p class="tp-soru-bas" id="tp-soru-bas"></p>
+    <div class="tp-soru-sec" id="tp-soru-sec"></div>
+  </div>
+</div>
+
+
+</div>
+
+<style is:global>
+.tp{--lac:#1d3760;--lac-k:#0f1f3a;--yap:#6fa83a;--yap-a:#e6f2da;--krem:#fbf8f1;--cizgi:#e2e7ee;--sol:#5a6b80;--yazi:#1b2738;
+--zirk:#b8892c;--emax:#2f7fd1;--impl:#6b7785;--cek:#d6334a;--kanal:#3f4a57;--retre:#3f4a57;--dolgu:#0ea5a4;--kopru:#b8892c;--curuk:#7a4a24;--mp:#8d99a6;--renk:#e8b33c;--kirik:#7c5cd6}
+.tp *{box-sizing:border-box}
+.tp{margin:0;font:500 15px/1.5 Satoshi,system-ui,sans-serif;color:var(--yazi);background:#f3f6f9;-webkit-font-smoothing:antialiased}
+.tp button{font:inherit;color:inherit;cursor:pointer}
+.tp .tp-yok.ust{display:flex;align-items:center;gap:16px;padding:14px clamp(14px,3vw,40px);background:#fff;border-bottom:1px solid var(--cizgi)}
+.tp .tp-yok.ust img{width:120px;height:auto}
+.tp .tp-yok.ust .t{font-weight:700;color:var(--lac)}
+.tp .tp-yok.ust .taslak{margin-left:auto;font-size:12.5px;font-weight:700;background:#fff3c4;color:#5a4300;padding:5px 12px;border-radius:999px}
+.tp .sayfa{max-width:1480px;margin:0 auto;padding:22px clamp(14px,3vw,40px) 60px;display:grid;grid-template-columns:270px minmax(0,1fr) 320px;gap:22px;align-items:start}
+.tp h1{font:400 clamp(30px,3vw,42px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.015em;margin:0 0 4px;color:var(--lac-k)}
+.tp .alt-b{color:var(--sol);margin:0 0 18px}
+.tp .panel{background:#fff;border:1px solid var(--cizgi);border-radius:20px;padding:16px}
+.tp .panel h2{font-size:12px;text-transform:none;letter-spacing:.02em;color:var(--sol);margin:2px 0 10px;font-weight:700}
+.tp .mod{display:grid;grid-template-columns:1fr 1fr;background:#eef2f6;border-radius:12px;padding:4px;margin-bottom:14px}
+.tp .mod button{border:0;background:transparent;padding:8px 6px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--sol)}
+.tp .mod button[aria-pressed="true"]{background:#fff;color:var(--lac);box-shadow:0 2px 8px rgba(15,31,58,.08)}
+.tp .araclar{display:grid;gap:6px}
+.tp .arac{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--cizgi);background:#fff;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px}
+.tp .arac:hover{border-color:#c9d3de}
+.tp .arac[aria-pressed="true"]{border-color:var(--lac);background:#f3f7fc;box-shadow:inset 0 0 0 1px var(--lac)}
+.tp .arac small{display:block;font-weight:500;font-size:12px;color:var(--sol);line-height:1.3}
+.tp .ikon{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#f3f6f9}
+.tp .ikon svg{width:20px;height:20px}
+.tp .cene{margin-top:14px;padding-top:14px;border-top:1px dashed var(--cizgi)}
+.tp .cene-sat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.tp .cene-sat button{border:1.5px solid var(--cizgi);background:#fff;border-radius:10px;padding:7px 6px;font-weight:700;font-size:13px}
+.tp .cene-sat button[aria-pressed="true"]{border-color:var(--zirk);background:#fbf4e4;color:#7a5a14}
+.tp .ipucu{font-size:12.5px;color:var(--sol);margin:10px 2px 0}
+.tp .orta{min-width:0;align-self:stretch}
+.tp .sema-yapiskan{position:sticky;top:84px;z-index:2}
+.tp .secili-islem{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--lac);color:#fff;font-size:14.5px;font-weight:600;line-height:1.35}
+.tp .secili-islem .ikon{background:#fff}
+.tp .secili-islem b{font-weight:800}
+.tp .sema-kart{background:var(--krem);border:1px solid #ece3cf;border-radius:24px;padding:18px 18px 12px;overflow-x:auto}
+.tp .sema-kart svg{display:block;width:100%;min-width:640px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tp .cene-ad{font:700 11.5px Satoshi;fill:#9a8f78;letter-spacing:.06em}
+.tp .no{font:700 11px Satoshi;fill:#9aa7b5}
+.tp .dis{cursor:pointer}
+.tp .dis .kok{fill:#fdfaf3;stroke:#c3cbd4;stroke-width:1.1}
+.tp .dis .kuron{fill:#eef6fb;stroke:#7f97ad;stroke-width:1.3}
+.tp .dis .ic{fill:none;stroke:#c9d6e2;stroke-width:1}
+.tp .dis:hover .kuron{stroke:var(--lac);stroke-width:1.8}
+.tp .dis .vurgu{fill:transparent;stroke:none}
+.tp .dis.secili .vurgu{stroke:var(--lac);stroke-width:2;stroke-dasharray:4 3}
+.tp .dis.eksik .kok,.tp .dis.eksik .kuron{fill:transparent;stroke-dasharray:3 3;opacity:.55}
+.tp .dis.cekim .kok,.tp .dis.cekim .kuron{opacity:.45}
+.tp .dis.pontik .kok{display:none}
+.tp .dis.allon .kok{display:none}
+.tp .dis.implant .kok{opacity:.18}
+.tp .dis.renk .kuron{fill:#f7e2a8}
+.tp .dis.zirk .kuron{fill:#fffaf0;stroke:var(--zirk);stroke-width:2.6}
+.tp .dis.emax .kuron{fill:#f4f9ff;stroke:var(--emax);stroke-width:2.6}
+.tp .dis.mp .kuron{fill:#f5f7f9;stroke:var(--mp);stroke-width:2.6}
+.tp .dis.ustyok .kuron{fill:transparent;stroke-dasharray:3 3;opacity:.6}
+.tp .dis.allon .kuron{fill:#fff;stroke:#a9b8c6;stroke-width:1.4;stroke-dasharray:none;opacity:1}
+.tp .dis.allon .ic{stroke:#dfe6ee}
+.tp .dis.allon8{opacity:.25}
+.tp .dis.kirik .kuron{stroke:var(--kirik);stroke-width:2}
+.tp .isaret{pointer-events:none}
+.tp .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 4px 0;font-size:12.5px;color:var(--sol)}
+.tp .legend span{display:inline-flex;align-items:center;gap:6px}
+.tp .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.tp .sag .panel+.panel{margin-top:14px}
+.tp .plan-bos{color:var(--sol);font-size:14px;margin:4px 0}
+.tp .satir{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid #eef1f5}
+.tp .satir:last-child{border-bottom:0}
+.tp .satir .renk{width:4px;align-self:stretch;border-radius:4px}
+.tp .satir b{display:block;font-size:14.5px}
+.tp .satir .disler{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tp .satir .disler span{font-size:11.5px;font-weight:700;background:#f1f4f8;border-radius:6px;padding:1px 6px;color:#3b4a5e}
+.tp .satir .adet{font-weight:700;color:var(--lac);white-space:nowrap}
+.tp .satir .sil{border:0;background:none;color:#9aa7b5;font-size:18px;line-height:1;padding:0 2px}
+.tp .fiyat-not{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f6f8fb;font-size:12.5px;color:var(--sol)}
+.tp .alt-tus{display:flex;gap:8px;margin-top:12px}
+.tp .alt-tus button{flex:1;border:1.5px solid var(--cizgi);background:#fff;border-radius:12px;padding:9px;font-weight:700;font-size:13.5px}
+.tp .alt-tus .ana{background:var(--lac);border-color:var(--lac);color:#fff}
+.tp .ipucu-kutu{position:fixed;z-index:20;pointer-events:none;background:var(--lac-k);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:9px;opacity:0;transition:opacity .12s;white-space:nowrap}
+.tp .bulgu-liste{display:grid;gap:6px}
+.tp .bulgu{display:flex;align-items:center;gap:10px;border:1px solid #eef1f5;border-radius:10px;padding:7px 10px;font-size:14px}
+.tp .bulgu .nokta{width:9px;height:9px;border-radius:50%}
+.tp .bulgu .disler{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tp .bulgu .disler span{font-size:11.5px;font-weight:700;background:#f1f4f8;border-radius:6px;padding:1px 6px}
+.tp .impl-sec{display:none;margin:0 0 4px;padding:10px;border-radius:12px;background:#eef3f9;border:1.5px solid var(--lac)}
+@media (max-width:760px){.tp .impl-sec{margin-top:8px}}
+.tp .impl-sec h3{margin:0 0 6px;font-size:12px;color:var(--sol)}
+.tp .impl-sec .ciplar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.tp .impl-sec .bayrak{width:16px;height:auto;border-radius:2px;margin-right:6px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.tp .impl-sec [data-marka]{display:inline-flex;align-items:center}
+.tp .impl-sec button{border:1.5px solid var(--cizgi);background:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.tp .impl-sec button[aria-pressed="true"]{border-color:var(--lac);background:var(--lac);color:#fff}
+.tp .kopru-not{font-size:12.5px;color:#7a5a14;background:#fbf4e4;border-radius:10px;padding:8px 10px;margin-top:8px;display:none}
+@media (max-width:1180px){.tp .sayfa{grid-template-columns:240px minmax(0,1fr)}
+.tp .sag{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tp .sag .panel+.panel{margin-top:0}}
+@media (max-width:760px){.tp .sayfa{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
+.tp .sol,.tp .orta,.tp .sag{min-width:0}
+.tp .tp-yok.ust .taslak{display:none}
+.tp .sol{order:1;position:static}
+.tp .sol .panel{padding:10px;border-radius:16px;box-shadow:0 8px 20px -14px rgba(15,31,58,.4)}
+.tp .sol .panel>h2,.tp .sol .ipucu{display:none}
+.tp .mod{margin-bottom:8px}
+.tp .araclar{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
+.tp .araclar::-webkit-scrollbar{display:none}
+.tp .arac{flex:none;width:auto;padding:6px 10px 6px 6px;font-size:13px}
+.tp .arac small{display:none}
+.tp .alt-sec{margin-top:8px}
+.tp .ikon{width:26px;height:26px}
+.tp .cene{margin-top:8px;padding-top:8px}
+.tp .cene h2{font-size:12px;margin:0 0 6px}
+.tp .orta{order:2}
+.tp h1{font-size:28px}
+.tp .alt-b{display:none}
+.tp .sema-kart{padding:12px 6px 8px;border-radius:18px}
+.tp .sema-kart svg{min-width:0;touch-action:manipulation}
+.tp .sag{order:3;grid-template-columns:1fr}}
+.tp{background:transparent;scroll-margin-top:80px}
+.tp .sayfa{padding-left:0;padding-right:0;max-width:none}
+.tp .gonder{width:100%;margin-top:10px;border:0;border-radius:999px;background:var(--lac);color:#fff;font-weight:700;padding:13px 18px;font-size:15px}
+.tp .gonder:hover{background:var(--lac-k)}
+.tp .gonder-not{margin:8px 2px 0;font-size:12.5px;color:var(--sol)}
+.tp [hidden]{display:none!important}
+.tp .gizli-bas{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tp .mod button{display:flex;align-items:center;justify-content:center;gap:6px}
+.tp .adim-no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dfe6ee;font-size:11.5px;color:var(--sol);flex:none}
+.tp .mod button[aria-pressed="true"] .adim-no{background:var(--lac);color:#fff}
+.tp .yonerge{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff7e8;border:1px solid #f1dcae;color:#5a4300;font-size:14px;line-height:1.45;font-weight:600}
+.tp .yonerge b{color:var(--lac-k)}
+.tp .arac{padding:10px 12px}
+.tp .arac small{margin-top:2px}
+.tp .alt-sec{margin:2px 0 6px;padding:10px;border-radius:12px;background:#eef3f9;border:1.5px solid var(--lac)}
+.tp .alt-sec h3{margin:0 0 6px;font-size:12.5px;color:var(--sol)}
+.tp .alt-sec .ciplar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tp .alt-sec button{border:1.5px solid var(--cizgi);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.tp .alt-sec button[aria-pressed="true"]{border-color:var(--lac);background:var(--lac);color:#fff}
+.tp .alt-sec .bilgi{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:#3b4a5e}
+.tp .cene-kartlar{display:grid;gap:8px}
+.tp .cene-kart{display:grid;grid-template-columns:84px 1fr;gap:6px 10px;align-items:center;border:1.5px solid var(--cizgi);border-radius:14px;padding:8px 10px;background:#fff}
+.tp .cene-kart.secili{border-color:var(--lac);background:#f3f7fc}
+.tp .cene-ciz{display:block}
+.tp .cene-ciz svg{display:block;width:84px;height:auto}
+.tp .cene-yazi b{display:block;font-size:14px;color:var(--lac-k)}
+.tp .cene-yazi small{display:block;font-size:12px;color:var(--sol);line-height:1.3}
+.tp .cene-sec{grid-column:1/-1;display:flex;gap:5px}
+.tp .cene-sec button{flex:1;border:1.5px solid var(--cizgi);background:#fff;border-radius:999px;padding:4px 6px;font-size:12.5px;font-weight:700}
+.tp .cene-sec button[aria-pressed="true"]{border-color:var(--lac);background:var(--lac);color:#fff}
+.tp .agiz-bas{margin-top:14px!important}
+.tp .agiz-sec{display:grid;gap:6px}
+.tp .agiz-sec button{text-align:left;border:1.5px solid var(--cizgi);background:#fff;border-radius:12px;padding:8px 10px}
+.tp .agiz-sec button b{display:block;font-size:13.5px}
+.tp .agiz-sec button small{display:block;font-size:12px;color:var(--sol)}
+.tp .agiz-sec button[aria-pressed="true"]{border-color:var(--dolgu);background:#e7f7f6}
+.tp .dis.kapali{opacity:.22;cursor:not-allowed}
+.tp .uyari.bilgi{background:var(--lac)}
+.tp .tp-adimlar{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.tp .tp-adimlar li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--lac-k)}
+.tp .tp-adimlar li+li::before{content:"→";color:#9aa7b5;margin-right:10px}
+.tp .tp-adimlar span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lac);color:#fff;font-size:12.5px}
+.tp .tp-adimlar .son{color:#168c50}.tp .tp-adimlar .son span{background:#168c50}
+.tp .ucret-bilgi{display:flex;gap:10px;margin:12px 0 0;padding:11px 12px;border-radius:14px;background:#e9f6ee;border:1px solid #b9e2c8;color:#1d4d31;font-size:13px;line-height:1.45}
+.tp .ucret-bilgi b{display:block;font-size:14px;color:#14532d}
+.tp .gonder#tp-gonder{background:#168c50}.tp .gonder#tp-gonder:hover{background:#127443}
+@media (max-width:760px){.tp .tp-adimlar{gap:4px 10px;margin-bottom:10px}.tp .tp-adimlar li{font-size:12.5px;gap:5px}.tp .tp-adimlar li+li::before{margin-right:4px}.tp .tp-adimlar span{width:20px;height:20px;font-size:11px}.tp .tp-mbar button{font-size:14px;padding:12px 14px}}
+.tp .secili-islem{width:100%;border:0;text-align:left;cursor:default}
+.tp .secili-islem,.tp .secili-islem *{color:#fff}
+.tp .secili-islem .yol{display:inline;opacity:.85}
+.tp .secili-islem .degistir{display:none}
+.tp .m-alt,.tp .m-not,.tp .tp-mbar{display:none}
+.tp .tp-sheet{position:fixed;inset:0;z-index:80}
+.tp .tp-sheet-perde{position:absolute;inset:0;background:rgba(15,31,58,.45)}
+.tp .tp-sheet-kutu{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom))}
+.tp .tp-sheet-tut{width:44px;height:5px;border-radius:9px;background:#cfd8e2;margin:2px auto 10px}
+.tp .tp-sheet-x{position:absolute;right:12px;top:10px;border:0;background:#f1f4f8;border-radius:50%;width:34px;height:34px;font-size:16px;color:var(--sol)}
+.tp .tp-sheet h3{margin:0 44px 6px 2px;font-size:18px;color:var(--lac-k)}
+.tp .s-grup{font-size:11.5px;font-weight:800;color:#9aa7b5;margin:14px 2px 6px;letter-spacing:.04em}
+.tp .s-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border:1.5px solid var(--cizgi);border-radius:14px;margin-bottom:6px;background:#fff}
+.tp .s-it .ikon{width:36px;height:36px}
+.tp .s-it b{display:block;font-size:15px}
+.tp .s-it small{display:block;color:var(--sol);font-size:12.5px;line-height:1.3}
+.tp .s-it.on{border-color:var(--lac);background:#f3f7fc}
+.tp .s-cene{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;align-items:center;padding:10px;border:1.5px solid var(--cizgi);border-radius:14px;margin-bottom:6px}
+.tp .s-cene.on{border-color:var(--lac);background:#f3f7fc}
+.tp .s-cene svg{width:70px;height:auto;display:block}
+.tp .s-cene b{display:block;font-size:15px}.tp .s-cene small{display:block;color:var(--sol);font-size:12.5px}
+.tp .s-cene .cene-sec{grid-column:1/-1}
+.tp .s-cene .cene-sec button{padding:8px 6px;font-size:14px}
+@media (max-width:760px){
+  .tp .sol .araclar,.tp .sol .cene,.tp .sol .impl-sec,.tp .sol .alt-sec,.tp .sol .kopru-not,.tp .sol .yonerge{display:none!important}
+  .tp .sol .panel{padding:0;border:0;box-shadow:none;background:transparent}
+  .tp .sol .mod{margin:0}
+  .tp .sema-yapiskan{position:static;display:flex;flex-direction:column}
+  .tp .sema-kart{order:1}
+  .tp .secili-islem{order:2;margin:10px 0 0;cursor:pointer;padding:10px 12px;font-size:14px}
+  .tp .secili-islem .degistir{display:inline-block;margin-left:auto;flex:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:7px 11px;border-radius:999px}
+  .tp .secili-islem .yol{display:none}
+  .tp .m-alt{order:3;display:block}
+  .tp .m-alt .impl-sec,.tp .m-alt .alt-sec{display:block;margin:8px 0 0;background:#fff;border:1px solid var(--cizgi)}
+  .tp .m-alt [hidden]{display:none!important}
+  .tp .m-not{order:4;display:block;margin:8px 0 0;padding:9px 11px;border-radius:12px;background:#fff7e8;border:1px solid #f1dcae;color:#5a4300;font-size:13.5px;line-height:1.4}
+  .tp .m-not:empty{display:none}
+  .tp .tp-mbar:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--cizgi);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px -12px rgba(15,31,58,.3)}
+  .tp .tp-mbar small{display:block;font-size:12px;color:var(--sol)}
+  .tp .tp-mbar b{display:block;font-size:16px}
+  .tp .tp-mbar button{margin-left:auto;border:0;border-radius:999px;background:#168c50;color:#fff;font-weight:800;font-size:15px;padding:13px 18px}
+  .tp .sag{padding-bottom:80px}
+  .tp .uyari{bottom:96px}
+}
+body.tp-mbar-acik .mobil-bar{display:none!important}
+.tp .uyari{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#b42318;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
+.tp .cene-sat button[data-protez][aria-pressed="true"]{border-color:#c06a82;background:#fbecef;color:#8a2c46}
+.tp .tp-soru{position:fixed;inset:0;z-index:60;background:rgba(15,31,58,.45);display:grid;place-items:center;padding:16px}
+.tp .tp-soru-kart{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:20px;box-shadow:0 30px 60px -20px rgba(15,31,58,.5)}
+.tp .tp-soru-bas{margin:0 0 12px;font-size:18px;font-weight:800;color:var(--lac-k);line-height:1.3}
+.tp .tp-soru-sec{display:grid;gap:8px}
+.tp .tp-soru-sec button{display:grid;gap:3px;text-align:left;border:1.5px solid var(--cizgi);background:#fff;border-radius:14px;padding:12px 14px}
+.tp .tp-soru-sec button:hover{border-color:var(--lac)}
+.tp .tp-soru-sec button b{font-size:15.5px;color:var(--lac-k)}
+.tp .tp-soru-sec button span{font-size:13px;color:#3b4a5e;line-height:1.4}
+@media (max-width:760px){.tp .yonerge{font-size:13.5px;margin-bottom:8px}.tp .cene-not{display:none}
+.tp .sema-yapiskan{top:64px}
+.tp .cene-kartlar{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
+.tp .cene-kart{flex:none;width:230px}
+.tp .agiz-sec{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
+.tp .agiz-sec button{flex:none}.tp .secili-islem{font-size:13px;padding:8px 10px;margin-bottom:6px;border-radius:12px}.tp .legend{display:none}}
+.tp .tp-form{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--cizgi)}
+.tp .tp-form-bas{margin:0;font-weight:700;color:var(--lac)}
+.tp .tp-form label{display:grid;gap:4px;font-size:13.5px;font-weight:700}
+.tp .tp-form input:not([type=checkbox]),.tp .tp-form select{font:inherit;font-weight:500;font-size:16px;padding:10px;border:1px solid var(--cizgi);border-radius:10px;width:100%;background:#fff}
+.tp .tp-onay{display:flex!important;gap:8px!important;align-items:flex-start;font-weight:500!important;color:var(--sol);font-size:12.5px!important}
+.tp .tp-onay input{margin-top:2px;width:18px;height:18px;flex:none}
+.tp .tp-kod input{letter-spacing:.3em;font-size:20px!important}
+.tp .tp-link{background:none;border:0;padding:2px 0;color:var(--lac);text-decoration:underline;font-size:13px;text-align:left}
+.tp .tp-mesaj{margin:0;min-height:1.2em;font-size:13.5px;color:var(--sol)}
+.tp .tp-mesaj.hata{color:#b42318}.tp .tp-mesaj.iyi{color:#168c50}
+.tp .tp-tamam{margin-top:12px;padding:14px;border-radius:14px;background:var(--yap-a);color:#2d4d12}
+.tp .tp-tamam b{display:block;font-size:17px;margin-bottom:4px}
+.tp .panel h2,.tp .impl-sec h3,.tp .cene h2{font-family:Satoshi,system-ui,sans-serif;letter-spacing:0}
+.tp-bolum{max-width:var(--gen);margin:0 auto 72px;padding:0 var(--kenar);scroll-margin-top:80px}
+.tp-bolum h2,.tp-sayfa h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.05;letter-spacing:-.015em;color:var(--lacivert-k,#0f1f3a);margin:0 0 8px}
+.tp-bolum .tp-giris,.tp-sayfa .tp-giris{color:var(--soluk);font-size:18px;max-width:640px;margin:0 0 6px}
+
+</style>
+
+<script>
+
+import { _ } from './i18n/tarayici.js';
+const DIL = document.getElementById('tedavi-plani-arac')?.dataset.dil || 'tr';
+const YABANCI = DIL !== 'tr';
+const kucuk = (x) => x.toLocaleLowerCase(DIL === 'tr' ? 'tr' : DIL);
+// ---------- Diş çizimleri (üst çene için; alt çene dikey aynalanır) ----------
+// Her şekil: genişlik, kök(ler), kuron. Yükseklik 150: kökler üstte (0–88), kuron altta (84–146).
+const S = {
+  1:{w:40, kok:['M13 90 C13 60 16 26 20 6 C24 26 27 60 27 90 Z'], kuron:'M6 86 C3 104 5 126 10 139 Q20 145 30 139 C35 126 37 104 34 86 Q20 80 6 86 Z', ic:'M11 120 Q20 124 29 120'},
+  2:{w:34, kok:['M11 90 C11 62 14 30 17 12 C20 30 23 62 23 90 Z'], kuron:'M5 86 C2 104 4 124 9 136 Q17 142 25 136 C30 124 32 104 29 86 Q17 81 5 86 Z', ic:'M10 118 Q17 121 24 118'},
+  3:{w:38, kok:['M12 90 C11 58 14 20 19 0 C24 20 27 58 26 90 Z'], kuron:'M5 86 C2 104 6 124 13 136 L19 146 L25 136 C32 124 36 104 33 86 Q19 80 5 86 Z', ic:'M12 116 L19 124 L26 116'},
+  4:{w:36, kok:['M9 90 C9 62 11 34 14 16 C16 34 17 62 17 90 Z','M19 90 C19 62 20 34 22 16 C25 34 27 62 27 90 Z'], kuron:'M4 86 C1 104 3 126 9 137 L14 132 L18 138 L22 132 L27 137 C33 126 35 104 32 86 Q18 80 4 86 Z', ic:'M10 112 Q18 118 26 112'},
+  5:{w:36, kok:['M11 90 C11 60 14 30 18 12 C22 30 25 60 25 90 Z'], kuron:'M4 86 C1 104 3 126 9 137 L14 132 L18 138 L22 132 L27 137 C33 126 35 104 32 86 Q18 80 4 86 Z', ic:'M10 112 Q18 118 26 112'},
+  6:{w:52, kok:['M8 90 C7 64 8 36 12 16 C16 36 19 64 20 90 Z','M21 90 C22 60 23 30 26 8 C29 30 30 60 31 90 Z','M32 90 C33 64 37 36 41 16 C44 36 45 64 44 90 Z'], kuron:'M4 86 C1 104 2 126 7 138 L15 132 L22 140 L30 132 L37 140 L45 132 C50 124 51 104 48 86 Q26 79 4 86 Z', ic:'M10 110 Q26 120 42 110 M26 104 L26 118'},
+  7:{w:48, kok:['M8 90 C8 64 9 38 13 20 C16 38 18 64 19 90 Z','M20 90 C21 62 22 34 24 14 C27 34 28 62 29 90 Z','M30 90 C31 64 34 38 37 20 C40 38 41 64 40 90 Z'], kuron:'M4 86 C1 104 2 126 7 137 L14 132 L20 139 L28 132 L34 139 L41 132 C46 124 47 104 44 86 Q24 80 4 86 Z', ic:'M10 110 Q24 119 38 110'},
+  8:{w:44, kok:['M9 90 C9 66 12 44 16 30 C19 44 21 66 22 90 Z','M22 90 C23 66 26 44 30 30 C33 44 35 66 35 90 Z'], kuron:'M4 86 C1 104 2 124 7 135 L13 130 L19 137 L25 130 L31 137 L37 130 C41 122 42 104 40 86 Q22 80 4 86 Z', ic:'M10 108 Q22 116 34 108'}
+};
+// Kanal çizgisi: her kökün tepe noktası ve ağız tarafındaki orta noktası
+function kanallar(tip){
+  return tip.kok.map((d) => {
+    const n = d.match(/-?\d+(\.\d+)?/g).map(Number);
+    // M x0 90 C a b c d ax ay C e f g h x1 90 Z
+    const x0 = n[0], ax = n[6], ay = n[7], x1 = n[n.length - 2];
+    const cx = (x0 + x1) / 2;
+    return `M${cx} 88 Q${(cx + ax) / 2} ${(88 + ay) / 2} ${ax} ${ay + 9}`;
+  });
+}
+const AD = {1:_('Orta kesici'),2:_('Yan kesici'),3:_('Köpek dişi'),4:_('1. küçük azı'),5:_('2. küçük azı'),6:_('1. büyük azı'),7:_('2. büyük azı'),8:_('20 yaş dişi')};
+const BOLGE = {1:_('Üst sağ'),2:_('Üst sol'),3:_('Alt sol'),4:_('Alt sağ')};
+// Ekranda soldan sağa: üst 18..11 | 21..28 ; alt 48..41 | 31..38
+const UST = [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+const ALT = [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+const ARALIK = 5, ORTA = 18, SOL = 14, UST_Y = 26, ALT_Y = 216;
+const yer = {}; // fdi -> {x, w, ust}
+function yerles(dizi, ust){ let x = SOL; dizi.forEach((f, i) => { if (i === 8) x += ORTA - ARALIK; const w = S[f % 10].w; yer[f] = { x, w, ust }; x += w + ARALIK; }); return x; }
+const genislik = Math.max(yerles(UST, true), yerles(ALT, false));
+
+// ---------- İşlemler ----------
+// Açıklamalar hasta diliyle: ne olduğunu anlatır (doktor terimi yok)
+const DURUM = [
+  {k:'eksik', ad:_('Eksik diş'), renk:'#9aa7b5', aciklama:_('Çekilmiş ya da hiç olmayan diş')},
+  {k:'curuk', ad:_('Çürük diş'), renk:'var(--curuk)', aciklama:_('Kararmış, delik ya da ağrıyan diş')},
+  {k:'kirik', ad:_('Kırık / aşınmış diş'), renk:'var(--kirik)', aciklama:_('Kırılmış, çatlamış ya da aşınmış')},
+  {k:'renk', ad:_('Renk değişikliği'), renk:'var(--renk)', aciklama:_('Sararmış ya da lekeli diş')}
+];
+const TEDAVI = [
+  {k:'implant', ad:_('İmplant'), renk:'var(--impl)', aciklama:_('Eksik dişin yerine çeneye konan vida ve üstüne diş')},
+  {k:'zirk', ad:_('Zirkonyum kaplama'), renk:'var(--zirk)', aciklama:_('Dişin üstüne giydirilen metalsiz, doğal beyaz diş')},
+  {k:'emax', ad:_('E-max / lamina'), renk:'var(--emax)', aciklama:_('Ön dişler için ince, cam seramik estetik kaplama')},
+  {k:'mp', ad:_('Metal destekli porselen'), renk:'var(--mp)', aciklama:_('İçi metal, üstü porselen; dayanıklı ve ekonomik kaplama')},
+  {k:'kopru', ad:_('Köprü'), renk:'var(--kopru)', aciklama:_('Eksik dişi, yanındaki dişlere tutturarak tamamlar')},
+  {k:'cekim', ad:_('Diş çekimi'), renk:'var(--cek)', aciklama:_('Kurtarılamayan dişin alınması')},
+  {k:'kanal', ad:_('Kanal tedavisi'), renk:'var(--kanal)', aciklama:_('Ağrıyan dişin sinirinin temizlenmesi (kök sayısına göre)')},
+  {k:'retre', ad:_('Kanal tekrarı'), renk:'var(--retre)', aciklama:_('Daha önce kanal yapılmış dişin yenilenmesi')},
+  {k:'dolgu', ad:_('Dolgu'), renk:'var(--dolgu)', aciklama:_('Çürük temizlenip yerine beyaz dolgu konur')}
+];
+const YONERGE = {
+  durum: _('Ağzınızda <b>eksik, çürük ya da kırık</b> gördüğünüz dişleri işaretleyin: önce aşağıdan durumu seçin, sonra şemada o dişe dokunun.'),
+  tedavi: _('İstediğiniz <b>tedaviyi seçin</b>, sonra şemada o tedavinin yapılacağı dişlere dokunun.')
+};
+// Alt seçimler (fiyatı değiştiren türler) ve hasta için kısa bilgi
+const ALT_SEC = {
+  cekim: { bas:_('Çekim türü'), secenek:{ normal:_('Basit'), zor:_('Komplikasyonlu'), cerrahi:_('Cerrahi'), gomulu:_('Gömülü (20 yaş)') }, bilgi:{ normal:_('Ağızda görünen, sağlam dişin çekimi.'), zor:_('Kökü kalmış ya da parçalanmış dişin çekimi.'), cerrahi:_('Kemiğe tutunmuş dişin, kemik açılarak çekilmesi. Ön dişlerde (1–3) yapılmaz.'), gomulu:_('Çene kemiği içinde kalmış, sürmemiş 20 yaş dişinin operasyonla alınması. 20 yaş dişleri (8 numara) her zaman bu şekilde planlanır.') } },
+  kopru: { bas:_('Köprü malzemesi'), secenek:{ zirk:_('Zirkonyum'), mp:_('Metal destekli porselen') }, bilgi:{ zirk:_('Metalsiz, doğal görünümlü ve ışığı geçiren beyaz köprü.'), mp:_('İçi metal, üstü porselen; dayanıklı ve daha ekonomik.') } }
+};
+const UST_BILGI = {
+  zirk:{ ad:_('Zirkonyum'), aciklama:_('Metal içermez, doğal diş gibi ışığı geçirir. Ön ve arka dişlerde estetik ve dayanıklıdır.') },
+  mp:{ ad:_('Metal destekli porselen'), aciklama:_('İçinde metal altyapı, üstü porselen. Dayanıklı ve daha ekonomiktir; zamanla diş eti kenarında koyu çizgi görülebilir.') },
+  yok:{ ad:_('Şimdilik sadece implant'), aciklama:_('Üstüne konacak dişe daha sonra hekiminizle karar verirsiniz.') }
+};
+const IKON = {
+  curuk:'<path d="M4 5h12c0 6-2 11-6 11S4 11 4 5Z" fill="#fff" stroke="#7f97ad"/><path d="M6 6c2 2 6 2 8 0c0 2-2 4-4 4S6 8 6 6Z" fill="#7a4a24"/>',
+  renk:'<path d="M5 4h10c0 6-2 12-5 12S5 10 5 4Z" fill="#f7e2a8" stroke="#c99a2e"/>',
+  kirik:'<path d="M5 4h10c0 6-2 12-5 12S5 10 5 4Z" fill="#fff" stroke="#7c5cd6" stroke-width="1.6"/><path d="M9 4l2 4-2 2 2 3" stroke="#7c5cd6" fill="none"/>',
+  eksik:'<path d="M5 4h10c0 6-2 12-5 12S5 10 5 4Z" fill="none" stroke="#9aa7b5" stroke-dasharray="2 2"/>',
+  implant:'<path d="M7 3h6l-1 13H8Z" fill="#cfd6dd" stroke="#6b7785"/><path d="M6.5 6h7M6.8 9h6.4M7.2 12h5.6" stroke="#6b7785"/>',
+  zirk:'<path d="M4 5h12c0 6-2 11-6 11S4 11 4 5Z" fill="#fffaf0" stroke="#b8892c" stroke-width="2"/>',
+  emax:'<path d="M4 5h12c0 6-2 11-6 11S4 11 4 5Z" fill="#f4f9ff" stroke="#2f7fd1" stroke-width="2"/>',
+  kopru:'<path d="M2 12h16" stroke="#b8892c" stroke-width="2.4"/><path d="M3 6h4c0 4-1 7-2 7S3 10 3 6ZM13 6h4c0 4-1 7-2 7s-2-3-2-7Z" fill="#fffaf0" stroke="#b8892c"/>',
+  cekim:'<path d="M5 5l10 10M15 5L5 15" stroke="#d6334a" stroke-width="2.4" stroke-linecap="round"/>',
+  kanal:'<path d="M7 3v14M13 3v14" stroke="#3f4a57" stroke-width="2.2" stroke-linecap="round"/>',
+  retre:'<path d="M7 3v14M13 3v14" stroke="#3f4a57" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="#3f4a57"/>',
+  mp:'<path d="M4 5h12c0 6-2 11-6 11S4 11 4 5Z" fill="#f5f7f9" stroke="#8d99a6" stroke-width="2"/>',
+  dolgu:'<path d="M4 5h12c0 6-2 11-6 11S4 11 4 5Z" fill="#fff" stroke="#7f97ad"/><ellipse cx="10" cy="9" rx="3.4" ry="2.4" fill="#0ea5a4"/>'
+};
+
+// ---------- Durum ----------
+let mod = 'tedavi', arac = 'implant';
+let st = bos();
+const gecmis = [];
+function bos(){ return { bulgu:{}, tedavi:{}, impl:{}, tip:{}, kopru:[], allon:{ust:null, alt:null}, protez:{ust:false, alt:false}, agiz:null }; }
+let altTip = { cekim:'normal', kopru:'zirk' };
+// Kanal fiyatı dişin kök sayısından: şemadaki kök sayısı (4, 6, 7, 8 numaralar 2–3 köklü)
+const kokSayisi = (f) => S[f % 10].kok.length;
+const kanalTur = (f) => (kokSayisi(f) >= 2 ? 'cok' : 'tek');
+// 20 yaş dişi (8) her zaman gömülü diş operasyonu olarak planlanır (hasta basit seçip düşük fiyat görmesin)
+const cekimTur = (f) => (f % 10 === 8 ? 'gomulu' : altTip.cekim);
+// Seçili işlem bu dişe yapılabilir mi? (gömülü yalnızca 20 yaş dişi, cerrahi ön dişlerde yok)
+function izinli(f){
+  if (mod !== 'tedavi' || arac !== 'cekim') return '';
+  if (altTip.cekim === 'gomulu' && f % 10 !== 8) return _('Gömülü diş operasyonu yalnızca 20 yaş dişlerinde (18, 28, 38, 48) yapılır.');
+  if (altTip.cekim === 'cerrahi' && f % 10 <= 3) return _('Cerrahi çekim ön dişlerde yapılmaz. Basit ya da komplikasyonlu çekimi seçin.');
+  return '';
+}
+let uyariZaman;
+function uyar(m, tur = ''){ const u = document.getElementById('tp-uyari'); u.textContent = m; u.classList.toggle('bilgi', tur === 'bilgi'); u.hidden = false; clearTimeout(uyariZaman); uyariZaman = setTimeout(() => (u.hidden = true), 3200); }
+let yeniImpl = []; // son dokunuşta implant eklenen dişler (üst yapı sorusu için)
+const tipAl = (f, k) => st.tip?.[f]?.[k];
+function tipKoy(f, k, v){ st.tip ||= {}; (st.tip[f] ||= {})[k] = v; }
+function tipSil(f, k){ if (!st.tip?.[f]) return; delete st.tip[f][k]; if (!Object.keys(st.tip[f]).length) delete st.tip[f]; }
+function kaydet(){ gecmis.push(JSON.stringify(st)); if (gecmis.length > 80) gecmis.shift(); }
+const kume = (o, f) => (o[f] ||= []);
+function var_(o, f, k){ return (o[f] || []).includes(k); }
+function koy(o, f, k){ const a = kume(o, f); if (!a.includes(k)) a.push(k); }
+function kaldir(o, f, k){ if (!o[f]) return; o[f] = o[f].filter((x) => x !== k); if (!o[f].length) delete o[f]; }
+const KURON = ['zirk','emax','mp'];
+const MARKALAR = ['Straumann','Bego','Nobel Biocare','Medentika','Medigma'];
+const BAYRAK = {
+  ch:'<svg class="bayrak" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#d52b1e"/><path d="M6.5 3.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="#fff"/></svg>',
+  de:'<svg class="bayrak" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#000"/><rect y="4" width="18" height="4" fill="#dd0000"/><rect y="8" width="18" height="4" fill="#ffce00"/></svg>'
+};
+const MARKA_ULKE = { 'Straumann':['ch',_('İsviçre')], 'Bego':['de',_('Almanya')], 'Nobel Biocare':['ch',_('İsviçre')], 'Medentika':['de',_('Almanya')], 'Medigma':['de',_('Almanya')] };
+const UST_YAPI = { zirk:_('İmplant üstü zirkonyum'), mp:_('İmplant üstü metal destekli porselen'), yok:_('Şimdilik yok') };
+let implMarka = 'Medigma', implUst = 'zirk'; // en uygun fiyatlı marka seçili gelir
+const onBolge = (f) => f % 10 <= 3;
+function uygula(f, k, ekle){
+  if (mod === 'durum') {
+    if (ekle) { if (k === 'eksik') { delete st.bulgu[f]; } else kaldir(st.bulgu, f, 'eksik'); koy(st.bulgu, f, k); }
+    else kaldir(st.bulgu, f, k);
+    return;
+  }
+  if (!ekle) { kaldir(st.tedavi, f, k); if (k === 'implant') delete st.impl[f]; if (k === 'kanal' || k === 'cekim') tipSil(f, k); return; }
+  if (KURON.includes(k)) KURON.forEach((x) => kaldir(st.tedavi, f, x));
+  if (k === 'cekim') { ['zirk','emax','mp','kanal','retre','dolgu'].forEach((x) => kaldir(st.tedavi, f, x)); tipSil(f, 'kanal'); tipKoy(f, 'cekim', cekimTur(f)); }
+  if (k === 'implant') { ['cekim','kanal','retre','dolgu','zirk','emax','mp'].forEach((x) => kaldir(st.tedavi, f, x)); tipSil(f, 'kanal'); tipSil(f, 'cekim'); if (!st.impl[f]) yeniImpl.push(f); st.impl[f] = { marka: implMarka, ust: st.impl[f]?.ust || implUst }; }
+  if (k === 'kanal') tipKoy(f, 'kanal', kanalTur(f));
+  if (KURON.includes(k) && var_(st.tedavi, f, 'implant')) { st.impl[f].ust = k === 'mp' ? 'mp' : 'zirk'; return; }
+  if (['kanal','retre','dolgu'].includes(k)) { kaldir(st.tedavi, f, 'implant'); delete st.impl[f]; kaldir(st.tedavi, f, 'cekim'); tipSil(f, 'cekim'); }
+  if (k === 'retre') tipSil(f, 'kanal');
+  if (k === 'kanal') kaldir(st.tedavi, f, 'retre'); if (k === 'retre') kaldir(st.tedavi, f, 'kanal');
+  koy(st.tedavi, f, k);
+}
+const ceneOf = (f) => (Math.floor(f / 10) <= 2 ? 'ust' : 'alt');
+const ALLON_IMPLANT = { 4: { ust:[12,15,22,25], alt:[32,35,42,45] }, 6: { ust:[12,14,16,22,24,26], alt:[32,34,36,42,44,46] } };
+function kopruBul(f){ const k = st.kopru.find((x) => x.d.includes(f)); return k ? k.d : null; }
+const tamCene = (c) => Boolean(st.allon[c] || st.protez?.[c]);
+
+// ---------- Çizim ----------
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('tp-sema');
+svg.setAttribute('viewBox', `0 0 ${genislik + SOL} 396`);
+function el(ad, at = {}, ic){ const e = document.createElementNS(NS, ad); for (const k in at) e.setAttribute(k, at[k]); if (ic) e.innerHTML = ic; return e; }
+function vida(cx, ust){ // implant vidası (üst çene koordinatında)
+  const g = el('g', { class:'isaret' });
+  g.appendChild(el('path', { d:`M${cx-7} 88 L${cx+7} 88 L${cx+5} 24 Q${cx} 16 ${cx-5} 24 Z`, fill:'#d5dbe2', stroke:'#6b7785', 'stroke-width':1.2 }));
+  for (let y = 30; y <= 82; y += 7) g.appendChild(el('path', { d:`M${cx-6.4} ${y} L${cx+6.4} ${y-3}`, stroke:'#6b7785', 'stroke-width':1 }));
+  g.appendChild(el('rect', { x:cx-5, y:84, width:10, height:8, rx:2, fill:'#aeb8c3', stroke:'#6b7785', 'stroke-width':1 }));
+  return g;
+}
+function ciz(){
+  svg.innerHTML = '';
+  svg.appendChild(el('text', { x:SOL, y:14, class:'cene-ad' }, _('ÜST ÇENE')));
+  svg.appendChild(el('text', { x:SOL, y:394, class:'cene-ad' }, _('ALT ÇENE')));
+  svg.appendChild(el('line', { x1:(yer[11].x + yer[11].w + yer[21].x) / 2, y1:20, x2:(yer[11].x + yer[11].w + yer[21].x) / 2, y2:382, stroke:'#e4dccb', 'stroke-dasharray':'3 4' }));
+  // All-on diş eti bandı
+  ['ust','alt'].forEach((c) => {
+    if (!tamCene(c)) return;
+    const d = c === 'ust' ? UST : ALT, a = d.filter((f) => f % 10 !== 8);
+    const x1 = Math.min(...a.map((f) => yer[f].x)) - 4, x2 = Math.max(...a.map((f) => yer[f].x + yer[f].w)) + 4;
+    const y = c === 'ust' ? UST_Y + 72 : ALT_Y + 150 - 72 - 22;
+    svg.appendChild(el('rect', { x:x1, y, width:x2 - x1, height:22, rx:11, fill:'#f6c9cf', opacity:.8 }));
+  });
+  [...UST, ...ALT].forEach((f) => {
+    const p = yer[f], tip = S[f % 10], ust = p.ust, c = ceneOf(f);
+    const b = st.bulgu[f] || [], t = st.tedavi[f] || [];
+    const allon = tamCene(c) && f % 10 !== 8;
+    const allonImpl = allon && st.allon[c] && ALLON_IMPLANT[st.allon[c]][c].includes(f); // tam protezde implant yok
+    const kp = kopruBul(f), pontik = kp && f !== kp[0] && f !== kp[kp.length - 1] && !t.includes('implant');
+    const g = el('g', { class:'dis', 'data-f':f, tabindex:0, role:'button', 'aria-label':`${f}, ${BOLGE[Math.floor(f/10)]} ${AD[f%10]}` });
+    const cls = [], im = st.impl[f];
+    if (allon) cls.push('allon');
+    else if (tamCene(c) && f % 10 === 8) cls.push('allon8');
+    else {
+      const yeniDis = (im && im.ust !== 'yok') || t.includes('zirk') || t.includes('emax') || t.includes('mp') || kp;
+      if (b.includes('eksik') && !yeniDis) cls.push('eksik'); if (b.includes('renk') && !yeniDis) cls.push('renk'); if (b.includes('kirik')) cls.push('kirik');
+      if (t.includes('cekim')) cls.push('cekim'); if (t.includes('implant')) cls.push('implant');
+      if (im) cls.push(im.ust === 'yok' ? 'ustyok' : im.ust);
+      if (t.includes('zirk') || kp) cls.push('zirk'); if (t.includes('emax')) cls.push('emax'); if (t.includes('mp')) cls.push('mp');
+      if (pontik) cls.push('pontik');
+    }
+    if (allonImpl) cls.push('implant');
+    if (izinli(f)) cls.push('kapali');
+    g.setAttribute('class', 'dis ' + cls.join(' '));
+    const ic = el('g', { transform: ust ? `translate(${p.x},${UST_Y})` : `translate(${p.x},${ALT_Y + 150}) scale(1,-1)` });
+    ic.appendChild(el('rect', { class:'vurgu', x:-2, y:-2, width:tip.w + 4, height:154, rx:8 }));
+    tip.kok.forEach((d) => ic.appendChild(el('path', { class:'kok', d })));
+    if (!allon && t.includes('kanal')) kanallar(tip).forEach((d) => ic.appendChild(el('path', { class:'isaret', d, fill:'none', stroke:'var(--kanal)', 'stroke-width':2.6, 'stroke-linecap':'round' })));
+    if (!allon && t.includes('retre')) kanallar(tip).forEach((d) => { ic.appendChild(el('path', { class:'isaret', d, fill:'none', stroke:'var(--retre)', 'stroke-width':2.6, 'stroke-dasharray':'4 3' })); const u = d.match(/(-?[\d.]+) (-?[\d.]+)$/); if (u) ic.appendChild(el('circle', { class:'isaret', cx:u[1], cy:Number(u[2]) - 2, r:4, fill:'none', stroke:'var(--retre)', 'stroke-width':1.4 })); });
+    if ((!allon && t.includes('implant')) || allonImpl) ic.appendChild(vida(tip.w / 2));
+    ic.appendChild(el('path', { class:'kuron', d:tip.kuron }));
+    ic.appendChild(el('path', { class:'ic', d:tip.ic }));
+    const m = tip.w / 2;
+    if (!allon && b.includes('curuk')) {
+      // Çiğneme yüzeyine / kesici kenara doğru kahverengi çürük
+      ic.appendChild(el('path', { class:'isaret', d:`M${m-8} 128 C${m-7} 122 ${m-2} 121 ${m+1} 124 C${m+4} 120 ${m+9} 123 ${m+8} 129 C${m+9} 134 ${m+3} 136 ${m} 133 C${m-3} 137 ${m-9} 134 ${m-8} 128 Z`, fill:'#8a5a2b', stroke:'#5e3a17', 'stroke-width':.8 }));
+      ic.appendChild(el('ellipse', { class:'isaret', cx:m, cy:129, rx:3, ry:2, fill:'#4a2c10', opacity:.8 }));
+    }
+    if (!allon && t.includes('dolgu')) ic.appendChild(el('path', { class:'isaret', d:`M${m-8} 128 C${m-6} 122 ${m+6} 122 ${m+8} 128 C${m+6} 134 ${m-6} 134 ${m-8} 128 Z`, fill: onBolge(f) ? '#f4efe4' : 'var(--dolgu)', stroke: onBolge(f) ? 'var(--dolgu)' : '#0b7d7c', 'stroke-width':1.4 }));
+    if (!allon && t.includes('cekim')) ic.appendChild(el('path', { class:'isaret', d:`M4 40 L${tip.w-4} 140 M${tip.w-4} 40 L4 140`, stroke:'var(--cek)', 'stroke-width':3, 'stroke-linecap':'round' }));
+    g.appendChild(ic);
+    g.appendChild(el('text', { class:'no', x:p.x + tip.w/2, y: ust ? UST_Y + 164 : ALT_Y - 2, 'text-anchor':'middle' }, f));
+    svg.appendChild(g);
+  });
+  // Köprü bağlantıları
+  st.kopru.forEach(({ d: k, tip }) => {
+    const c = ceneOf(k[0]), a = yer[k[0]], z = yer[k[k.length - 1]];
+    const y = c === 'ust' ? UST_Y + 104 : ALT_Y + 150 - 104;
+    svg.appendChild(el('line', { class:'isaret', x1:a.x + a.w/2, y1:y, x2:z.x + z.w/2, y2:y, stroke: tip === 'mp' ? 'var(--mp)' : 'var(--kopru)', 'stroke-width':3, 'stroke-linecap':'round', opacity:.85 }));
+  });
+  if (kopruBas) { const g = svg.querySelector(`[data-f="${kopruBas}"]`); g && g.classList.add('secili'); }
+  ozet();
+}
+
+// ---------- Etkileşim ----------
+let basili = false, eylem = null, kopruBas = null;
+const ipucu = document.getElementById('tp-ipucu');
+function disAl(e){ const t = (e.target.closest ? e.target.closest('.dis') : null) || (document.elementFromPoint(e.clientX, e.clientY) || {}).closest?.('.dis'); return t ? Number(t.dataset.f) : null; }
+function dokun(f){
+  const red = izinli(f);
+  if (red) { if (!basili || eylem === null) uyar(red); return; }
+  if (mod === 'tedavi' && arac === 'kopru') return kopruTik(f);
+  const liste = mod === 'durum' ? st.bulgu : st.tedavi;
+  if (eylem === null) {
+    if (mod === 'tedavi' && arac === 'implant') { const im = st.impl[f]; eylem = !(im && im.marka === implMarka); }
+    else if (mod === 'tedavi' && arac === 'cekim') {
+      eylem = !(var_(liste, f, arac) && tipAl(f, arac) === cekimTur(f));
+      if (eylem && f % 10 === 8 && altTip.cekim !== 'gomulu') uyar(_('20 yaş dişleri gömülü diş operasyonu olarak planlanır.'), 'bilgi');
+    }
+    else eylem = !var_(liste, f, arac);
+  }
+  uygula(f, arac, eylem);
+}
+function kopruTik(f){
+  if (!kopruBas) { kopruBas = f; ciz(); return; }
+  if (ceneOf(kopruBas) !== ceneOf(f) || kopruBas === f) { kopruBas = f; ciz(); return; }
+  const d = ceneOf(f) === 'ust' ? UST : ALT;
+  let i = d.indexOf(kopruBas), j = d.indexOf(f); if (i > j) [i, j] = [j, i];
+  const yeni = d.slice(i, j + 1);
+  kaydet();
+  st.kopru = st.kopru.filter((k) => !k.d.some((x) => yeni.includes(x)));
+  st.kopru.push({ d: yeni, tip: altTip.kopru });
+  kopruBas = null; ciz();
+}
+svg.addEventListener('pointerdown', (e) => {
+  const f = disAl(e); if (!f) return;
+  e.preventDefault();
+  if (!(mod === 'tedavi' && arac === 'kopru')) { kaydet(); basili = true; eylem = null; yeniImpl = []; }
+  dokun(f); ciz();
+});
+svg.addEventListener('pointermove', (e) => {
+  const f = disAl(e);
+  if (f) { ipucu.textContent = `${f} · ${BOLGE[Math.floor(f/10)]} ${kucuk(AD[f%10])}`; ipucu.style.left = e.clientX + 12 + 'px'; ipucu.style.top = e.clientY + 14 + 'px'; ipucu.style.opacity = e.pointerType === 'mouse' ? 1 : 0; }
+  else ipucu.style.opacity = 0;
+  if (!basili || !f) return;
+  if (Number(svg.dataset.son) === f) return;
+  svg.dataset.son = f;
+  dokun(f); ciz();
+});
+addEventListener('pointerup', () => { const vardi = basili; basili = false; eylem = null; delete svg.dataset.son; if (vardi) ustSor(); });
+svg.addEventListener('pointerleave', () => (ipucu.style.opacity = 0));
+svg.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const f = Number(e.target.dataset?.f); if (!f) return;
+  e.preventDefault(); if (!(mod === 'tedavi' && arac === 'kopru')) kaydet(); eylem = null; yeniImpl = []; dokun(f); ciz(); ustSor();
+  svg.querySelector(`[data-f="${f}"]`)?.focus();
+});
+
+// ---------- İmplant eklenince: üstüne hangi diş? ----------
+const soru = document.getElementById('tp-soru');
+function ustSor(){
+  const f = yeniImpl.filter((x) => st.impl[x]); yeniImpl = [];
+  if (!f.length) return;
+  document.getElementById('tp-soru-bas').textContent = f.length > 1 ? _('{n} implantın üstüne hangi diş konsun?', { n: f.length }) : _('#{n} implantın üstüne hangi diş konsun?', { n: f[0] });
+  const sec = document.getElementById('tp-soru-sec');
+  sec.innerHTML = Object.entries(UST_BILGI).map(([k, v]) => `<button type="button" data-ustsec="${k}"><b>${v.ad}</b><span>${v.aciklama}</span></button>`).join('');
+  sec.onclick = (e) => {
+    const b = e.target.closest('[data-ustsec]'); if (!b) return;
+    f.forEach((x) => { if (st.impl[x]) st.impl[x].ust = b.dataset.ustsec; });
+    implUst = b.dataset.ustsec === 'yok' ? implUst : b.dataset.ustsec;
+    soru.hidden = true; araclariCiz(); ciz();
+  };
+  soru.hidden = false;
+  sec.querySelector('button')?.focus();
+}
+soru.addEventListener('click', (e) => { if (e.target === soru) soru.hidden = true; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !soru.hidden) soru.hidden = true; });
+
+// ---------- Paneller ----------
+const araclarEl = document.getElementById('tp-araclar');
+function araclariCiz(){
+  const liste = mod === 'durum' ? DURUM : TEDAVI;
+  if (!liste.some((x) => x.k === arac)) arac = liste[0].k;
+  const is0 = document.getElementById('tp-implSec'); araclarEl.after(is0);
+  araclarEl.after(document.getElementById('tp-altSec')); // içerik yenilenmeden önce dışarı al
+  araclarEl.innerHTML = liste.map((x) => `<button type="button" class="arac" data-arac="${x.k}" aria-pressed="${x.k === arac}"><span class="ikon"><svg viewBox="0 0 20 20">${IKON[x.k]}</svg></span><span>${x.ad}<small>${x.aciklama}</small></span></button>`).join('');
+  document.getElementById('tp-ceneBolum').style.display = mod === 'tedavi' ? '' : 'none';
+  const is = document.getElementById('tp-implSec');
+  const implBtn = araclarEl.querySelector('[data-arac="implant"]');
+  if (implBtn && !matchMedia('(max-width: 760px)').matches) implBtn.after(is); else araclarEl.after(is);
+  document.getElementById('tp-yonerge').innerHTML = YONERGE[mod];
+  const alt = ALT_SEC[arac];
+  const altEl = document.getElementById('tp-altSec');
+  const aBtn = araclarEl.querySelector(`[data-arac="${arac}"]`);
+  if (mod === 'tedavi' && alt) {
+    altEl.innerHTML = `<h3>${alt.bas}</h3><div class="ciplar">${Object.entries(alt.secenek).map(([k, v]) => `<button type="button" data-alt="${k}" aria-pressed="${k === altTip[arac]}">${v}</button>`).join('')}</div><p class="bilgi">${alt.bilgi[altTip[arac]]}</p>`;
+    altEl.hidden = false;
+    if (aBtn && !matchMedia('(max-width: 760px)').matches) aBtn.after(altEl); else araclarEl.after(altEl);
+  } else altEl.hidden = true;
+  is.style.display = mod === 'tedavi' && arac === 'implant' ? 'block' : 'none';
+  is.innerHTML = `<h3>${_('İmplant markası')}</h3><div class="ciplar">${MARKALAR.map((x) => `<button type="button" data-marka="${x}" aria-pressed="${x === implMarka}" title="${MARKA_ULKE[x][1]}">${BAYRAK[MARKA_ULKE[x][0]]}${x}</button>`).join('')}</div><h3>${_('İmplantın üstüne konacak diş')}</h3><div class="ciplar">${Object.entries(UST_YAPI).map(([k, v]) => `<button type="button" data-ust="${k}" aria-pressed="${k === implUst}">${v}</button>`).join('')}</div>`;
+  document.getElementById('tp-kopruNot').style.display = mod === 'tedavi' && arac === 'kopru' ? 'block' : 'none';
+  document.querySelectorAll('[data-mod]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mod === mod));
+  document.getElementById('tp-legend').innerHTML = [...DURUM, ...TEDAVI].map((x) => `<span><i style="background:${x.renk}"></i>${x.ad}</span>`).join('');
+  const aktif = [...DURUM, ...TEDAVI].find((x) => x.k === arac);
+  let ek = '';
+  if (mod === 'tedavi' && arac === 'implant') ek = ` · ${implMarka}`;
+  if (mod === 'tedavi' && ALT_SEC[arac]) ek = ` · ${ALT_SEC[arac].secenek[altTip[arac]]}`;
+  if (mod === 'tedavi' && arac === 'kanal') ek = ` · ${_('kök sayısı dişe göre otomatik')}`;
+  document.getElementById('tp-seciliIslem').innerHTML = `<span class="ikon"><svg viewBox="0 0 20 20">${IKON[arac]}</svg></span><span>${_('Seçili')}: <b>${aktif.ad}${ek}</b><span class="yol"> — ${arac === 'kopru' && mod === 'tedavi' ? _('köprünün başlangıç ve bitiş dişine dokunun') : _('şemada dişe dokunun')}</span></span><span class="degistir">${_('Değiştir')} ▾</span>`;
+  // Telefon: ek seçimler şeridin altına, kısa yönerge
+  const tel = matchMedia('(max-width: 760px)').matches;
+  const mAlt = document.getElementById('tp-mAlt');
+  if (tel) { mAlt.append(is, altEl); }
+  const yol = arac === 'kopru' && mod === 'tedavi' ? _('Köprünün başlangıç ve bitiş dişine dokunun; aradaki dişler köprü olur.')
+    : arac === 'cekim' && mod === 'tedavi' ? _('Çekilecek dişe dokunun. 20 yaş dişleri otomatik olarak gömülü diş operasyonu sayılır.')
+    : arac === 'kanal' && mod === 'tedavi' ? _('Kanal yapılacak dişe dokunun. Kök sayısı dişe göre otomatik belirlenir.')
+    : mod === 'durum' ? _('Şemada {ad} olan dişe dokunun. Tekrar dokunursanız kalkar.', { ad: kucuk(aktif.ad) })
+    : _('Şemada {ad} istediğiniz dişe dokunun. Tekrar dokunursanız kalkar.', { ad: kucuk(aktif.ad) });
+  document.getElementById('tp-mNot').textContent = yol;
+}
+document.getElementById('tp-altSec').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-alt]'); if (!b) return;
+  altTip[arac] = b.dataset.alt; araclariCiz(); ciz();
+});
+document.getElementById('tp-implSec').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.marka) implMarka = b.dataset.marka; if (b.dataset.ust) implUst = b.dataset.ust;
+  araclariCiz();
+});
+araclarEl.addEventListener('click', (e) => { const b = e.target.closest('[data-arac]'); if (!b) return; arac = b.dataset.arac; kopruBas = null; araclariCiz(); ciz(); });
+document.querySelectorAll('[data-mod]').forEach((b) => b.addEventListener('click', () => { mod = b.dataset.mod; kopruBas = null; araclariCiz(); ciz(); }));
+function ceneTemizle(c){ // All-on / tam protez seçilince o çenedeki tek tek tedaviler kalkar (geri al ile döner)
+  const d = c === 'ust' ? UST : ALT;
+  d.forEach((f) => { if (f % 10 !== 8) { delete st.tedavi[f]; delete st.impl[f]; if (st.tip) delete st.tip[f]; } });
+  st.kopru = st.kopru.filter((k) => ceneOf(k.d[0]) !== c);
+}
+document.querySelectorAll('[data-allon]').forEach((b) => b.addEventListener('click', () => {
+  const [c, n] = b.dataset.allon.split('-'); kaydet();
+  st.allon[c] = st.allon[c] === Number(n) ? null : Number(n);
+  if (st.allon[c]) { st.protez[c] = false; ceneTemizle(c); }
+  ciz();
+}));
+document.querySelectorAll('[data-agiz]').forEach((b) => b.addEventListener('click', () => {
+  kaydet(); st.agiz = st.agiz === b.dataset.agiz ? null : b.dataset.agiz; ciz();
+}));
+document.querySelectorAll('[data-protez]').forEach((b) => b.addEventListener('click', () => {
+  const c = b.dataset.protez; kaydet();
+  st.protez[c] = !st.protez[c];
+  if (st.protez[c]) { st.allon[c] = null; ceneTemizle(c); }
+  ciz();
+}));
+document.getElementById('tp-geri').addEventListener('click', () => { const s = gecmis.pop(); if (s) { st = JSON.parse(s); kopruBas = null; ciz(); } });
+document.getElementById('tp-temizle').addEventListener('click', () => { kaydet(); st = bos(); kopruBas = null; ciz(); });
+
+const sirala = (a) => [...a].sort((x, y) => { const o = [...UST, ...ALT]; return o.indexOf(x) - o.indexOf(y); });
+function ozet(){
+  document.querySelectorAll('[data-allon]').forEach((b) => { const [c, n] = b.dataset.allon.split('-'); b.setAttribute('aria-pressed', st.allon[c] === Number(n)); });
+  document.querySelectorAll('[data-protez]').forEach((b) => b.setAttribute('aria-pressed', Boolean(st.protez[b.dataset.protez])));
+  document.querySelectorAll('[data-agiz]').forEach((b) => b.setAttribute('aria-pressed', st.agiz === b.dataset.agiz));
+  document.querySelectorAll('.cene-kart').forEach((k) => k.classList.toggle('secili', Boolean(k.querySelector('[aria-pressed="true"]'))));
+  // Bulgular
+  const bl = document.getElementById('tp-bulgular');
+  const satB = DURUM.map((d) => { const f = sirala(Object.keys(st.bulgu).filter((x) => st.bulgu[x].includes(d.k)).map(Number)); return f.length ? `<div class="bulgu"><span class="nokta" style="background:${d.renk}"></span>${d.ad}<span class="disler">${f.map((x) => `<span>${x}</span>`).join('')}</span></div>` : ''; }).join('');
+  bl.innerHTML = satB || `<p class="plan-bos">${_('"1 · Dişlerimin durumu" adımında eksik, çürük ya da kırık dişlerinizi işaretleyin.')}</p>`;
+  // Tedaviler
+  const satir = [];
+  ['ust','alt'].forEach((c) => {
+    const cn = c === 'ust' ? _('üst çene') : _('alt çene');
+    if (st.allon[c]) satir.push({ renk:'var(--zirk)', ad:`All-on-${st.allon[c]} (${cn})`, alt:_('{n} implant üzerine sabit protez', { n: st.allon[c] }), disler:ALLON_IMPLANT[st.allon[c]][c], adet:_('1 çene'), sil:`allon:${c}` });
+    else if (st.protez[c]) satir.push({ renk:'#c06a82', ad:`${_('Tam protez')} (${cn})`, alt:_('Damaklı, takılıp çıkarılan diş seti'), disler:[], adet:_('1 çene'), sil:`protez:${c}` });
+  });
+  st.kopru.forEach(({ d: k, tip }, i) => satir.push({ renk: tip === 'mp' ? 'var(--mp)' : 'var(--kopru)', ad:_(tip === 'mp' ? 'Metal destekli porselen köprü ({n} üyeli)' : 'Zirkonyum köprü ({n} üyeli)', { n: k.length }), alt:`${_('Ayaklar')}: ${k[0]}, ${k[k.length-1]}`, disler:k, adet:_('{n} diş', { n: k.length }), sil:`kopru:${i}` }));
+  const dis = (k) => sirala(Object.keys(st.tedavi).filter((d) => st.tedavi[d].includes(k)).map(Number));
+  // İmplantlar markaya göre, üst yapılar türüne göre
+  const imp = Object.entries(st.impl).filter(([f]) => var_(st.tedavi, f, 'implant'));
+  MARKALAR.forEach((mk) => { const f = sirala(imp.filter(([, v]) => v.marka === mk).map(([d]) => Number(d))); if (f.length) satir.push({ renk:'var(--impl)', ad:_('{marka} implant', { marka: mk }), alt:'', disler:f, adet:_('{n} adet', { n: f.length }), sil:`marka:${mk}` }); });
+  ['zirk','mp'].forEach((u) => { const f = sirala(imp.filter(([, v]) => v.ust === u).map(([d]) => Number(d))); if (f.length) satir.push({ renk: u === 'zirk' ? 'var(--zirk)' : 'var(--mp)', ad:UST_YAPI[u], alt:'', disler:f, adet:_('{n} diş', { n: f.length }), sil:`ust:${u}` }); });
+  [['zirk',_('Zirkonyum kaplama'),'var(--zirk)'],['emax',_('E-max / lamina'),'var(--emax)'],['mp',_('Metal destekli porselen kaplama'),'var(--mp)']].forEach(([k, ad, r]) => { const f = dis(k); if (f.length) satir.push({ renk:r, ad, alt:'', disler:f, adet:_('{n} diş', { n: f.length }), sil:`t:${k}` }); });
+  const turlu = (k, v, ad, r, vars) => { const f = dis(k).filter((d) => (tipAl(d, k) || vars) === v); if (f.length) satir.push({ renk:r, ad, alt:'', disler:f, adet:_('{n} diş', { n: f.length }), sil:`tt:${k}:${v}` }); };
+  turlu('cekim','normal',_('Diş çekimi (basit)'),'var(--cek)','normal'); turlu('cekim','zor',_('Komplikasyonlu diş çekimi'),'var(--cek)','normal'); turlu('cekim','cerrahi',_('Cerrahi diş çekimi'),'var(--cek)','normal'); turlu('cekim','gomulu',_('Gömülü diş operasyonu (20 yaş)'),'var(--cek)','normal');
+  { const f = dis('kanal'), tek = f.filter((d) => kanalTur(d) === 'tek'), cok = f.filter((d) => kanalTur(d) === 'cok');
+    if (tek.length) satir.push({ renk:'var(--kanal)', ad:_('Kanal tedavisi (tek köklü diş)'), alt:'', disler:tek, adet:_('{n} diş', { n: tek.length }), sil:'tt:kanal:tek' });
+    if (cok.length) satir.push({ renk:'var(--kanal)', ad:_('Kanal tedavisi (2–3 köklü diş)'), alt:'', disler:cok, adet:_('{n} diş', { n: cok.length }), sil:'tt:kanal:cok' }); }
+  { const f = dis('retre'); if (f.length) satir.push({ renk:'var(--retre)', ad:_('Kanal tekrarı'), alt:'', disler:f, adet:_('{n} diş', { n: f.length }), sil:'t:retre' }); }
+  if (st.agiz) satir.push({ renk:'var(--dolgu)', ad: st.agiz === 'dtt' ? _('Diş taşı temizliği') : _('Beyazlatma + diş taşı temizliği'), alt: st.agiz === 'dtt' ? _('Tam ağız, ultrasonik') : _('Kombine paket'), disler:[], adet:_('Tüm ağız'), sil:'agiz:x' });
+  const dl = dis('dolgu'), on = dl.filter(onBolge), arka = dl.filter((f) => !onBolge(f));
+  if (on.length) satir.push({ renk:'var(--dolgu)', ad:_('Estetik dolgu (ön bölge)'), alt:'', disler:on, adet:_('{n} diş', { n: on.length }), sil:'dolgu:on' });
+  if (arka.length) satir.push({ renk:'var(--dolgu)', ad:_('Dolgu'), alt:'', disler:arka, adet:_('{n} diş', { n: arka.length }), sil:'dolgu:arka' });
+  const say = satir.length;
+  const ms = document.getElementById('tp-mSay'); if (ms) ms.textContent = say ? _('{n} tedavi', { n: say }) : _('henüz tedavi yok');
+  const sabit = `<div class="satir"><span class="renk" style="background:var(--yap)"></span><div><b>${_('Muayene ve 3D tomografi')}</b><small style="color:var(--sol)">${_('Panoramik röntgen dahil')}</small></div><div style="text-align:right"><div class="adet" style="color:var(--yap)">${_('Plana dahil')}</div></div></div>`;
+  document.getElementById('tp-plan').innerHTML = sabit + (satir.length ? satir.map((s) => `<div class="satir"><span class="renk" style="background:${s.renk}"></span><div><b>${s.ad}</b>${s.alt ? `<small style="color:var(--sol)">${s.alt}</small>` : ''}<div class="disler">${s.disler.map((d) => `<span>#${d}</span>`).join('')}</div></div><div style="text-align:right"><div class="adet">${s.adet}</div><button class="sil" type="button" data-sil="${s.sil}" aria-label="${_('{ad} kaldır', { ad: s.ad })}">×</button></div></div>`).join('') : `<p class="plan-bos">${_('Soldan bir işlem seçip dişlere dokunun.')}</p>`);
+}
+document.getElementById('tp-plan').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sil]'); if (!b) return; kaydet();
+  const [tur, v, w] = b.dataset.sil.split(':');
+  if (tur === 'allon') st.allon[v] = null;
+  if (tur === 'protez') st.protez[v] = false;
+  if (tur === 'agiz') st.agiz = null;
+  if (tur === 'tt') Object.keys(st.tedavi).forEach((f) => { const tur_ = v === 'kanal' ? kanalTur(Number(f)) : (tipAl(f, v) || 'normal'); if (var_(st.tedavi, f, v) && tur_ === w) { kaldir(st.tedavi, f, v); tipSil(f, v); } });
+  if (tur === 'kopru') st.kopru.splice(Number(v), 1);
+  if (tur === 't') Object.keys(st.tedavi).forEach((f) => { kaldir(st.tedavi, f, v); tipSil(f, v); });
+  if (tur === 'marka') Object.keys(st.impl).forEach((f) => { if (st.impl[f].marka === v) { kaldir(st.tedavi, f, 'implant'); delete st.impl[f]; } });
+  if (tur === 'ust') Object.keys(st.impl).forEach((f) => { if (st.impl[f].ust === v) st.impl[f].ust = 'yok'; });
+  if (tur === 'dolgu') Object.keys(st.tedavi).forEach((f) => { if ((v === 'on') === onBolge(Number(f))) kaldir(st.tedavi, f, 'dolgu'); });
+  ciz();
+});
+
+// ---------- Telefon: işlem listesi (alttan açılır) ----------
+const sheet = document.getElementById('tp-sheet');
+const telMi = () => matchMedia('(max-width: 760px)').matches;
+function sheetCiz(){
+  const it = (x) => `<button type="button" class="s-it${x.k === arac ? ' on' : ''}" data-sarac="${x.k}"><span class="ikon"><svg viewBox="0 0 20 20">${IKON[x.k]}</svg></span><span><b>${x.ad}</b><small>${x.aciklama}</small></span></button>`;
+  let h;
+  if (mod === 'durum') {
+    document.getElementById('tp-sheet-bas').textContent = _('Dişinizde ne var?');
+    h = DURUM.map(it).join('');
+  } else {
+    document.getElementById('tp-sheet-bas').textContent = _('Ne yaptırmak istiyorsunuz?');
+    const cene = (tur, ad, aciklama, veri) => {
+      const on = (c) => (tur === 'protez' ? st.protez[c] : st.allon[c] === Number(tur.slice(-1)));
+      return `<div class="s-cene${on('ust') || on('alt') ? ' on' : ''}">${ceneCizim(tur)}<span><b>${ad}</b><small>${aciklama}</small></span><div class="cene-sec">${['ust', 'alt'].map((c) => `<button type="button" data-${veri}="${tur === 'protez' ? c : `${c}-${tur.slice(-1)}`}" aria-pressed="${on(c)}">${c === 'ust' ? _('Üst çene') : _('Alt çene')}</button>`).join('')}</div></div>`;
+    };
+    h = `<div class="s-grup">${_('TEK TEK DİŞLER')}</div>${TEDAVI.map(it).join('')}
+      <div class="s-grup">${_('DİŞLERİN TAMAMI EKSİKSE')}</div>
+      ${cene('allon4', 'All-on-4', _('4 implant üzerine sabit, çıkmayan diş'), 'sallon')}
+      ${cene('allon6', 'All-on-6', _('6 implant üzerine sabit, daha güçlü tutunma'), 'sallon')}
+      ${cene('protez', _('Tam protez'), _('Damaklı, takılıp çıkarılan diş seti'), 'sprotez')}
+      <div class="s-grup">${_('TÜM AĞIZ')}</div>
+      <button type="button" class="s-it${st.agiz === 'dtt' ? ' on' : ''}" data-sagiz="dtt"><span class="ikon"><svg viewBox="0 0 20 20">${IKON.dolgu}</svg></span><span><b>${_('Diş taşı temizliği')}</b><small>${_('Tam ağız, ultrasonik (detertraj)')}</small></span></button>
+      <button type="button" class="s-it${st.agiz === 'beyaz_dtt' ? ' on' : ''}" data-sagiz="beyaz_dtt"><span class="ikon"><svg viewBox="0 0 20 20">${IKON.renk}</svg></span><span><b>${_('Beyazlatma + diş taşı temizliği')}</b><small>${_('Kombine paket')}</small></span></button>`;
+  }
+  document.getElementById('tp-sheetIc').innerHTML = h;
+}
+function sheetAc(){ sheetCiz(); sheet.hidden = false; document.body.style.overflow = 'hidden'; }
+function sheetKapat(){ sheet.hidden = true; document.body.style.overflow = ''; }
+document.getElementById('tp-seciliIslem').addEventListener('click', () => { if (telMi()) sheetAc(); });
+sheet.addEventListener('click', (e) => {
+  if (e.target.closest('[data-sheet-kapat]')) return sheetKapat();
+  const a = e.target.closest('[data-sarac]');
+  if (a) { arac = a.dataset.sarac; kopruBas = null; araclariCiz(); ciz(); return sheetKapat(); }
+  const b = e.target.closest('[data-sallon],[data-sprotez],[data-sagiz]');
+  if (!b) return;
+  const hedef = b.dataset.sallon ? `[data-allon="${b.dataset.sallon}"]` : b.dataset.sprotez ? `[data-protez="${b.dataset.sprotez}"]` : `[data-agiz="${b.dataset.sagiz}"]`;
+  document.querySelector(`#tp-ceneBolum ${hedef}`)?.click();
+  sheetKapat();
+});
+// Telefon alt çubuğu: plan aracı ekrandayken sitenin Ara/WhatsApp/Randevu çubuğunun yerine geçer
+const mBar = document.getElementById('tp-mBar');
+const tpKok = document.getElementById('tedavi-plani-arac');
+new IntersectionObserver(([g]) => {
+  const goster = g.isIntersecting && telMi();
+  mBar.hidden = !goster;
+  document.body.classList.toggle('tp-mbar-acik', goster);
+}, { rootMargin: '-30% 0px -30% 0px' }).observe(tpKok);
+document.getElementById('tp-mGonder').addEventListener('click', () => {
+  const panel = document.getElementById('tp-plan').closest('.panel');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!document.getElementById('tp-gonder').hidden) document.getElementById('tp-gonder').click();
+});
+
+// ---------- Tüm çene çizimleri (alt çene, önden) ----------
+function ceneCizim(tur){
+  const vida = (x, aci) => `<g transform="rotate(${aci} ${x} 37)"><path d="M${x-3.2} 37h6.4l-1 21q-2.2 3-4.4 0Z" fill="#d5dbe2" stroke="#6b7785" stroke-width=".8"/>${[41,45,49,53].map((y) => `<path d="M${x-3} ${y}l6-1.6" stroke="#6b7785" stroke-width=".7"/>`).join('')}</g>`;
+  const disler = Array.from({ length: 12 }, (_, i) => { const x = 9 + i * 8.6, h = i < 2 || i > 9 ? 13 : i < 4 || i > 7 ? 15 : 17; return `<rect x="${x}" y="${31 - h}" width="7.4" height="${h}" rx="3" fill="#fff" stroke="#a9b8c6" stroke-width=".8"/>`; }).join('');
+  const kemik = '<path d="M4 34h112v18q0 16-14 16H18Q4 68 4 52Z" fill="#f4ead6" stroke="#e1d2b2" stroke-width=".8"/>';
+  const dis_eti = tur === 'protez' ? '<path d="M4 28h112v8q-56 6-112 0Z" fill="#f2a9b6" stroke="#d98394" stroke-width=".8"/>' : '<rect x="5" y="28" width="110" height="8" rx="4" fill="#f6c9cf" stroke="#e3a0ab" stroke-width=".8"/>';
+  const vidalar = tur === 'allon4' ? [vida(40, 0), vida(80, 0), vida(20, 30), vida(100, -30)].join('') : tur === 'allon6' ? [16, 32, 48, 72, 88, 104].map((x) => vida(x, 0)).join('') : '';
+  const etiket = tur === 'protez' ? `<text x="60" y="58" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9a8f78">${_('takılıp çıkarılır')}</text>` : '';
+  return `<svg viewBox="0 0 120 72" aria-hidden="true">${kemik}${vidalar}${dis_eti}${disler}${etiket}</svg>`;
+}
+document.querySelectorAll('[data-ciz]').forEach((e) => { e.innerHTML = ceneCizim(e.dataset.ciz); });
+
+// Başlangıç
+araclariCiz(); ciz();
+
+// Menüden gelince mobil menüyü kapat
+document.querySelectorAll('.mobil-panel a[href$="#tedavi-plani"]').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+// ---------- Fiyatlı planı gönder (SMS kodu → ERP → WhatsApp / SMS) ----------
+{
+  const API = 'https://dentgoo.app/api';
+  const $ = (id) => document.getElementById(id);
+  const form = $('tp-form');
+  const not = $('tp-gonderNot');
+  const mesaj = (m, tur = '') => { $('tp-mesaj').textContent = m; $('tp-mesaj').className = `tp-mesaj ${tur}`; };
+  const doluMu = () => Object.keys(st.tedavi).length || st.kopru.length || st.allon.ust || st.allon.alt || st.protez.ust || st.protez.alt || st.agiz;
+  let zaman;
+  $('tp-gonder').addEventListener('click', () => {
+    if (!doluMu()) { not.textContent = _('Önce soldaki "2 · İstediğim tedavi" adımında bir tedavi seçip dişlere dokunun.'); not.hidden = false; return; }
+    not.hidden = true;
+    form.hidden = false;
+    acilis = acilis || Date.now();
+    $('tp-gonder').hidden = true;
+    form.querySelector('select').focus();
+  });
+  const istek = async (yol, govde) => {
+    const r = await fetch(`${API}/${yol}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(govde) });
+    let b = {}; try { b = await r.json(); } catch {}
+    if (!r.ok) throw new Error(r.status === 429 && YABANCI ? _("Bu numaraya tedavi planınız zaten gönderildi. Değişiklik için bize WhatsApp'tan yazın, ekibimiz yardımcı olacak.") : (YABANCI ? '' : b.error) || _('Şu an gönderilemedi, lütfen kliniği arayın.'));
+    return b;
+  };
+  let acilis = 0; // form açıldığı an: 3 saniyeden kısa sürede gönderilen form programdır
+  const tuzak = () => ({ web: String(new FormData(form).get('web') || ''), sure: acilis ? Date.now() - acilis : 0 });
+  const alanlar = () => { const d = new FormData(form); return { klinik: String(d.get('klinik') || ''), ad: String(d.get('ad') || '').trim(), tel: String(d.get('tel') || '').trim(), kvkk: Boolean(d.get('kvkk')), kod: String(d.get('kod') || '').trim() }; };
+  const trCep = (t) => /^(90|0)?5\d{9}$/.test(t.replace(/\D/g, '').replace(/^0090/, '90'));
+  const yabanciTel = (t) => /^\+?\d[\d\s()-]{7,18}$/.test(t.trim()) && t.replace(/\D/g, '').length >= 9;
+  const kontrol = (a) => {
+    if (!a.klinik) return _('Lütfen bir klinik seçin.');
+    if (a.ad.length < 3) return _('Lütfen adınızı ve soyadınızı yazın.');
+    if (YABANCI ? !(trCep(a.tel) || yabanciTel(a.tel)) : !trCep(a.tel)) return YABANCI ? _('Lütfen telefon numaranızı ülke koduyla yazın (ör. +359 …).') : 'Lütfen 05 ile başlayan cep telefonu numaranızı yazın.';
+    if (!a.kvkk) return _('Devam etmek için onay kutusunu işaretleyin.');
+    if (!doluMu()) return _('Planınızda tedavi yok.');
+    return '';
+  };
+  const kodGonder = async () => {
+    const a = alanlar(); const h = kontrol(a); if (h) return mesaj(h, 'hata');
+    if (!trCep(a.tel)) return gonder(true); // yurt dışı numaraya SMS kodu gitmez
+    const btn = $('tp-kodGonder'); btn.disabled = true; mesaj(_('Onay kodu gönderiliyor…'));
+    try {
+      await istek('randevu?islem=kod', { tel: a.tel, amac: 'plan', ...tuzak() });
+      $('tp-kodAlani').hidden = false; btn.hidden = true; $('tp-planGonder').hidden = false; form.querySelector('[name=kod]').focus();
+      mesaj(_('Telefonunuza 6 haneli bir kod gönderdik. Kodu yazıp "Planımı gönder"e basın.'), 'iyi');
+      clearTimeout(zaman); zaman = setTimeout(() => { $('tp-yeniden').hidden = false; }, 30000);
+    } catch (e) { mesaj(e.message, 'hata'); } finally { btn.disabled = false; }
+  };
+  const gonder = async (kodsuz) => {
+    const a = alanlar(); const h = kontrol(a); if (h) return mesaj(h, 'hata');
+    if (!kodsuz && !/^\d{6}$/.test(a.kod)) return mesaj(_('Lütfen SMS ile gelen 6 haneli kodu yazın.'), 'hata');
+    let k = {}; try { k = JSON.parse(localStorage.getItem('ykaynak') || 'null') || {}; } catch {}
+    mesaj(_('Planınız gönderiliyor…'));
+    try {
+      const r = await istek('plan?islem=gonder', { ad: a.ad, tel: a.tel, klinik: a.klinik, kvkk: a.kvkk, kod: kodsuz ? '' : a.kod, st, dil: DIL, s: k.s || '', c: k.c || '', w: 'aplus', ...tuzak() });
+      clearTimeout(zaman);
+      document.dispatchEvent(new CustomEvent('takip', { detail: { t: 'form', el: form } }));
+      form.hidden = true;
+      const t = $('tp-tamam');
+      // Sitede fiyat ya da fiyata giden bağlantı gösterilmez; plan yalnızca hastanın telefonuna gider
+      t.innerHTML = r.dogrulandi
+        ? `<b>${_('Planınız hazır')} ✓</b>${_("Planınızı WhatsApp'ınıza gönderdik. Birkaç dakika içinde gelmezse SMS ile gelir. Ekibimiz ayrıca sizi arayacak.")}`
+        : r.whatsapp
+        ? `<b>${_('Planınız hazır')} ✓</b>${_("Planınızı WhatsApp'ınıza gönderdik. Birkaç dakika içinde gelmezse ekibimiz sizinle WhatsApp'tan ya da telefonla iletişime geçecek.")}`
+        : `<b>${_('Planınız bize ulaştı')} ✓</b>${YABANCI ? _("Ekibimiz kısa süre içinde sizinle WhatsApp'tan ya da telefonla iletişime geçip planınızı iletecek.") : 'Numaranız doğrulanmadığı için planınızı otomatik gönderemedik. Ekibimiz kısa süre içinde sizi arayıp planınızı iletecek.'}`;
+      t.hidden = false;
+    } catch (e) { mesaj(e.message, 'hata'); }
+  };
+  $('tp-kodGonder').addEventListener('click', kodGonder);
+  $('tp-yeniden').addEventListener('click', kodGonder);
+  form.addEventListener('submit', (e) => { e.preventDefault(); gonder(false); });
+}
+
+</script>

@@ -107,11 +107,14 @@ async function main() {
   const eski = Object.fromEntries(JSON.parse(fs.readFileSync(CIKTI, 'utf8')).map((d) => [d.id, d]));
 
   const secilen = liste
-    .map((d) => ({ d, klinikler: (d.clinics || []).filter((c) => c && (c.days || []).length).map((c) => String(c.clinicId)).filter((c) => KLINIKLER.includes(c)) }))
+    .map((d) => {
+      const calisma = (d.clinics || []).filter((c) => c && (c.days || []).length && KLINIKLER.includes(String(c.clinicId))).map((c) => ({ id: String(c.clinicId), gunler: c.days.map(String) }));
+      return { d, calisma, klinikler: calisma.map((c) => c.id) };
+    })
     .filter((x) => x.d && x.d.id && (x.d.displayName || x.d.name) && x.klinikler.length);
 
   const sonuc = [];
-  for (const { d, klinikler } of secilen) {
+  for (const { d, klinikler, calisma } of secilen) {
     const isim = adDuzelt(d.displayName || d.name);
     const id = slug(isim);
     const unvanTr = String(d.subtitle || d.title || 'Diş Hekimi').trim();
@@ -127,6 +130,7 @@ async function main() {
       id, isim,
       resim: await fotoIndir(d, id),
       klinikler,
+      calisma,
       uzmanlik_alanlari: alanlar,
       unvan, alt_unvan: alt, ozgecmis,
       dernekler: eski[id]?.dernekler || TDB

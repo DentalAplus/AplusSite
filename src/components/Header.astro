@@ -25,22 +25,22 @@ const getLangLink = (targetLang) => {
 // 3. MENÜ SÖZLÜĞÜ (4 DİL İÇİN - TEDAVİLER EKLENDİ)
 const ui = {
   tr: { 
-    home: "Ana Sayfa", treatments: "Diş Tedavileri", docs: "Hekimlerimiz", silivriDocs: "Silivri Hekimleri", catalcaDocs: "Çatalca Hekimleri", clinics: "Kliniklerimiz", silivri: "Silivri Şubesi", catalca: "Çatalca Şubesi", about: "Hakkımızda", contact: "İletişim",
+    randevu: "Online Randevu", plan: "Tedavi Planı", home: "Ana Sayfa", treatments: "Diş Tedavileri", docs: "Hekimlerimiz", silivriDocs: "Silivri Hekimleri", catalcaDocs: "Çatalca Hekimleri", clinics: "Kliniklerimiz", silivri: "Silivri Şubesi", catalca: "Çatalca Şubesi", about: "Hakkımızda", contact: "İletişim",
     // Tedavi Çevirileri
     t_whitening: "Diş Beyazlatma", t_aesthetic: "Estetik Diş Hekimliği", t_zirconium: "Zirkonyum Dişler", t_emax: "E-Max & Empress Porselen", t_lamina: "Porselen Lamina Dişler", t_inley: "Inley ve Onley Dolgular", t_filling: "Estetik Dolgular", t_hollywood: "Hollywood Smile", t_smile: "Gülüş Tasarımı", t_ortho: "Ortodonti (Şeffaf Plak & Tel)", t_implant: "Implant Tedavisi", t_surgery: "Ağız ve Çene Cerrahisi", t_all4: "All On 4 İmplantlar", t_all6: "All On 6 İmplantlar", t_perio: "Diş Eti Tedavileri (Periodontoloji)", t_pedo: "Çocuk Diş Hekimliği (Pedodonti)"
   },
   en: { 
-    home: "Home", treatments: "Treatments", docs: "Our Doctors", silivriDocs: "Silivri Doctors", catalcaDocs: "Catalca Doctors", clinics: "Our Clinics", silivri: "Silivri Branch", catalca: "Catalca Branch", about: "About Us", contact: "Contact",
+    randevu: "Book Online", plan: "Treatment Plan", home: "Home", treatments: "Treatments", docs: "Our Doctors", silivriDocs: "Silivri Doctors", catalcaDocs: "Catalca Doctors", clinics: "Our Clinics", silivri: "Silivri Branch", catalca: "Catalca Branch", about: "About Us", contact: "Contact",
     // Tedavi Çevirileri
     t_whitening: "Teeth Whitening", t_aesthetic: "Aesthetic Dentistry", t_zirconium: "Zirconium Crowns", t_emax: "E-Max & Empress", t_lamina: "Porcelain Laminate Veneers", t_inley: "Inlays and Onlays", t_filling: "Aesthetic Fillings", t_hollywood: "Hollywood Smile", t_smile: "Smile Design", t_ortho: "Orthodontics (Invisalign & Braces)", t_implant: "Implant Treatment", t_surgery: "Oral & Maxillofacial Surgery", t_all4: "All On 4 Implants", t_all6: "All On 6 Implants", t_perio: "Gum Treatments (Periodontology)", t_pedo: "Pediatric Dentistry (Pedodontics)"
   },
   de: { 
-    home: "Startseite", treatments: "Behandlungen", docs: "Unsere Ärzte", silivriDocs: "Silivri Ärzte", catalcaDocs: "Catalca Ärzte", clinics: "Unsere Kliniken", silivri: "Silivri Filiale", catalca: "Catalca Filiale", about: "Über Uns", contact: "Kontakt",
+    randevu: "Online-Termin", plan: "Behandlungsplan", home: "Startseite", treatments: "Behandlungen", docs: "Unsere Ärzte", silivriDocs: "Silivri Ärzte", catalcaDocs: "Catalca Ärzte", clinics: "Unsere Kliniken", silivri: "Silivri Filiale", catalca: "Catalca Filiale", about: "Über Uns", contact: "Kontakt",
     // Tedavi Çevirileri
     t_whitening: "Zahnaufhellung (Bleaching)", t_aesthetic: "Ästhetische Zahnheilkunde", t_zirconium: "Zirkonium-Kronen", t_emax: "E-Max & Empress", t_lamina: "Porzellan-Laminat-Veneers", t_inley: "Inlays und Onlays", t_filling: "Ästhetische Füllungen", t_hollywood: "Hollywood Smile", t_smile: "Lächeln-Design", t_ortho: "Kieferorthopädie (Invisalign & Spangen)", t_implant: "Implantatbehandlung", t_surgery: "Mund-, Kiefer- und Gesichtschirurgie", t_all4: "All-On-4 Implantate", t_all6: "All-On-6 Implantate", t_perio: "Zahnfleischbehandlungen (Parodontologie)", t_pedo: "Kinderzahnheilkunde (Pedodontie)"
   },
   bg: { 
-    home: "Начало", treatments: "Лечения", docs: "Нашите лекари", silivriDocs: "Лекари в Силиври", catalcaDocs: "Лекари в Чаталджа", clinics: "Нашите клиники", silivri: "Клон Силиври", catalca: "Клон Чаталджа", about: "За нас", contact: "Контакт",
+    randevu: "Онлайн час", plan: "План за лечение", home: "Начало", treatments: "Лечения", docs: "Нашите лекари", silivriDocs: "Лекари в Силиври", catalcaDocs: "Лекари в Чаталджа", clinics: "Нашите клиники", silivri: "Клон Силиври", catalca: "Клон Чаталджа", about: "За нас", contact: "Контакт",
     // Tedavi Çevirileri
     t_whitening: "Избелване на зъби", t_aesthetic: "Естетична дентална медицина", t_zirconium: "Циркониеви коронки", t_emax: "E-Max и Empress", t_lamina: "Порцеланови ламинатни фасети", t_inley: "Инлеи и онлеи", t_filling: "Естетични пломби", t_hollywood: "Холивудска усмивка", t_smile: "Дизайн на усмивката", t_ortho: "Ортодонтия (Алайнери и брекети)", t_implant: "Имплантологично лечение", t_surgery: "Орална и лицево-челюстна хирургия", t_all4: "Импланти All-On-4", t_all6: "Импланти All-On-6", t_perio: "Лечение на венци (Пародонтология)", t_pedo: "Детска дентална медицина (Педодонтия)"
   }
@@ -59,7 +59,7 @@ const catalcaDoktorlari = doktorlarData.filter(doktor => doktor.klinikler.includ
       <img src="/images/LOGONEW4.svg" alt="Dental Implant Clinic A Plus Logo" class="h-10 lg:h-12 w-auto max-w-[150px] lg:max-w-[200px] object-contain" width="200" height="48" />
     </a>
     
-    <nav class="hidden lg:flex flex-1 justify-center items-center gap-2 xl:gap-5 font-semibold text-gray-700 text-[13px] xl:text-sm whitespace-nowrap">
+    <nav class="hidden xl:flex flex-1 justify-center items-center gap-2 xl:gap-4 2xl:gap-5 font-semibold text-gray-700 text-[13px] xl:text-sm whitespace-nowrap">
       
       <a href={`/${currentLang}`} class="hover:text-klinik-turuncu transition-colors">{t.home}</a>
 
@@ -142,6 +142,8 @@ const catalcaDoktorlari = doktorlarData.filter(doktor => doktor.klinikler.includ
         </ul>
       </div>
 
+      <a href={`/${currentLang}/randevu`} class="hover:text-klinik-turuncu transition-colors">{t.randevu}</a>
+      <a href={`/${currentLang}/tedavi-plani`} class="hover:text-klinik-turuncu transition-colors">{t.plan}</a>
       <a href={`/${currentLang}/hakkimizda`} class="hover:text-klinik-turuncu transition-colors">{t.about}</a>
       <a href={`/${currentLang}/kvkk`} class="hover:text-klinik-turuncu transition-colors">KVKK</a>
       <a href={`/${currentLang}/iletisim`} class="hover:text-klinik-turuncu transition-colors">{t.contact}</a>
@@ -149,7 +151,7 @@ const catalcaDoktorlari = doktorlarData.filter(doktor => doktor.klinikler.includ
 
     <div class="flex items-center gap-2 xl:gap-4 z-50">
       
-      <div class="hidden xl:flex items-center gap-2 border-r border-gray-200 pr-3">
+      <div class="hidden 2xl:flex items-center gap-2 border-r border-gray-200 pr-3">
         <a href="https://www.instagram.com/dentaltrakya/" aria-label="Instagram Sayfamız" target="_blank" class="text-gray-400 hover:text-[#E1306C] transition-colors" title="Instagram">
           <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 xl:w-5 xl:h-5"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         </a>
@@ -161,7 +163,7 @@ const catalcaDoktorlari = doktorlarData.filter(doktor => doktor.klinikler.includ
         </a>
       </div>
 
-      <div class="relative group hidden lg:block pr-1 xl:pr-2">
+      <div class="relative group hidden xl:block pr-1 xl:pr-2">
         <button aria-label="Dil Seçimi" class="flex items-center gap-1 font-extrabold text-klinik-koyu hover:text-klinik-turuncu transition-colors text-xs xl:text-sm uppercase">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 xl:w-4 xl:h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
           {currentLang}
@@ -175,20 +177,20 @@ const catalcaDoktorlari = doktorlarData.filter(doktor => doktor.klinikler.includ
         </ul>
       </div>
 
-      <div class="hidden lg:block flex-shrink-0">
-        <a href="tel:+902124000013" aria-label="Bizi Arayın" class="bg-klinik-koyu text-white px-3 xl:px-6 py-2 xl:py-3 rounded-full font-bold hover:bg-klinik-turuncu hover:shadow-lg transition-all duration-300 flex items-center gap-2 text-xs xl:text-base">
+      <div class="hidden xl:block flex-shrink-0">
+        <a href="tel:+902124000013" aria-label="Bizi Arayın" class="bg-klinik-koyu text-white px-3 2xl:px-6 py-3 rounded-full font-bold hover:bg-klinik-turuncu hover:shadow-lg transition-all duration-300 flex items-center gap-2 text-xs xl:text-base">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 xl:h-5 xl:w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
-          <span class="hidden xl:inline">+90 212 400 00 13</span>
+          <span class="hidden 2xl:inline">+90 212 400 00 13</span>
         </a>
       </div>
       
-      <button id="mobile-menu-btn" aria-label="Mobil Menüyü Aç" class="lg:hidden text-klinik-koyu p-2 focus:outline-none">
+      <button id="mobile-menu-btn" aria-label="Mobil Menüyü Aç" class="xl:hidden text-klinik-koyu p-2 focus:outline-none">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 md:w-8 md:h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
       </button>
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-xl z-40 max-h-[85vh] overflow-y-auto">
+  <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-xl z-40 max-h-[85vh] overflow-y-auto">
     <div class="flex flex-col p-4 font-semibold text-klinik-koyu">
       
       <a href={`/${currentLang}`} class="py-3 border-b border-gray-100">{t.home}</a>
@@ -266,6 +268,8 @@ const catalcaDoktorlari = doktorlarData.filter(doktor => doktor.klinikler.includ
         </div>
       </details>
 
+      <a href={`/${currentLang}/randevu`} class="py-3 border-b border-gray-100 font-bold text-klinik-yesil">{t.randevu}</a>
+      <a href={`/${currentLang}/tedavi-plani`} class="py-3 border-b border-gray-100 font-bold text-klinik-yesil">{t.plan}</a>
       <a href={`/${currentLang}/hakkimizda`} class="py-3 border-b border-gray-100">{t.about}</a>
       <a href={`/${currentLang}/kvkk`} class="py-3 border-b border-gray-100">KVKK</a>
       <a href={`/${currentLang}/iletisim`} class="py-3">{t.contact}</a>

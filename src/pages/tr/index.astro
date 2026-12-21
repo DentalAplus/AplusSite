@@ -18,6 +18,8 @@ const t = ui[currentLang];
 
 // SEO BAŞLIĞI - Google'da sekme isminde çıkacak olan en önemli yer
 const seoTitle = "Silivri ve Çatalca Diş Kliniği | İmplant ve Zirkonyum Merkezi";
+import RandevuBolumu from '../../yuceler/RandevuBolumu.astro';
+import PlanBolumu from '../../yuceler/PlanBolumu.astro';
 ---
 
 <MainLayout title={seoTitle}>
@@ -100,6 +102,8 @@ const seoTitle = "Silivri ve Çatalca Diş Kliniği | İmplant ve Zirkonyum Merk
         showSlide(currentSlide);
     }, 6000); 
   </script>
+
+  <RandevuBolumu dil="tr" />
 
   <section class="py-20 md:py-32 bg-white overflow-hidden">
     <div class="container mx-auto px-4 max-w-6xl">
@@ -344,6 +348,7 @@ const seoTitle = "Silivri ve Çatalca Diş Kliniği | İmplant ve Zirkonyum Merk
 
   <div class="h-16 md:hidden block"></div>
 
+  <PlanBolumu dil="tr" />
 </MainLayout>
 
 <style>
