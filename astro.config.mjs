@@ -9,7 +9,11 @@ export default defineConfig({
   site: 'https://www.dentalimplanttrakya.com', 
   
   integrations: [
-    sitemap(), // 3. Entegrasyonu çalıştırıyoruz
+    sitemap({
+      // Kök adres dile göre yönlenir; reklam fiyat sayfaları ve yabancı klasördeki Türkçe kopya sayfalar listeye girmez
+      filter: (u) => u !== 'https://www.dentalimplanttrakya.com/' && !/\/(en|de|bg)\/implantlar\/$/.test(u),
+      i18n: { defaultLocale: 'tr', locales: { tr: 'tr', en: 'en', de: 'de', bg: 'bg' } }
+    }),
   ],
   
   vite: {

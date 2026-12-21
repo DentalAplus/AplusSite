@@ -30,11 +30,21 @@ const ui = {
 const t = ui[currentLang];
 
 // SEO ayarları (HATA BURADAYDI, DÜZELTİLDİ: doktor.ozgecmis[currentLang].substring)
-const pageTitle = `${doktor.isim} - ${doktor.unvan[currentLang]} | Dental Implant Clinic A Plus`;
-const pageDescription = `${doktor.isim} profil sayfası. ${doktor.ozgecmis[currentLang].substring(0, 150)}...`;
+const pageTitle = `${doktor.isim} - ${doktor.unvan[currentLang]}`;
+const pageDescription = `${doktor.isim}, ${doktor.unvan[currentLang]} – Dental Implant Clinic A Plus. ${doktor.ozgecmis[currentLang].replace(/\s+/g, ' ').substring(0, 110)}…`;
 ---
 
-<MainLayout title={pageTitle}>
+<MainLayout title={pageTitle} description={pageDescription} schema={{
+  '@type': 'Person',
+  '@id': `https://www.dentalimplanttrakya.com/${currentLang}/doktorlar/${doktor.id}/#hekim`,
+  name: doktor.isim,
+  jobTitle: doktor.unvan[currentLang],
+  description: doktor.ozgecmis[currentLang],
+  image: `https://www.dentalimplanttrakya.com${doktor.resim}`,
+  url: `https://www.dentalimplanttrakya.com/${currentLang}/doktorlar/${doktor.id}/`,
+  worksFor: doktor.klinikler.map((k) => ({ '@id': `https://www.dentalimplanttrakya.com/#${k}` })),
+  memberOf: (doktor.dernekler?.[currentLang] || []).map((n) => ({ '@type': 'Organization', name: n }))
+}}>
   <section class="relative pt-32 pb-20 bg-klinik-koyu overflow-hidden">
     <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('/images/fiyat-listesi-banner.webp');"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-klinik-koyu to-transparent"></div>
