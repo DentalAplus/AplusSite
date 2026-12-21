@@ -1,4 +1,5 @@
 ---
+import { FIYAT, sayi } from '../../../data/fiyatlar.js';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import TedaviDoktorlari from '../../../components/TedaviDoktorlari.astro';
 
@@ -117,23 +118,19 @@ const pageDescription = "100% original, certified Straumann, Bego, Nobel, Medent
                   <ul class="space-y-4 text-[#1E293B] font-bold text-sm md:text-base">
                       <li class="flex items-center justify-between border-b border-gray-200 pb-2">
                         <span class="flex items-center gap-2"><span class="w-2 h-2 bg-klinik-yesil rounded-full"></span> Straumann Implant</span> 
-                        <span class="text-klinik-turuncu">40.000 ₺</span>
-                      </li>
-                      <li class="flex items-center justify-between border-b border-gray-200 pb-2">
-                        <span class="flex items-center gap-2"><span class="w-2 h-2 bg-klinik-yesil rounded-full"></span> Nobel Biocare Implant</span> 
-                        <span class="text-klinik-turuncu">30.750 ₺</span>
+                        <span class="text-klinik-turuncu">{sayi(FIYAT.straumann)} ₺</span>
                       </li>
                       <li class="flex items-center justify-between border-b border-gray-200 pb-2">
                         <span class="flex items-center gap-2"><span class="w-2 h-2 bg-klinik-yesil rounded-full"></span> Medentika Implant</span> 
-                        <span class="text-klinik-turuncu">14.000 ₺</span>
+                        <span class="text-klinik-turuncu">{sayi(FIYAT.medentika)} ₺</span>
                       </li>
                       <li class="flex items-center justify-between border-b border-gray-200 pb-2">
                         <span class="flex items-center gap-2"><span class="w-2 h-2 bg-klinik-yesil rounded-full"></span> Bego Implant</span> 
-                        <span class="text-klinik-turuncu">9.500 ₺</span>
+                        <span class="text-klinik-turuncu">{sayi(FIYAT.bego)} ₺</span>
                       </li>
                       <li class="flex items-center justify-between">
                         <span class="flex items-center gap-2"><span class="w-2 h-2 bg-klinik-yesil rounded-full"></span> Medigma Implant</span> 
-                        <span class="text-klinik-turuncu">7.700 ₺</span>
+                        <span class="text-klinik-turuncu">{sayi(FIYAT.medigma)} ₺</span>
                       </li>
                   </ul>
                 </div>

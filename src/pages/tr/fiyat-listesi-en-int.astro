@@ -1,4 +1,5 @@
 ---
+import { FIYAT, sayi } from '../../data/fiyatlar.js';
 import RandevuFormu from '../../components/RandevuFormu.astro';
 import MainLayout from '../../layouts/MainLayout.astro';
 
@@ -49,7 +50,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                         <h3 class="text-3xl font-bold mb-1 text-white drop-shadow-md">Hollywood Smile</h3>
                         <p class="text-gray-300 font-medium mb-4 drop-shadow-md">16 Adet Alman Zirkonyum Kaplama</p>
                         <div class="flex items-end gap-2">
-                            <span class="text-5xl font-extrabold text-klinik-turuncu drop-shadow-lg">107.200</span>
+                            <span class="text-5xl font-extrabold text-klinik-turuncu drop-shadow-lg">{sayi(FIYAT.hollywood)}</span>
                             <span class="text-2xl font-bold text-gray-300 mb-1">₺</span>
                         </div>
                     </div>
@@ -68,7 +69,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                         <h3 class="text-3xl font-bold mb-1 text-white drop-shadow-md">All On Four</h3>
                         <p class="text-gray-300 font-medium mb-4 drop-shadow-md">4 Alman İmplant + 12 Zirkonyum Diş</p>
                         <div class="flex items-end gap-2">
-                            <span class="text-5xl font-extrabold text-white drop-shadow-lg">111.200</span>
+                            <span class="text-5xl font-extrabold text-white drop-shadow-lg">{sayi(FIYAT.allOn4)}</span>
                             <span class="text-2xl font-bold text-gray-300 mb-1">₺</span>
                         </div>
                     </div>
@@ -87,7 +88,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                         <h3 class="text-3xl font-bold mb-1 text-white drop-shadow-md">All On 6 Full Ağız</h3>
                         <p class="text-gray-300 font-medium mb-4 drop-shadow-md">12 Alman İmplant + 24 Zirkonyum Diş</p>
                         <div class="flex items-end gap-2">
-                            <span class="text-5xl font-extrabold text-white drop-shadow-lg">253.000</span>
+                            <span class="text-5xl font-extrabold text-white drop-shadow-lg">{sayi(FIYAT.allOn6)}</span>
                             <span class="text-2xl font-bold text-gray-300 mb-1">₺</span>
                         </div>
                     </div>
@@ -115,7 +116,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                 <h3 class="font-bold text-gray-800 text-lg mb-2">Medigma İmplant</h3>
                 <div class="mt-auto pt-6 border-t border-gray-100 w-full flex flex-col items-center">
                     <span class="text-gray-400 line-through text-sm font-semibold mb-1">14.000 ₺</span>
-                    <span class="text-3xl font-extrabold text-klinik-yesil">7.700 <span class="text-xl">₺</span></span>
+                    <span class="text-3xl font-extrabold text-klinik-yesil">{sayi(FIYAT.medigma)} <span class="text-xl">₺</span></span>
                 </div>
             </div>
 
@@ -130,7 +131,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                 <h3 class="font-bold text-gray-800 text-lg mb-2">Bego İmplant</h3>
                 <div class="mt-auto pt-6 border-t border-gray-100 w-full flex flex-col items-center">
                     <span class="text-gray-400 line-through text-sm font-semibold mb-1">18.000 ₺</span>
-                    <span class="text-3xl font-extrabold text-klinik-yesil">9.500 <span class="text-xl">₺</span></span>
+                    <span class="text-3xl font-extrabold text-klinik-yesil">{sayi(FIYAT.bego)} <span class="text-xl">₺</span></span>
                 </div>
             </div>
 
@@ -145,7 +146,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                 <h3 class="font-bold text-gray-800 text-lg mb-2">Medentika İmplant</h3>
                 <div class="mt-auto pt-6 border-t border-gray-100 w-full flex flex-col items-center">
                     <span class="text-gray-400 line-through text-sm font-semibold mb-1">21.000 ₺</span>
-                    <span class="text-3xl font-extrabold text-klinik-yesil">14.000 <span class="text-xl">₺</span></span>
+                    <span class="text-3xl font-extrabold text-klinik-yesil">{sayi(FIYAT.medentika)} <span class="text-xl">₺</span></span>
                 </div>
             </div>
 
@@ -160,7 +161,7 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                 <h3 class="font-bold text-gray-800 text-lg mb-2">Straumann İmplant</h3>
                 <div class="mt-auto pt-6 border-t border-gray-100 w-full flex flex-col items-center">
                     <span class="text-gray-400 line-through text-sm font-semibold mb-1">51.000 ₺</span>
-                    <span class="text-3xl font-extrabold text-klinik-turuncu">40.000 <span class="text-xl">₺</span></span>
+                    <span class="text-3xl font-extrabold text-klinik-turuncu">{sayi(FIYAT.straumann)} <span class="text-xl">₺</span></span>
                 </div>
             </div>
         </div>
@@ -180,42 +181,42 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                     <span class="font-semibold text-gray-700">Zirkonyum Kaplama</span>
                     <div class="flex flex-col items-end">
                         <span class="text-xs text-gray-400 line-through font-medium">10.500 ₺</span>
-                        <span class="font-bold text-klinik-koyu text-lg">6.700 ₺</span>
+                        <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.zirkonyum)} ₺</span>
                     </div>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">İmp. Üstü Zirkonyum</span>
                     <div class="flex flex-col items-end">
                         <span class="text-xs text-gray-400 line-through font-medium">11.000 ₺</span>
-                        <span class="font-bold text-klinik-koyu text-lg">6.900 ₺</span>
+                        <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.implantUstuZirkonyum)} ₺</span>
                     </div>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Metal Porselen</span>
                     <div class="flex flex-col items-end">
                         <span class="text-xs text-gray-400 line-through font-medium">7.505 ₺</span>
-                        <span class="font-bold text-klinik-koyu text-lg">5.500 ₺</span>
+                        <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.metalPorselen)} ₺</span>
                     </div>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">İmp. Üstü Metal Porselen</span>
                     <div class="flex flex-col items-end">
                         <span class="text-xs text-gray-400 line-through font-medium">8.000 ₺</span>
-                        <span class="font-bold text-klinik-koyu text-lg">5.700 ₺</span>
+                        <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.implantUstuMetalPorselen)} ₺</span>
                     </div>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Lamine Porselen</span>
                     <div class="flex flex-col items-end">
                         <span class="text-xs text-gray-400 line-through font-medium">20.000 ₺</span>
-                        <span class="font-bold text-klinik-koyu text-lg">15.000 ₺</span>
+                        <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.lamine)} ₺</span>
                     </div>
                 </li>
                 <li class="flex justify-between items-center pb-2 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">E-Max Porselen</span>
                     <div class="flex flex-col items-end">
                         <span class="text-xs text-gray-400 line-through font-medium">20.000 ₺</span>
-                        <span class="font-bold text-klinik-koyu text-lg">15.000 ₺</span>
+                        <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.emax)} ₺</span>
                     </div>
                 </li>
             </ul>
@@ -242,46 +243,46 @@ const pageDescription = "Dental Implant Clinic A Plus - Hastalarımıza özel g�
                         <span class="font-semibold text-gray-700">1 Kök Kanal Tedavisi</span>
                         <span class="text-xs text-gray-400">Dolgu Dahil</span>
                     </div>
-                    <span class="font-bold text-klinik-koyu text-lg">6.000 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.kanal1)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <div class="flex flex-col">
                         <span class="font-semibold text-gray-700">2-3 Kök Kanal Tedavisi</span>
                         <span class="text-xs text-gray-400">Dolgu Dahil</span>
                     </div>
-                    <span class="font-bold text-klinik-koyu text-lg">6.900 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.kanal23)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Diş Dolgusu</span>
-                    <span class="font-bold text-klinik-koyu text-lg">2.800 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.dolgu)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Estetik Dolgu</span>
-                    <span class="font-bold text-klinik-koyu text-lg">4.000 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.estetikDolgu)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Diş Çekimi</span>
-                    <span class="font-bold text-klinik-koyu text-lg">1.500 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.cekim)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Komplikasyonlu Diş Çekimi</span>
-                    <span class="font-bold text-klinik-koyu text-lg">3.000 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.komplikasyonluCekim)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Cerrahi Diş Çekimi</span>
-                    <span class="font-bold text-klinik-koyu text-lg">4.000 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.cerrahiCekim)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Gömülü Diş Operasyonu</span>
-                    <span class="font-bold text-klinik-koyu text-lg">6.000 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.gomulu)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center border-b border-gray-100 pb-4 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Diş Taşı Temizliği</span>
-                    <span class="font-bold text-klinik-koyu text-lg">2.250 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.disTasi)} ₺</span>
                 </li>
                 <li class="flex justify-between items-center pb-2 hover:bg-gray-50 px-2 rounded transition-colors">
                     <span class="font-semibold text-gray-700">Diş Beyazlatma</span>
-                    <span class="font-bold text-klinik-koyu text-lg">6.000 ₺</span>
+                    <span class="font-bold text-klinik-koyu text-lg">{sayi(FIYAT.beyazlatma)} ₺</span>
                 </li>
             </ul>
         </div>

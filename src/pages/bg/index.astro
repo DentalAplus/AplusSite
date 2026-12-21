@@ -1,4 +1,5 @@
 ---
+import { FIYAT, sayi } from '../../data/fiyatlar.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 import doktorlarData from '../../data/doktorlar.json';
 
@@ -292,11 +293,10 @@ import PlanBolumu from '../../yuceler/PlanBolumu.astro';
                 </h2>
                 <p class="text-gray-500 mb-6 text-sm md:text-base">Като дентална клиника Dental Implant Clinic A Plus, ние ви предлагаме най-достъпните решения за импланти в Турция.</p>
                 <ul class="space-y-2 mb-8 text-[#1E293B] font-medium text-sm md:text-base">
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Straumann са 40.000 ₺,</li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Bego са 9.500 ₺,</li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Nobel са 30.750 ₺,</li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Medentika са 14.000 ₺,</li>
-                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Medigma са 7.700 ₺</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Straumann са {sayi(FIYAT.straumann, 'bg')} ₺,</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Bego са {sayi(FIYAT.bego, 'bg')} ₺,</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Medentika са {sayi(FIYAT.medentika, 'bg')} ₺,</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#1E293B] rounded-full"></span> нашите импланти Medigma са {sayi(FIYAT.medigma, 'bg')} ₺</li>
                 </ul>
                 <a href="https://wa.me/902124000013" target="_blank" class="inline-flex items-center gap-4 bg-[#212E3D] text-white pl-2 pr-8 py-2 rounded-xl font-bold hover:bg-black transition-all shadow-xl group">
                     <div class="bg-[#5C8AB4] p-3 rounded-lg group-hover:bg-klinik-yesil transition-colors">
