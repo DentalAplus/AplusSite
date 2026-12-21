@@ -3,24 +3,84 @@ import Footer from '../components/Footer.astro';
 import Takip from '../components/Takip.astro';
 import Header from "../components/Header.astro";
 import "../styles/global.css";
+import doktorlarData from '../data/doktorlar.json';
+import { klinikler as TUM_KLINIK } from '../yuceler/data/klinikler-tum.js';
+import { SITE, MARKA, SAYFA, baslikYap } from '../data/seo.js';
 
-const { title, description } = Astro.props;
+const { title, description, lang, schema } = Astro.props;
 
 // Dil algılama mantığı (HTML lang etiketi için SEO uyumluluğu)
 const pathname = Astro.url.pathname;
-const pathLang = pathname.split('/')[1]; 
-const currentLang = ['tr', 'en', 'de', 'bg'].includes(pathLang) ? pathLang : 'tr'; 
+const pathLang = pathname.split('/')[1];
+const urlDil = ['tr', 'en', 'de', 'bg'].includes(pathLang) ? pathLang : 'tr';
+const currentLang = lang || urlDil;
+const DILLER = ['tr', 'en', 'de', 'bg'];
 
-// Sitenin genel açıklaması (Eğer sayfadan özel description gelmezse bunu kullanır)
-const metaDescription = description || "Dental Implant Clinic A Plus - Silivri ve Çatalca'da uzman hekim kadromuzla implant, zirkonyum, gülüş tasarımı ve tüm diş tedavilerinde hizmetinizdeyiz.";
+// Dil kökünden sonraki yol: /en/tedaviler/implantlar/ → 'tedaviler/implantlar'
+const kalan = pathname.replace(/^\/(tr|en|de|bg)(\/|$)/, '').replace(/\/$/, '');
+const ayar = SAYFA[kalan]?.[urlDil];
+
+// Başlık ve açıklama (sayfa vermezse dile göre varsayılan)
+const sayfaBasligi = baslikYap(ayar && (!title || /^(Home|Startseite|Начална страница)\b/.test(title) || !description) ? ayar[0] : title);
+const metaDescription = (description || ayar?.[1] || SAYFA[''][urlDil]?.[1] || SAYFA[''].tr[1]).replace(/\s+/g, ' ').trim();
+
+// Bu yolun hangi dillerde karşılığı var (hreflang)
+const SAYFALAR = new Set(Object.keys(import.meta.glob('../pages/**/*.astro')).map((y) => y.replace('../pages', '').replace(/(\/index)?\.astro$/, '') || '/'));
+const DOKTOR = new Set(doktorlarData.map((d) => d.id));
+const varMi = (d) => SAYFALAR.has(`/${d}${kalan ? '/' + kalan : ''}`) || (/^doktorlar\/[^/]+$/.test(kalan) && DOKTOR.has(kalan.split('/')[1]));
+const tam = (d) => `${SITE}/${d}/${kalan ? kalan + '/' : ''}`;
+// Yabancı dil klasöründe duran Türkçe sayfa (implantlar): asıl adresi Türkçe sayfa
+const turkceKopya = urlDil !== 'tr' && currentLang === 'tr';
+const kanonik = turkceKopya ? tam('tr') : tam(urlDil);
+const alternatifler = turkceKopya ? [] : DILLER.filter(varMi);
+const OG_DIL = { tr: 'tr_TR', en: 'en_GB', de: 'de_DE', bg: 'bg_BG' };
+
+// Yapılandırılmış veri: her iki şube (adres, telefon, konum, saat) + web sitesi
+const SAAT = { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' };
+const subeler = TUM_KLINIK.filter((k) => ['silivri', 'catalca'].includes(k.id)).map((k) => ({
+  '@type': 'Dentist',
+  '@id': `${SITE}/#${k.id}`,
+  name: k.baslik || `${MARKA} ${k.ad}`,
+  url: `${SITE}/${urlDil}/klinikler/${k.id}/`,
+  image: `${SITE}/images/LOGONEW4.png`,
+  telephone: k.tel,
+  email: 'bilgi@dentalimplanttrakya.com',
+  address: { '@type': 'PostalAddress', streetAddress: k.adres.sokak, addressLocality: k.adres.ilce, addressRegion: k.adres.il, postalCode: k.adres.pk, addressCountry: 'TR' },
+  geo: { '@type': 'GeoCoordinates', latitude: k.konum[0], longitude: k.konum[1] },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.gbpAd)}&query_place_id=${k.placeId}`,
+  openingHoursSpecification: SAAT,
+  parentOrganization: { '@id': SITE },
+  availableLanguage: ['tr', 'en', 'de', 'bg']
+}));
+const grafik = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: MARKA, inLanguage: DILLER, publisher: { '@id': SITE } },
+    ...subeler,
+    { '@type': 'WebPage', '@id': `${kanonik}#sayfa`, url: kanonik, name: sayfaBasligi, description: metaDescription, inLanguage: currentLang, isPartOf: { '@id': `${SITE}/#website` } },
+    ...(schema ? [].concat(schema) : [])
+  ]
+};
 ---
 
 <!DOCTYPE html>
 <html lang={currentLang}>
   <head>
     <meta charset="utf-8" />
-    <title>{title} | Dental Implant Clinic A Plus</title>
+    <title>{sayfaBasligi}</title>
     <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={kanonik} />
+    {alternatifler.length > 1 && alternatifler.map((d) => <link rel="alternate" hreflang={d} href={tam(d)} />)}
+    {alternatifler.length > 1 && alternatifler.includes('tr') && <link rel="alternate" hreflang="x-default" href={tam('tr')} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={MARKA} />
+    <meta property="og:title" content={sayfaBasligi} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={`${SITE}/images/ana-banner.webp`} />
+    <meta property="og:locale" content={OG_DIL[currentLang]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(grafik)} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -48,7 +108,7 @@ const metaDescription = description || "Dental Implant Clinic A Plus - Silivri v
       "isAcceptingNewPatients": true,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Piri Mehmet Paşa Mah. Yemenciler Sok No:13B",
+        "streetAddress": "Piri Mehmet Paşa Mah. Yemeniciler Sok. No:13",
         "addressLocality": "Silivri",
         "addressRegion": "İstanbul",
         "postalCode": "34570",
@@ -58,13 +118,6 @@ const metaDescription = description || "Dental Implant Clinic A Plus - Silivri v
         "@type": "GeoCoordinates",
         "latitude": 41.0735,
         "longitude": 28.2468
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.7",
-        "reviewCount": "625",
-        "bestRating": "5",
-        "worstRating": "1"
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
