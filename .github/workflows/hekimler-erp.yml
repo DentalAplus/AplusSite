@@ -1,0 +1,26 @@
+# Hekim listesi Yüceler ERP'den (Doktor Profilleri) gelir.
+# Gün içinde saatte bir ERP'ye bakar; Silivri/Çatalca hekimlerinde değişiklik varsa
+# src/data/doktorlar.json güncellenir ve main'e yazılır → Vercel siteyi yeniden yayınlar.
+name: Hekimleri ERP'den güncelle
+on:
+  schedule:
+    - cron: '23 5-19 * * *'   # TR saatiyle 08:23–22:23 arası saatte bir
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: hekimler-erp
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/doktorlar-erp.mjs
+      - name: Değiştiyse kaydet
+        run: |
+          git add src/data/doktorlar.json src/data/erp-imza.txt
+          if git diff --cached --quiet; then echo "Hekimlerde değişiklik yok."; exit 0; fi
+          git -c user.name="ERP hekim güncelleme" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Hekimler ERP'den güncellendi"
+          git push

@@ -1,10 +1,109 @@
 [
   {
+    "id": "adnan-ege-koseler",
+    "isim": "Uzm. Dt. Adnan Ege Köseler",
+    "resim": "/images/adnan-ege-koseler.webp",
+    "klinikler": [
+      "silivri"
+    ],
+    "uzmanlik_alanlari": [
+      "implant-ustu-protez",
+      "zirkonyum",
+      "e-max",
+      "protez",
+      "lamine",
+      "gulus-tasarimi",
+      "gece-plagi"
+    ],
+    "unvan": {
+      "tr": "Diş Protez Uzmanı",
+      "en": "Prosthodontist",
+      "de": "Facharzt für Zahnärztliche Prothetik",
+      "bg": "Специалист по протетична дентална медицина"
+    },
+    "alt_unvan": {
+      "tr": "İmplant Üstü Protez ve Estetik",
+      "en": "Implant Prosthetics & Aesthetics",
+      "de": "Implantatprothetik & Ästhetik",
+      "bg": "Протетика върху импланти и естетика"
+    },
+    "ozgecmis": {
+      "tr": "1989 İstanbul doğumludur. 2012 yılında Marmara Üniversitesi Diş Hekimliği Fakültesi'nden mezun olmuştur. Uzmanlık eğitimini 2017 yılında Kocaeli Üniversitesi Diş Hekimliği Fakültesi Protetik Diş Tedavisi Anabilim Dalı'nda başarıyla tamamlamıştır. Estetik ve protetik çözümler üzerine hizmet vermektedir.",
+      "en": "Born in Istanbul in 1989. He graduated from Marmara University Faculty of Dentistry in 2012 and completed his specialist training in the Department of Prosthodontics at Kocaeli University Faculty of Dentistry in 2017. He provides aesthetic and prosthetic treatments.",
+      "de": "Geboren 1989 in Istanbul. 2012 schloss er die Fakultät für Zahnmedizin der Marmara-Universität ab und beendete 2017 seine Facharztausbildung in der Abteilung für Zahnärztliche Prothetik der Universität Kocaeli. Er ist auf ästhetische und prothetische Behandlungen spezialisiert.",
+      "bg": "Роден в Истанбул през 1989 г. През 2012 г. завършва Факултета по дентална медицина на Университета Мармара, а през 2017 г. – специализация в катедрата по протетична дентална медицина на Университета Коджаели. Занимава се с естетично и протетично лечение."
+    },
+    "dernekler": {
+      "tr": [],
+      "en": [],
+      "de": [],
+      "bg": []
+    }
+  },
+  {
+    "id": "masum-demirtas",
+    "isim": "Uzm. Dt. Masum Demirtaş",
+    "resim": "/images/doktor-placeholder.webp",
+    "klinikler": [
+      "silivri"
+    ],
+    "uzmanlik_alanlari": [
+      "apikal-rezeksiyon",
+      "dis-cekimi",
+      "gomulu-dis",
+      "cene-cerrahisi",
+      "implant",
+      "all-on-four",
+      "all-on-six",
+      "frenektomi"
+    ],
+    "unvan": {
+      "tr": "Ağız ve Çene Cerrahisi Uzmanı",
+      "en": "Oral and Maxillofacial Surgeon",
+      "de": "Facharzt für Mund-, Kiefer- und Gesichtschirurgie",
+      "bg": "Специалист по лицево-челюстна хирургия"
+    },
+    "alt_unvan": {
+      "tr": "İmplant ve Çene Cerrahisi",
+      "en": "Implant & Jaw Surgery",
+      "de": "Implantat- & Kieferchirurgie",
+      "bg": "Имплантна и челюстна хирургия"
+    },
+    "ozgecmis": {
+      "tr": "Bezmialem Vakıf Üniversitesi Diş Hekimliği Fakültesi ve ardından Ağız, Diş ve Çene Cerrahisi uzmanlık eğitimimi tamamlayarak mesleğime tutkuyla devam ediyorum. Çalışma prensibimin temelini etik değerler, multidisipliner yaklaşım ve yüksek hasta memnuniyeti oluşturuyor. Her hastamla kendi yakınımmış gibi ilgileniyor; zorlu cerrahi vakalarda ve komplikasyon yönetiminde çözüm odaklı bir anlayışla hareket ediyorum.\nEğitim\n2020 – 2024: Bezmialem Vakıf Üniversitesi – Ağız, Diş ve Çene Cerrahisi Uzmanlığı\n2015 – 2020: Bezmialem Vakıf Üniversitesi – Diş Hekimliği Fakültesi\n2011 – 2015: Bahçelievler Anadolu Lisesi\n\nBaşlıca Uzmanlık Alanları\nİleri İmplant Cerrahileri (Zigomatik, Pterygoid, Transsinüs, Subperiosteal)\nOrtognatik Cerrahi, SARPE & MARPE\nGreftleme ve Rekonstrüksiyonlar (İliak, Ramus, Simfiz Blok Greftleri)\nTümör Cerrahileri ve Ekstraoral Yaklaşımlar",
+      "en": "After graduating from Bezmialem Vakıf University Faculty of Dentistry and completing my specialist training in Oral and Maxillofacial Surgery, I continue my profession with passion. My work rests on ethical values, a multidisciplinary approach and high patient satisfaction. I care for every patient as I would for my own family, and I take a solution-focused approach to difficult surgical cases and complication management.\nEducation\n2020 – 2024: Bezmialem Vakıf University – Specialisation in Oral and Maxillofacial Surgery\n2015 – 2020: Bezmialem Vakıf University – Faculty of Dentistry\n2011 – 2015: Bahçelievler Anatolian High School\n\nMain areas of expertise\nAdvanced implant surgery (zygomatic, pterygoid, trans-sinus, subperiosteal)\nOrthognathic surgery, SARPE & MARPE\nGrafting and reconstruction (iliac, ramus and symphysis block grafts)\nTumour surgery and extraoral approaches",
+      "de": "Nach dem Studium an der Fakultät für Zahnmedizin der Bezmialem Vakıf Universität und meiner Facharztausbildung in Mund-, Kiefer- und Gesichtschirurgie übe ich meinen Beruf mit Leidenschaft aus. Grundlage meiner Arbeit sind ethische Werte, ein multidisziplinärer Ansatz und hohe Patientenzufriedenheit. Ich kümmere mich um jeden Patienten wie um einen Angehörigen und gehe schwierige chirurgische Fälle und das Komplikationsmanagement lösungsorientiert an.\nAusbildung\n2020 – 2024: Bezmialem Vakıf Universität – Facharzt für Mund-, Kiefer- und Gesichtschirurgie\n2015 – 2020: Bezmialem Vakıf Universität – Fakultät für Zahnmedizin\n2011 – 2015: Bahçelievler Anadolu-Gymnasium\n\nSchwerpunkte\nFortgeschrittene Implantatchirurgie (zygomatisch, pterygoid, transsinusal, subperiostal)\nOrthognathe Chirurgie, SARPE & MARPE\nAugmentation und Rekonstruktion (Blocktransplantate aus Beckenkamm, Ramus und Symphyse)\nTumorchirurgie und extraorale Zugänge",
+      "bg": "След като завърших Факултета по дентална медицина на Университета Безмиалем Вакъф и специализация по лицево-челюстна хирургия, продължавам професията си със страст. Работата ми се основава на етични ценности, мултидисциплинарен подход и висока удовлетвореност на пациентите. Грижа се за всеки пациент като за близък човек и подхождам към трудните хирургични случаи и управлението на усложнения с насоченост към решението.\nОбразование\n2020 – 2024: Университет Безмиалем Вакъф – специализация по лицево-челюстна хирургия\n2015 – 2020: Университет Безмиалем Вакъф – Факултет по дентална медицина\n2011 – 2015: Анадолска гимназия Бахчелиевлер\n\nОсновни области на експертиза\nНапреднала имплантна хирургия (зигоматични, птеригоидни, транссинусни, субпериостални импланти)\nОртогнатна хирургия, SARPE и MARPE\nКостни присадки и реконструкции (блокови присадки от илиачна кост, рамус и симфиза)\nТуморна хирургия и екстраорални достъпи"
+    },
+    "dernekler": {
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
+    }
+  },
+  {
     "id": "ugur-alpar",
     "isim": "Uzm. Dt. Uğur Alpar",
     "resim": "/images/ugur-alpar.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["periodontoloji", "dis-eti-tedavisi"],
+    "klinikler": [
+      "silivri"
+    ],
+    "uzmanlik_alanlari": [
+      "dis-tasi-temizligi",
+      "periodontoloji",
+      "dis-eti-tedavisi",
+      "dis-eti-estetigi",
+      "frenektomi"
+    ],
     "unvan": {
       "tr": "Periodontoloji Uzmanı",
       "en": "Periodontology Specialist",
@@ -24,137 +123,53 @@
       "bg": "Роден в Истанбул през 1992 г. Завършва Факултета по дентална медицина към Университета Мармара през 2016 г., завършва специализацията си в катедрата по пародонтология на университета Болу Абант Иззет Байсал през 2020 г. Експерт е по пародонтална и дентална имплантологична хирургия."
     },
     "dernekler": {
-      "tr": ["Türk Diş Hekimleri Birliği"],
-      "en": ["Turkish Dental Association"],
-      "de": ["Türkischer Zahnärzteverband"],
-      "bg": ["Турска дентална асоциация"]
-    }
-  },
-  {
-    "id": "mehmet-aksan",
-    "isim": "Uzm. Dt. Mehmet Aksan",
-    "resim": "/images/mehmet-aksan.webp",
-    "klinikler": ["silivri", "catalca"],
-    "uzmanlik_alanlari": ["endodonti", "kanal-tedavisi"],
-    "unvan": {
-      "tr": "Endodonti Uzmanı",
-      "en": "Endodontics Specialist",
-      "de": "Facharzt für Endodontie",
-      "bg": "Специалист по ендодонтия"
-    },
-    "alt_unvan": {
-      "tr": "Kanal Tedavisi Uzmanı",
-      "en": "Root Canal Specialist",
-      "de": "Wurzelkanalspezialist",
-      "bg": "Специалист по коренови канали"
-    },
-    "ozgecmis": {
-      "tr": "1992 Mardin doğumludur. 2016 İnönü Üniversitesi mezunu olup, uzmanlığını 2022 yılında Van YYÜ Endodonti A.B.D'de tamamlamıştır. Kanal tedavisi, retreatment, apeksifikasyon ve travma tedavilerinde uzmandır.",
-      "en": "Born in Mardin in 1992. Graduated from Inonu University in 2016, completed his specialization at Van YYU Department of Endodontics in 2022. Expert in root canal treatment, retreatment, apexification, and trauma treatments.",
-      "de": "Geboren 1992 in Mardin. Abschluss an der Inonu-Universität im Jahr 2016, Spezialisierung 2022 in der Abteilung für Endodontie der Van YYU. Experte für Wurzelkanalbehandlung, Revision, Apexifikation und Traumabehandlungen.",
-      "bg": "Роден в Мардин през 1992 г. Завършва университета Иньоню през 2016 г., специализира в катедрата по ендодонтия към Van YYU през 2022 г. Експерт в лечението на коренови канали, повторно лечение, апексификация и лечение на травми."
-    },
-    "dernekler": {
-      "tr": ["Türk Diş Hekimleri Birliği"],
-      "en": ["Turkish Dental Association"],
-      "de": ["Türkischer Zahnärzteverband"],
-      "bg": ["Турска дентална асоциация"]
-    }
-  },
-  {
-    "id": "furkan-akagunduz",
-    "isim": "Dt. Furkan Akagündüz",
-    "resim": "/images/furkan-akagunduz.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["estetik-dis-hekimligi", "zirkonyum", "lamine", "dolgu", "gulus-tasarimi"],
-    "unvan": {
-      "tr": "Diş Hekimi",
-      "en": "Dentist",
-      "de": "Zahnarzt",
-      "bg": "Зъболекар"
-    },
-    "alt_unvan": {
-      "tr": "Estetik Diş Hekimliği",
-      "en": "Aesthetic Dentistry",
-      "de": "Ästhetische Zahnheilkunde",
-      "bg": "Естетична дентална медицина"
-    },
-    "ozgecmis": {
-      "tr": "1997 Düzce doğumludur. 2020 yılında Karadeniz Teknik Üniversitesi Diş Hekimliği Fakültesi'nden başarıyla mezun olmuştur. Konservatif, estetik ve restoratif diş tedavileri alanında hizmet vermektedir.",
-      "en": "Born in Duzce in 1997. Successfully graduated from Karadeniz Technical University Faculty of Dentistry in 2020. Provides services in the fields of conservative, aesthetic, and restorative dental treatments.",
-      "de": "Geboren 1997 in Duzce. Erfolgreicher Abschluss an der Fakultät für Zahnmedizin der Karadeniz Technical University im Jahr 2020. Bietet Dienstleistungen in den Bereichen konservative, ästhetische und restaurative Zahnheilkunde.",
-      "bg": "Роден в Дюздже през 1997 г. Успешно завършва Факултета по дентална медицина на Черноморския технически университет през 2020 г. Предоставя услуги в областта на консервативните, естетичните и възстановителните дентални лечения."
-    },
-    "dernekler": {
-      "tr": ["Türk Diş Hekimleri Birliği", "İstanbul Diş Hekimleri Odası"],
-      "en": ["Turkish Dental Association", "Istanbul Chamber of Dentists"],
-      "de": ["Türkischer Zahnärzteverband", "Zahnärztekammer Istanbul"],
-      "bg": ["Турска дентална асоциация", "Истанбулска камара на зъболекарите"]
-    }
-  },
-{
-    "id": "ahmet-emin-kirtas",
-    "isim": "Dt. Ahmet Emin Kırtaş",
-    "resim": "/images/ahmet-emin-kirtas.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["cene-cerrahisi", "implant", "all-on-four", "all-on-six", "gomulu-dis"],
-    "unvan": {
-      "tr": "Ağız ve Çene Cerrahisi",
-      "en": "Oral and Maxillofacial Surgery",
-      "de": "Mund-, Kiefer- und Gesichtschirurgie",
-      "bg": "Орална и лицево-челюстна хирургия"
-    },
-    "alt_unvan": {
-      "tr": "İmplantoloji",
-      "en": "Implantology",
-      "de": "Implantologie",
-      "bg": "Имплантология"
-    },
-    "ozgecmis": {
-      "tr": "1995 yılında Sivas’ta doğmuştur. 2020 yılında İstanbul Medipol Üniversitesi Diş Hekimliği Fakültesi'nden onur derecesiyle mezun olmuştur. 2021 yılında Sağlık Bilimleri Üniversitesi Ağız, Diş ve Çene Cerrahisi Doktora Programı'na kabul almıştır. Meslek hayatında ağırlıklı olarak implant cerrahisi, oral cerrahi, ağız hastalıkları ile çene kist ve tümörleri alanlarında çalışmaktadır.",
-      "en": "Born in Sivas in 1995. Graduated with honors from Istanbul Medipol University Faculty of Dentistry in 2020. In 2021, he was accepted into the Oral and Maxillofacial Surgery PhD Program at Health Sciences University. In his professional life, he mainly works in the fields of implant surgery, oral surgery, oral diseases, and jaw cysts and tumors.",
-      "de": "Geboren 1995 in Sivas. Er schloss sein Studium an der zahnmedizinischen Fakultät der Istanbul Medipol Universität im Jahr 2020 mit Auszeichnung ab. 2021 wurde er in das PhD-Programm für Mund-, Kiefer- und Gesichtschirurgie an der Universität für Gesundheitswissenschaften aufgenommen. In seinem Berufsleben ist er hauptsächlich in den Bereichen Implantatchirurgie, Oralchirurgie, Mundkrankheiten sowie Kieferzysten und -tumoren tätig.",
-      "bg": "Роден в Сивас през 1995 г. Завършва с отличие Факултета по дентална медицина на Истанбулския университет Медипол през 2020 г. През 2021 г. е приет в докторантската програма по орална и лицево-челюстна хирургия към Университета по здравни науки. В професионалния си път работи главно в областите на имплантологичната хирургия, оралната хирургия, заболяванията на устната кухина, както и челюстните кисти и тумори."
-    },
-    "dernekler": {
-      "tr": ["Türk Diş Hekimleri Birliği", "İstanbul Diş Hekimleri Odası"],
-      "en": ["Turkish Dental Association", "Istanbul Chamber of Dentists"],
-      "de": ["Türkischer Zahnärzteverband", "Zahnärztekammer Istanbul"],
-      "bg": ["Турска дентална асоциация", "Истанбулска камара на зъболекарите"]
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
     }
   },
   {
     "id": "bedirhan-dokulmez",
-    "isim": "Dt. Bedirhan Dökülmez",
+    "isim": "Dr. Dt. Bedirhan Dökülmez",
     "resim": "/images/bedirhan-dokulmez.webp",
-    "klinikler": ["silivri"],
+    "klinikler": [
+      "silivri"
+    ],
     "uzmanlik_alanlari": [
-      "protez",
+      "implant-ustu-protez",
       "zirkonyum",
-      "lamine",
       "e-max",
-      "empress-porselen",
-      "all-on-four",
+      "protez",
+      "lamine",
       "gulus-tasarimi",
-      "inley-onley"
+      "gece-plagi"
     ],
     "unvan": {
-      "tr": "Diş Hekimi (Protetik Diş Tedavisi Ph.D.)",
-      "en": "Dentist (Prosthodontics Ph.D. Candidate)",
-      "de": "Zahnarzt (Prothetik Ph.D. Kandidat)",
-      "bg": "Зъболекар (Докторант по протетична дентална медицина)"
+      "tr": "Diş Protezi",
+      "en": "Prosthodontics",
+      "de": "Zahnärztliche Prothetik",
+      "bg": "Протетична дентална медицина"
     },
     "alt_unvan": {
-      "tr": "İleri Protetik ve Estetik Tedaviler",
-      "en": "Advanced Prosthetic and Aesthetic Treatments",
-      "de": "Fortgeschrittene prothetische und ästhetische Behandlungen",
-      "bg": "Разширени протетични и естетични лечения"
+      "tr": "İmplant Üstü Protez ve Estetik",
+      "en": "Implant Prosthetics & Aesthetics",
+      "de": "Implantatprothetik & Ästhetik",
+      "bg": "Протетика върху импланти и естетика"
     },
     "ozgecmis": {
       "tr": "1994 yılında Ankara'da doğmuştur. 2013 yılında Ankara Lisesi'nden mezun olmuş, 2019 yılında İstanbul Okan Üniversitesi Diş Hekimliği Fakültesi'ni 3'üncülük derecesiyle bitirmiştir. 2020 yılında Sağlık Bilimleri Üniversitesi Protetik Diş Tedavisi Anabilim Dalı'nda doktora (PhD) programına başlamış olup eğitimine devam etmektedir. Tek üyeden tam dişsizliğe dijital iş akışı ile protezler ve monolitik zirkonya konularında kitap bölümleri ile ulusal/uluslararası kongrelerde birçok yayını bulunmaktadır. Ayrıca mezuniyet sonrası diş hekimlerine yönelik 'İleri Protetik Tedaviler' alanında eğitimler vermektedir. Zirkonyum, E-Max, All-On-4 ve porselen lamina uygulamaları başlıca ilgi alanlarıdır. İyi düzeyde İngilizce bilmektedir.",
-      "en": "Born in Ankara in 1994. Graduated from Ankara High School in 2013 and from Istanbul Okan University Faculty of Dentistry in 2019 with 3rd place honors. In 2020, he started his PhD program in the Department of Prosthodontics at the University of Health Sciences, where he continues his studies. He has authored book chapters on 'Digital workflow prostheses from single unit to full edentulism' and 'Monolithic zirconia,' along with numerous publications at national and international congresses. He also provides training on 'Advanced Prosthetic Treatments' for dentists in post-graduate programs. His main areas of interest include zirconium, E-Max, All-On-4, and laminate veneers. He speaks English fluently.",
-      "de": "Geboren 1994 in Ankara. Er absolvierte 2013 das Ankara-Gymnasium und schloss 2019 sein Studium an der zahnmedizinischen Fakultät der Universität Istanbul Okan als Drittbester seines Jahrgangs ab. Im Jahr 2020 begann er sein Promotionsprogramm (PhD) in der Abteilung für Prothetik an der Universität für Gesundheitswissenschaften, welches er derzeit fortsetzt. Er ist Autor von Buchkapiteln über 'Prothesen mit digitalem Workflow vom Einzelzahn bis zur vollständigen Zahnlosigkeit' und 'Monolithisches Zirkoniumoxid' und hat zahlreiche Publikationen auf nationalen und internationalen Kongressen veröffentlicht. Darüber hinaus gibt er Fortbildungen für Zahnärzte im Bereich 'Fortgeschrittene prothetische Behandlungen'. Zu seinen Hauptinteressengebieten gehören Zirkonium, E-Max, All-On-4 und Laminate-Veneers. Er spricht fließend Englisch.",
-      "bg": "Роден е в Анкара през 1994 г. Завършва гимназия в Анкара през 2013 г. и Факултета по дентална медицина на Истанбулския университет Окан през 2019 г. на трето място по успех. През 2020 г. започва докторска (PhD) програма в Катедрата по протетична дентална медицина към Университета по здравни науки, която продължава и в момента. Има глави в книги на теми 'Протези с дигитален работен процес от единичен зъб до пълна липса на зъби' и 'Монолитен цирконий', както и множество публикации на национални и международни конгреси. Също така провежда следдипломни обучения за зъболекари в областта на 'Разширени протетични лечения'. Основните му интереси включват цирконий, E-Max, All-On-4 и ламинатни фасети. Владее отлично английски език."
+      "en": "Born in Ankara in 1994. He graduated from Ankara High School in 2013 and from Istanbul Okan University Faculty of Dentistry in 2019, ranking third in his class. In 2020 he began the PhD programme at the University of Health Sciences, Department of Prosthodontics, where his studies continue. He has written book chapters and presented at national and international congresses on digital-workflow prosthetics, from single crowns to fully edentulous cases, and on monolithic zirconia. He also teaches postgraduate courses for dentists on advanced prosthetic treatments. His main interests are zirconia, E-Max, All-on-4 and porcelain veneers. He speaks English well.",
+      "de": "Geboren 1994 in Ankara. 2013 schloss er das Ankara-Gymnasium ab und 2019 die Fakultät für Zahnmedizin der Istanbul Okan Universität als Drittbester seines Jahrgangs. 2020 begann er das Promotionsprogramm (PhD) in der Abteilung für Zahnärztliche Prothetik der Universität für Gesundheitswissenschaften, das er derzeit fortsetzt. Er hat Buchkapitel und zahlreiche Beiträge auf nationalen und internationalen Kongressen zu Prothetik im digitalen Workflow – vom Einzelzahn bis zum zahnlosen Kiefer – und zu monolithischem Zirkonoxid verfasst. Außerdem unterrichtet er Zahnärzte in Fortbildungen zu fortgeschrittener prothetischer Versorgung. Seine Schwerpunkte sind Zirkon, E-Max, All-on-4 und Keramikveneers. Er spricht gut Englisch.",
+      "bg": "Роден в Анкара през 1994 г. През 2013 г. завършва Анкарската гимназия, а през 2019 г. – Факултета по дентална медицина на Университета Окан в Истанбул, трети по успех във випуска. През 2020 г. започва докторантура (PhD) в катедрата по протетична дентална медицина на Университета по здравни науки, която продължава. Автор е на глави в книги и на множество доклади на национални и международни конгреси за протезиране с дигитален работен процес – от единична корона до напълно обеззъбена челюст – и за монолитен цирконий. Води и следдипломни курсове за зъболекари по напреднало протезиране. Основните му интереси са цирконий, E-Max, All-on-4 и порцеланови фасети. Владее добре английски език."
     },
     "dernekler": {
       "tr": [
@@ -175,106 +190,171 @@
       ]
     }
   },
-  
   {
-    "id": "adnan-ege-koseler",
-    "isim": "Uzm. Dt. Adnan Ege Köseler",
-    "resim": "/images/adnan-ege-koseler.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["protez", "lamine", "zirkonyum", "implant-ustu-protez", "e-max", "all-on-four", "all-on-six"],
+    "id": "busra-kayaoglu",
+    "isim": "Dr. Dt. Büşra Kayaoğlu",
+    "resim": "/images/doktor-placeholder.webp",
+    "klinikler": [
+      "catalca"
+    ],
+    "uzmanlik_alanlari": [
+      "implant-ustu-protez",
+      "zirkonyum",
+      "e-max",
+      "protez",
+      "lamine",
+      "gulus-tasarimi",
+      "gece-plagi"
+    ],
     "unvan": {
-      "tr": "Protetik Diş Tedavisi Uzmanı",
-      "en": "Prosthodontics Specialist",
-      "de": "Facharzt für Prothetik",
-      "bg": "Специалист по протетична дентална медицина"
+      "tr": "Diş Protezi",
+      "en": "Prosthodontics",
+      "de": "Zahnärztliche Prothetik",
+      "bg": "Протетична дентална медицина"
     },
     "alt_unvan": {
-      "tr": "Diş Protez Uzmanı",
-      "en": "Dental Prosthesis Specialist",
-      "de": "Spezialist für Zahnprothesen",
-      "bg": "Специалист по зъбни протези"
+      "tr": "İmplant Üstü Protez ve Estetik",
+      "en": "Implant Prosthetics & Aesthetics",
+      "de": "Implantatprothetik & Ästhetik",
+      "bg": "Протетика върху импланти и естетика"
     },
     "ozgecmis": {
-      "tr": "1989 İstanbul doğumludur. 2012 yılında Marmara Üniversitesi Diş Hekimliği Fakültesi'nden mezun olmuştur. Uzmanlık eğitimini 2017 yılında Kocaeli Üniversitesi Diş Hekimliği Fakültesi Protetik Diş Tedavisi Anabilim Dalı'nda başarıyla tamamlamıştır. Estetik ve protetik çözümler üzerine hizmet vermektedir.",
-      "en": "Born in Istanbul in 1989. Graduated from Marmara University Faculty of Dentistry in 2012. Completed his specialization at Kocaeli University Faculty of Dentistry, Department of Prosthodontics in 2017. Provides services focusing on aesthetic and prosthetic solutions.",
-      "de": "Geboren 1989 in Istanbul. Abschluss an der Fakultät für Zahnmedizin der Marmara-Universität im Jahr 2012. Spezialisierung 2017 an der Fakultät für Zahnmedizin der Kocaeli-Universität in der Abteilung für Prothetik abgeschlossen. Bietet Dienstleistungen mit Schwerpunkt auf ästhetischen und prothetischen Lösungen.",
-      "bg": "Роден в Истанбул през 1989 г. Завършва Факултета по дентална медицина към Университета Мармара през 2012 г. Завършва специализацията си във Факултета по дентална медицина към Университета Коджаели, Катедра по протетична дентална медицина през 2017 г. Предоставя услуги, фокусирани върху естетични и протетични решения."
+      "tr": "1993 yılında Erzurum’da doğmuştur. 2016 yılında İstanbul Üniversitesi Diş Hekimliği Fakültesi’nden (Çapa) mezun olmuştur. Aynı yıl İstanbul Üniversitesi Diş Hekimliği Fakültesi Protetik Diş Tedavisi Anabilim Dalı’nda doktora eğitimine başlamış ve Haziran 2023’te doktora eğitimini başarıyla tamamlamıştır. Meslek hayatında ağırlıklı olarak sabit ve hareketli protezler, lamine veneer uygulamaları, gülüş tasarımı, implant üstü sabit ve hareketli protezler ile temporomandibular eklem hastalıkları alanlarında çalışmalarını sürdürmektedir.",
+      "en": "Born in Erzurum in 1993. She graduated from Istanbul University Faculty of Dentistry (Çapa) in 2016. The same year she began her PhD in the university's Department of Prosthodontics and completed it in June 2023. Her work focuses mainly on fixed and removable prostheses, laminate veneers, smile design, fixed and removable implant-supported prostheses and temporomandibular joint disorders.",
+      "de": "Geboren 1993 in Erzurum. 2016 schloss sie die Fakultät für Zahnmedizin der Universität Istanbul (Çapa) ab. Im selben Jahr begann sie dort die Promotion in der Abteilung für Zahnärztliche Prothetik, die sie im Juni 2023 erfolgreich abschloss. Ihre Schwerpunkte sind festsitzender und herausnehmbarer Zahnersatz, Veneers, Smile Design, festsitzende und herausnehmbare Implantatprothetik sowie Erkrankungen des Kiefergelenks.",
+      "bg": "Родена в Ерзурум през 1993 г. През 2016 г. завършва Факултета по дентална медицина на Истанбулския университет (Чапа). Същата година започва докторантура в катедрата по протетична дентална медицина на университета и я завършва успешно през юни 2023 г. Работи предимно в областта на неснемаемото и снемаемото протезиране, ламинатните фасети, дизайна на усмивката, неснемаемите и снемаемите протези върху импланти и заболяванията на темпоромандибуларната става."
     },
     "dernekler": {
-      "tr": [],
-      "en": [],
-      "de": [],
-      "bg": []
-    }
-  },
-{
-    "id": "ecem-salmaz",
-    "isim": "Dt. Ecem Salmaz Utlu",
-    "resim": "/images/ecem-salmaz.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["cocuk-dis-hekimligi", "pedodonti", "estetik-dolgu"],
-    "unvan": {
-      "tr": "Diş Hekimi",
-      "en": "Dentist",
-      "de": "Zahnärztin",
-      "bg": "Зъболекар"
-    },
-    "alt_unvan": {
-      "tr": "Çocuk Diş Hekimliği (Pedodonti)",
-      "en": "Pediatric Dentistry (Pedodontics)",
-      "de": "Kinderzahnheilkunde (Pedodontie)",
-      "bg": "Детска дентална медицина (Педодонтия)"
-    },
-    "ozgecmis": {
-      "tr": "1998 yılında İzmir’de doğan Ecem Salmaz Utlu, İstanbul Aydın Üniversitesi Diş Hekimliği Fakültesi’nden 2022 yılında mezun olmuştur. Aynı yıl Pedodonti (Çocuk Diş Hekimliği) doktora programına başlamış ve meslek hayatına çocuk diş hekimi olarak devam etmektedir. Güvene dayalı iletişimi ve koruyucu, minimal invaziv tedavi yaklaşımıyla çocukların diş hekimi korkusu yaşamadan sağlıklı bir ağız yapısına kavuşmasını hedeflemektedir. Uzmanlık alanları arasında koruyucu çocuk diş hekimliği, çocuklarda çürük tedavileri, flor ve fissür örtücü uygulamaları, dental anksiyete yönetimi ve travmatik dental yaralanmalar yer almaktadır.",
-      "en": "Born in Izmir in 1998, Ecem Salmaz Utlu graduated from Istanbul Aydin University Faculty of Dentistry in 2022. She started her PhD program in Pedodontics (Pediatric Dentistry) in the same year and continues her career as a pediatric dentist. With her trust-based communication and preventive, minimally invasive treatment approach, she aims for children to achieve a healthy mouth structure without experiencing dental fear. Her areas of expertise include preventive pediatric dentistry, caries treatments in children, fluoride and fissure sealant applications, dental anxiety management, and traumatic dental injuries.",
-      "de": "Ecem Salmaz Utlu wurde 1998 in Izmir geboren und schloss 2022 ihr Studium an der zahnmedizinischen Fakultät der Istanbul Aydin Universität ab. Im selben Jahr begann sie ihr Promotionsprogramm in Pedodontie (Kinderzahnheilkunde) und setzt ihre Karriere als Kinderzahnärztin fort. Mit ihrer vertrauensvollen Kommunikation und ihrem präventiven, minimalinvasiven Behandlungsansatz möchte sie erreichen, dass Kinder ohne Zahnarztangst eine gesunde Mundstruktur erhalten. Zu ihren Fachgebieten gehören die präventive Kinderzahnheilkunde, Kariesbehandlungen bei Kindern, Fluorid- und Fissurenversiegelungen, die Bewältigung von Zahnarztangst sowie traumatische Zahnverletzungen.",
-      "bg": "Родена в Измир през 1998 г., Еджем Салмаз Утлу завършва Факултета по дентална медицина на Истанбулския университет Айдън през 2022 г. През същата година започва докторската си програма по педодонтия (детска дентална медицина) и продължава кариерата си като детски зъболекар. С базираната си на доверие комуникация и превантивен, минимално инвазивен подход на лечение, тя се стреми децата да постигнат здрава структура на устата без страх от зъболекаря. Областите ѝ на експертиза включват превантивна детска дентална медицина, лечение на кариес при деца, приложения на флуорид и силанти за фисури, управление на дентална тревожност и травматични дентални наранявания."
-    },
-    "dernekler": {
-      "tr": ["İstanbul Diş Hekimleri Odası"],
-      "en": ["Istanbul Chamber of Dentists"],
-      "de": ["Zahnärztekammer Istanbul"],
-      "bg": ["Истанбулска камара на зъболекарите"]
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
     }
   },
   {
-    "id": "asli-baskan-onal",
-    "isim": "Dr. Dt. Aslı Başkan Önal",
-    "resim": "/images/asli-baskan-onal.webp",
-    "klinikler": ["catalca"],
-    "uzmanlik_alanlari": ["cene-cerrahisi", "implant", "gomulu-dis", "kistik-lezyon-tedavisi"],
+    "id": "ezgi-yazar",
+    "isim": "Dr. Dt. Ezgi Yazar",
+    "resim": "/images/doktor-placeholder.webp",
+    "klinikler": [
+      "catalca"
+    ],
+    "uzmanlik_alanlari": [
+      "apikal-rezeksiyon",
+      "dis-cekimi",
+      "gomulu-dis",
+      "cene-cerrahisi",
+      "implant",
+      "all-on-four",
+      "all-on-six",
+      "frenektomi"
+    ],
     "unvan": {
-      "tr": "Ağız, Diş ve Çene Cerrahisi",
-      "en": "Oral & Maxillofacial Surgery",
+      "tr": "Ağız ve Çene Cerrahisi",
+      "en": "Oral and Maxillofacial Surgery",
       "de": "Mund-, Kiefer- und Gesichtschirurgie",
-      "bg": "Орална и лицево-челюстна хирургия"
+      "bg": "Лицево-челюстна хирургия"
     },
     "alt_unvan": {
-      "tr": "Çene Cerrahisi Uzmanı",
-      "en": "Maxillofacial Surgery Specialist",
-      "de": "Kieferchirurgin",
-      "bg": "Специалист по лицево-челюстна хирургия"
+      "tr": "İmplant ve Çene Cerrahisi",
+      "en": "Implant & Jaw Surgery",
+      "de": "Implantat- & Kieferchirurgie",
+      "bg": "Имплантна и челюстна хирургия"
     },
     "ozgecmis": {
-      "tr": "1995 Hatay doğumludur. 2019 İstanbul Medipol Üniversitesi birincisi olup, uzmanlığını 2025'te Sağlık Bilimleri Üniversitesi'nde tamamlamıştır.",
-      "en": "Born in Hatay in 1995. Ranked first in Istanbul Medipol University in 2019, completed her specialization at the University of Health Sciences in 2025.",
-      "de": "Geboren 1995 in Hatay. 2019 als Jahrgangsbeste an der Istanbul Medipol Universität abgeschlossen, Spezialisierung 2025 an der Universität für Gesundheitswissenschaften abgeschlossen.",
-      "bg": "Родена в Хатай през 1995 г. Завършва като първенец Истанбулския университет Медипол през 2019 г., завършва специализацията си в Университета по здравни науки през 2025 г."
+      "tr": "1996 yılında Mersin’de doğmuştur. 2019 yılında İstanbul Üniversitesi Diş Hekimliği Fakültesi’nden mezun olmuştur. 2020 yılında Sağlık Bilimleri Üniversitesi Ağız, Diş ve Çene Cerrahisi Doktora Programı’na başlamış ve 2026 yılında doktora eğitimini tamamlamıştır. Mesleki çalışmalarında ağırlıklı olarak dental implant cerrahisi, ileri cerrahi uygulamalar, gömülü diş cerrahisi, çene kistleri ile temporomandibular eklem hastalıklarının tanı ve tedavisi alanlarına odaklanmaktadır.",
+      "en": "Born in Mersin in 1996. She graduated from Istanbul University Faculty of Dentistry in 2019. In 2020 she began the PhD programme in Oral and Maxillofacial Surgery at the University of Health Sciences and completed it in 2026. Her work focuses on dental implant surgery, advanced surgical procedures, impacted tooth surgery, jaw cysts and the diagnosis and treatment of temporomandibular joint disorders.",
+      "de": "Geboren 1996 in Mersin. 2019 schloss sie die Fakultät für Zahnmedizin der Universität Istanbul ab. 2020 begann sie das Promotionsprogramm für Mund-, Kiefer- und Gesichtschirurgie an der Universität für Gesundheitswissenschaften und schloss es 2026 ab. Ihre Schwerpunkte sind Implantatchirurgie, fortgeschrittene chirurgische Eingriffe, die Entfernung verlagerter Zähne, Kieferzysten sowie Diagnose und Behandlung von Kiefergelenkerkrankungen.",
+      "bg": "Родена в Мерсин през 1996 г. През 2019 г. завършва Факултета по дентална медицина на Истанбулския университет. През 2020 г. започва докторантура по лицево-челюстна хирургия в Университета по здравни науки и я завършва през 2026 г. Работи предимно в областта на денталната имплантна хирургия, напредналите хирургични интервенции, хирургията на ретинирани зъби, челюстните кисти и диагностиката и лечението на заболявания на темпоромандибуларната става."
     },
     "dernekler": {
-      "tr": ["İstanbul Diş Hekimleri Odası"],
-      "en": ["Istanbul Chamber of Dentists"],
-      "de": ["Zahnärztekammer Istanbul"],
-      "bg": ["Истанбулска камара на зъболекарите"]
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
     }
   },
   {
-    "id": "mert-cobanoglu",
-    "isim": "Dt. Ş. Mert Çobanoğlu",
-    "resim": "/images/mert-cobanoglu.webp",
-    "klinikler": ["catalca"],
-    "uzmanlik_alanlari": ["protetik-tedaviler", "kanal-tedavisi", "dolgu", "dis-tasi-temizligi"],
+    "id": "zeynep-karaca",
+    "isim": "Dr. Dt. Zeynep Karaca",
+    "resim": "/images/doktor-placeholder.webp",
+    "klinikler": [
+      "catalca"
+    ],
+    "uzmanlik_alanlari": [
+      "implant-ustu-protez",
+      "zirkonyum",
+      "e-max",
+      "protez",
+      "lamine",
+      "gulus-tasarimi",
+      "gece-plagi"
+    ],
+    "unvan": {
+      "tr": "Diş Protezi",
+      "en": "Prosthodontics",
+      "de": "Zahnärztliche Prothetik",
+      "bg": "Протетична дентална медицина"
+    },
+    "alt_unvan": {
+      "tr": "İmplant Üstü Protez ve Estetik",
+      "en": "Implant Prosthetics & Aesthetics",
+      "de": "Implantatprothetik & Ästhetik",
+      "bg": "Протетика върху импланти и естетика"
+    },
+    "ozgecmis": {
+      "tr": "1994 yılında Gaziantep’te doğmuştur. 2019 yılında İstanbul Medipol Üniversitesi Diş Hekimliği Fakültesi'nden mezun olmuştur. 2021 yılında İstanbul Medipol Üniversitesi Diş Hekimliği Fakültesi Protetik Diş Tedavisi Anabilim Dalı'nda Doktora (PhD) programına başlamıştır. Meslek hayatında ağırlıklı olarak gülüş tasarımı, estetik restorasyonlar, dijital CAD/CAM diş hekimliği, implant üstü protezler ve sabit-hareketli protezler alanlarında çalışmalarını sürdürmektedir.",
+      "en": "Born in Gaziantep in 1994. She graduated from Istanbul Medipol University Faculty of Dentistry in 2019 and in 2021 began the PhD programme in the same faculty's Department of Prosthodontics. Her work focuses mainly on smile design, aesthetic restorations, digital CAD/CAM dentistry, implant-supported prostheses and fixed and removable prostheses.",
+      "de": "Geboren 1994 in Gaziantep. 2019 schloss sie die Fakultät für Zahnmedizin der Istanbul Medipol Universität ab und begann 2021 dort das Promotionsprogramm (PhD) in der Abteilung für Zahnärztliche Prothetik. Ihre Schwerpunkte sind Smile Design, ästhetische Restaurationen, digitale CAD/CAM-Zahnmedizin, Implantatprothetik sowie festsitzender und herausnehmbarer Zahnersatz.",
+      "bg": "Родена в Газиантеп през 1994 г. През 2019 г. завършва Факултета по дентална медицина на Университета Медипол в Истанбул, а през 2021 г. започва докторантура (PhD) в катедрата по протетична дентална медицина на същия факултет. Работи предимно в областта на дизайна на усмивката, естетичните възстановявания, дигиталната CAD/CAM дентална медицина, протезите върху импланти и неснемаемото и снемаемото протезиране."
+    },
+    "dernekler": {
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
+    }
+  },
+  {
+    "id": "ahmet-firat-cokyasa",
+    "isim": "Dt. Ahmet Fırat Çokyaşa",
+    "resim": "/images/ahmet-firat-cokyasa.webp",
+    "klinikler": [
+      "silivri"
+    ],
+    "uzmanlik_alanlari": [
+      "dolgu",
+      "estetik-dolgular",
+      "inley-onley",
+      "dis-tasi-temizligi",
+      "beyazlatma",
+      "kanal-tedavisi",
+      "endodonti",
+      "protez"
+    ],
     "unvan": {
       "tr": "Diş Hekimi",
       "en": "Dentist",
@@ -288,55 +368,154 @@
       "bg": "Обща дентална медицина"
     },
     "ozgecmis": {
-      "tr": "1999 İstanbul doğumludur. 2024 yılında İstanbul Üniversitesi Diş Hekimliği Fakültesi'nden başarıyla mezun olmuştur.",
-      "en": "Born in Istanbul in 1999. Successfully graduated from Istanbul University Faculty of Dentistry in 2024.",
-      "de": "Geboren 1999 in Istanbul. Erfolgreicher Abschluss an der Fakultät für Zahnmedizin der Universität Istanbul im Jahr 2024.",
-      "bg": "Роден в Истанбул през 1999 г. Успешно завършва Факултета по дентална медицина на Истанбулския университет през 2024 г."
+      "tr": "2001 yılında İstanbul’da doğmuştur. Diş hekimliği eğitimini İstanbul Beykent Üniversitesi Diş Hekimliği Fakültesi’nde tamamlayarak 2024 yılında mezun olmuştur. Mesleki yaklaşımında hasta memnuniyeti, etik değerler ve bilimsel güncelliği ön planda tutmaktadır. Hastalarına kişiye özel ve kapsamlı bir tedavi anlayışıyla hizmet vermeyi hedeflemekte; diş hekimliğindeki güncel gelişmeleri yakından takip ederek mesleki bilgi ve deneyimini sürekli geliştirmektedir.",
+      "en": "Born in Istanbul in 2001. He completed his dental education at Istanbul Beykent University Faculty of Dentistry, graduating in 2024. Patient satisfaction, ethics and up-to-date science guide his approach. He aims to offer each patient personalised, comprehensive care and keeps developing his knowledge and experience by following current advances in dentistry.",
+      "de": "Geboren 2001 in Istanbul. Sein Zahnmedizinstudium schloss er 2024 an der Fakultät für Zahnmedizin der Istanbul Beykent Universität ab. Patientenzufriedenheit, ethische Werte und wissenschaftliche Aktualität stehen für ihn im Vordergrund. Er möchte jedem Patienten eine individuelle, umfassende Behandlung bieten und erweitert sein Wissen ständig, indem er die aktuellen Entwicklungen der Zahnmedizin verfolgt.",
+      "bg": "Роден в Истанбул през 2001 г. Завършва денталната си медицина във Факултета по дентална медицина на Университета Бейкент в Истанбул през 2024 г. В работата си поставя на първо място удовлетвореността на пациентите, етичните ценности и актуалната наука. Стреми се да предлага на всеки пациент индивидуално и цялостно лечение и непрекъснато развива знанията и опита си, като следи новостите в денталната медицина."
     },
     "dernekler": {
-      "tr": ["İstanbul Diş Hekimleri Odası"],
-      "en": ["Istanbul Chamber of Dentists"],
-      "de": ["Zahnärztekammer Istanbul"],
-      "bg": ["Истанбулска камара на зъболекарите"]
+      "tr": [
+        "Türk Diş Hekimleri Birliği",
+        "İstanbul Diş Hekimleri Odası"
+      ],
+      "en": [
+        "Turkish Dental Association",
+        "Istanbul Chamber of Dentists"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband",
+        "Zahnärztekammer Istanbul"
+      ],
+      "bg": [
+        "Турска дентална асоциация",
+        "Истанбулска камара на зъболекарите"
+      ]
+    }
+  },
+  {
+    "id": "begum-sanli",
+    "isim": "Dt. Begüm Şanlı",
+    "resim": "/images/doktor-placeholder.webp",
+    "klinikler": [
+      "catalca"
+    ],
+    "uzmanlik_alanlari": [
+      "dolgu",
+      "estetik-dolgular",
+      "inley-onley",
+      "dis-tasi-temizligi",
+      "beyazlatma",
+      "kanal-tedavisi",
+      "endodonti"
+    ],
+    "unvan": {
+      "tr": "Diş Hekimi",
+      "en": "Dentist",
+      "de": "Zahnarzt",
+      "bg": "Зъболекар"
+    },
+    "alt_unvan": {
+      "tr": "Genel Diş Hekimliği",
+      "en": "General Dentistry",
+      "de": "Allgemeine Zahnheilkunde",
+      "bg": "Обща дентална медицина"
+    },
+    "ozgecmis": {
+      "tr": "1997 yılında Çorum’da doğmuştur. 2020 yılında İstanbul Aydın Üniversitesi Diş Hekimliği Fakültesi’nden mezun olmuştur. Mesleki pratiğinde her yaş grubundan hastanın tanı ve tedavi süreçlerinde deneyim sahibidir. Güncel bilimsel gelişmeleri ve yenilikçi tedavi yaklaşımlarını yakından takip ederek etik değerlere bağlı, titiz ve hasta odaklı bir anlayışla hizmet sunmayı hedeflemektedir.",
+      "en": "Born in Çorum in 1997. She graduated from Istanbul Aydın University Faculty of Dentistry in 2020. She has experience in the diagnosis and treatment of patients of all ages. Following current research and new treatment approaches closely, she aims to provide careful, patient-centred care grounded in ethical values.",
+      "de": "Geboren 1997 in Çorum. 2020 schloss sie die Fakultät für Zahnmedizin der Istanbul Aydın Universität ab. Sie hat Erfahrung in Diagnose und Behandlung von Patienten aller Altersgruppen. Sie verfolgt aktuelle wissenschaftliche Entwicklungen und neue Behandlungsansätze und möchte eine sorgfältige, patientenorientierte Versorgung auf Grundlage ethischer Werte bieten.",
+      "bg": "Родена в Чорум през 1997 г. През 2020 г. завършва Факултета по дентална медицина на Университета Айдън в Истанбул. Има опит в диагностиката и лечението на пациенти от всички възрасти. Следи отблизо научните новости и иновативните подходи и се стреми да предлага прецизно, ориентирано към пациента лечение, основано на етични ценности."
+    },
+    "dernekler": {
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
     }
   },
   {
     "id": "meltem-ileri-bekcioglu",
     "isim": "Dt. Meltem İleri Bekçioğlu",
     "resim": "/images/meltem-ileri-bekcioglu.webp",
-    "klinikler": ["catalca"],
-    "uzmanlik_alanlari": ["estetik-dis-hekimligi", "gulus-tasarimi", "lamine", "zirkonyum", "endodonti", "implant-ustu-porselen"],
+    "klinikler": [
+      "catalca"
+    ],
+    "uzmanlik_alanlari": [
+      "dolgu",
+      "estetik-dolgular",
+      "inley-onley",
+      "dis-tasi-temizligi",
+      "beyazlatma",
+      "kanal-tedavisi",
+      "endodonti",
+      "dis-cekimi",
+      "implant-ustu-protez",
+      "zirkonyum",
+      "e-max",
+      "protez"
+    ],
     "unvan": {
       "tr": "Diş Hekimi",
       "en": "Dentist",
-      "de": "Zahnärztin",
+      "de": "Zahnarzt",
       "bg": "Зъболекар"
     },
     "alt_unvan": {
-      "tr": "Mesul Müdür & Hasta Hakları Sorumlusu",
-      "en": "Responsible Manager & Patient Rights Supervisor",
-      "de": "Verantwortliche Managerin & Patientenrechte",
-      "bg": "Отговорен мениджър и Отговорник за правата на пациентите"
+      "tr": "Genel Diş Hekimliği",
+      "en": "General Dentistry",
+      "de": "Allgemeine Zahnheilkunde",
+      "bg": "Обща дентална медицина"
     },
     "ozgecmis": {
-      "tr": "1990 İstanbul doğumludur. 2015 yılında Marmara Üniversitesi Diş Hekimliği Fakültesi'nden mezun olmuştur. 2020 yılından itibaren Çatalca şubemizde Mesul Müdür olarak görev yapmaktadır.",
-      "en": "Born in Istanbul in 1990. Graduated from Marmara University Faculty of Dentistry in 2015. She has been working as the Responsible Manager at our Çatalca branch since 2020.",
-      "de": "Geboren 1990 in Istanbul. Abschluss an der Fakultät für Zahnmedizin der Marmara-Universität im Jahr 2015. Seit 2020 arbeitet sie als verantwortliche Managerin in unserer Filiale in Çatalca.",
-      "bg": "Родена в Истанбул през 1990 г. Завършва Факултета по дентална медицина към Университета Мармара през 2015 г. От 2020 г. работи като Отговорен мениджър в нашия филиал в Чаталджа."
+      "tr": "1990 İstanbul doğumludur. 2015 yılında Marmara Üniversitesi Diş Hekimliği Fakültesi'nden mezun olmuştur. 2020 yılından itibaren Çatalca şubemizde Mesul Müdür olarak görev yapmaktadır. Çalışma alanları arasında estetik diş hekimliği, gülüş tasarımı, Endodontik Tedavi ve Restoratif diş tedavisi bulunmaktadır.",
+      "en": "Born in Istanbul in 1990. She graduated from Marmara University Faculty of Dentistry in 2015. Since 2020 she has been the Medical Director of our Çatalca clinic. Her areas of work include aesthetic dentistry, smile design, endodontic treatment and restorative dentistry.",
+      "de": "Geboren 1990 in Istanbul. 2015 schloss sie die Fakultät für Zahnmedizin der Marmara-Universität ab. Seit 2020 ist sie Ärztliche Leiterin unserer Klinik in Çatalca. Zu ihren Arbeitsgebieten gehören ästhetische Zahnheilkunde, Smile Design, Wurzelbehandlung und restaurative Zahnheilkunde.",
+      "bg": "Родена в Истанбул през 1990 г. През 2015 г. завършва Факултета по дентална медицина на Университета Мармара. От 2020 г. е медицински директор на нашата клиника в Чаталджа. Работи в областта на естетичната дентална медицина, дизайна на усмивката, ендодонтското лечение и възстановителната дентална медицина."
     },
     "dernekler": {
-      "tr": ["Türk Diş Hekimleri Birliği", "İstanbul Diş Hekimleri Odası"],
-      "en": ["Turkish Dental Association", "Istanbul Chamber of Dentists"],
-      "de": ["Türkischer Zahnärzteverband", "Zahnärztekammer Istanbul"],
-      "bg": ["Турска дентална асоциация", "Истанбулска камара на зъболекарите"]
+      "tr": [
+        "Türk Diş Hekimleri Birliği",
+        "İstanbul Diş Hekimleri Odası"
+      ],
+      "en": [
+        "Turkish Dental Association",
+        "Istanbul Chamber of Dentists"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband",
+        "Zahnärztekammer Istanbul"
+      ],
+      "bg": [
+        "Турска дентална асоциация",
+        "Истанбулска камара на зъболекарите"
+      ]
     }
   },
   {
     "id": "yasar-ozyurt",
     "isim": "Dt. Yaşar Özyurt",
     "resim": "/images/yasar-ozyurt.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["estetik-dis-hekimligi", "protetik-tedaviler", "genel-dis-hekimligi"],
+    "klinikler": [
+      "silivri"
+    ],
+    "uzmanlik_alanlari": [
+      "dolgu",
+      "estetik-dolgular",
+      "inley-onley",
+      "dis-tasi-temizligi",
+      "beyazlatma",
+      "kanal-tedavisi",
+      "endodonti",
+      "dis-cekimi"
+    ],
     "unvan": {
       "tr": "Diş Hekimi",
       "en": "Dentist",
@@ -351,40 +530,9 @@
     },
     "ozgecmis": {
       "tr": "1997 İstanbul doğumludur. Marmara Üniversitesi Diş Hekimliği Fakültesi’nden 2022 yılında mezun olmuştur. Modern diş hekimliği uygulamalarıyla hasta memnuniyetini merkezine alan bir klinik yaklaşım benimsemektedir. Klinik pratiğinde fonksiyon, estetik ve uzun dönem başarıyı esas alarak tedavi planlaması yapmaktadır.",
-      "en": "Born in Istanbul in 1997. He graduated from Marmara University Faculty of Dentistry in 2022. He adopts a clinical approach that centers on patient satisfaction with modern dentistry practices. In his clinical practice, he plans treatments based on function, aesthetics, and long-term success.",
-      "de": "Geboren 1997 in Istanbul. Er schloss 2022 sein Studium an der zahnmedizinischen Fakultät der Marmara-Universität ab. Er verfolgt einen klinischen Ansatz, bei dem die Patientenzufriedenheit durch moderne zahnmedizinische Praktiken im Mittelpunkt steht. In seiner klinischen Praxis plant er Behandlungen auf der Grundlage von Funktion, Ästhetik und langfristigem Erfolg.",
-      "bg": "Роден в Истанбул през 1997 г. Завършва Факултета по дентална медицина към Университета Мармара през 2022 г. Възприема клиничен подход, фокусиран върху удовлетвореността на пациентите чрез съвременни дентални практики. В клиничната си практика планира лечения въз основа на функция, естетика и дългосрочен успех."
-    },
-    "dernekler": {
-      "tr": [],
-      "en": [],
-      "de": [],
-      "bg": []
-    }
-  },
-  {
-    "id": "ilyas-mert-yalcin",
-    "isim": "Dt. İlyas Mert Yalçın",
-    "resim": "/images/ilyas-mert-yalcin.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["cene-cerrahisi", "implant", "gomulu-dis"],
-    "unvan": {
-      "tr": "Ağız, Diş ve Çene Cerrahisi",
-      "en": "Oral & Maxillofacial Surgery",
-      "de": "Mund-, Kiefer- und Gesichtschirurgie",
-      "bg": "Орална и лицево-челюстна хирургия"
-    },
-    "alt_unvan": {
-      "tr": "Çene Cerrahisi",
-      "en": "Maxillofacial Surgery",
-      "de": "Kieferchirurgie",
-      "bg": "Лицево-челюстна хирургия"
-    },
-    "ozgecmis": {
-      "tr": "1995 yılında Mersin’de doğmuştur. Yeditepe Üniversitesi Diş Hekimliği Fakültesi’nden 2020 yılında mezun olmuş, 2021 yılında Sağlık Bilimleri Üniversitesi Ağız, Diş ve Çene Cerrahisi Doktora Programı’na kabul edilmiştir. Çene kemiklerinde ogmentasyon işlemleri, dental implant cerrahileri ile çene kist ve tümörlerinin cerrahi tedavileri başlıca çalışma alanlarıdır.",
-      "en": "Born in Mersin in 1995. Graduated from Yeditepe University Faculty of Dentistry in 2020 and was accepted to the Oral and Maxillofacial Surgery PhD Program at Health Sciences University in 2021. His main areas of practice include jaw bone augmentation procedures, dental implant surgeries, and the surgical treatment of jaw cysts and tumors.",
-      "de": "Geboren 1995 in Mersin. Abschluss an der Fakultät für Zahnmedizin der Yeditepe-Universität im Jahr 2020 und Aufnahme in das PhD-Programm für Mund-, Kiefer- und Gesichtschirurgie an der Universität für Gesundheitswissenschaften im Jahr 2021. Zu seinen Hauptarbeitsgebieten gehören Kieferknochenaugmentationen, Zahnimplantatchirurgie sowie die chirurgische Behandlung von Kieferzysten und -tumoren.",
-      "bg": "Роден в Мерсин през 1995 г. Завършва Факултета по дентална медицина към Университета Йедитепе през 2020 г. и е приет в докторантската програма по орална и лицево-челюстна хирургия към Университета по здравни науки през 2021 г. Основните му области на работа включват процедури за аугментация на челюстната кост, дентална имплантологична хирургия и хирургично лечение на челюстни кисти и тумори."
+      "en": "Born in Istanbul in 1997. He graduated from Marmara University Faculty of Dentistry in 2022. His clinical approach puts patient satisfaction at the centre, using modern dental techniques. He plans treatment around function, aesthetics and long-term success.",
+      "de": "Geboren 1997 in Istanbul. 2022 schloss er die Fakultät für Zahnmedizin der Marmara-Universität ab. Mit modernen zahnmedizinischen Verfahren stellt er die Zufriedenheit der Patienten in den Mittelpunkt. Bei der Behandlungsplanung orientiert er sich an Funktion, Ästhetik und langfristigem Erfolg.",
+      "bg": "Роден в Истанбул през 1997 г. През 2022 г. завършва Факултета по дентална медицина на Университета Мармара. Работи със съвременни дентални методи и поставя удовлетвореността на пациента в центъра. Планира лечението с оглед на функцията, естетиката и дълготрайния резултат."
     },
     "dernekler": {
       "tr": [],
@@ -397,8 +545,18 @@
     "id": "yusuf-enes-celik",
     "isim": "Dt. Yusuf Enes Çelik",
     "resim": "/images/yusuf-enes-celik.webp",
-    "klinikler": ["silivri"],
-    "uzmanlik_alanlari": ["estetik-dis-hekimligi", "endodonti", "dolgu", "kanal-tedavisi"],
+    "klinikler": [
+      "catalca"
+    ],
+    "uzmanlik_alanlari": [
+      "dolgu",
+      "estetik-dolgular",
+      "inley-onley",
+      "dis-tasi-temizligi",
+      "beyazlatma",
+      "kanal-tedavisi",
+      "endodonti"
+    ],
     "unvan": {
       "tr": "Diş Hekimi",
       "en": "Dentist",
@@ -406,53 +564,34 @@
       "bg": "Зъболекар"
     },
     "alt_unvan": {
-      "tr": "Estetik & Endodonti",
-      "en": "Aesthetics & Endodontics",
-      "de": "Ästhetik & Endodontie",
-      "bg": "Естетика и Ендодонтия"
+      "tr": "Genel Diş Hekimliği",
+      "en": "General Dentistry",
+      "de": "Allgemeine Zahnheilkunde",
+      "bg": "Обща дентална медицина"
     },
     "ozgecmis": {
       "tr": "2000 yılında Van’da doğdu. 2018 yılında Çatalca Sınav Lisesinden mezun oldu. 2019 yılında kazandığı İstanbul Üniversitesi Diş Hekimliği Fakültesi’nden başarıyla mezun olup mesleğini sürdürmektedir. Çalışma alanları arasında Konservatif Tedavisi, Estetik Diş Hekimliği, Endodontik Tedavi ve Restoratif Diş Tedavisi bulunmaktadır.",
-      "en": "Born in Van in 2000. Graduated from Catalca Sinav High School in 2018. Successfully graduated from Istanbul University Faculty of Dentistry, which they entered in 2019, and continues their profession. Areas of practice include Conservative Treatment, Aesthetic Dentistry, Endodontic Treatment, and Restorative Dentistry.",
-      "de": "Geboren 2000 in Van. Abschluss an der Catalca Sinav High School im Jahr 2018. Erfolgreicher Abschluss an der Fakultät für Zahnmedizin der Universität Istanbul, an der er/sie 2019 das Studium begann. Zu den Arbeitsbereichen gehören konservative Behandlung, ästhetische Zahnheilkunde, endodontische Behandlung und restaurative Zahnheilkunde.",
-      "bg": "Роден във Ван през 2000 г. Завършва гимназия Чатълджа Сънав през 2018 г. Успешно завършва Факултета по дентална медицина на Истанбулския университет, в който постъпва през 2019 г. Областите на работа включват консервативно лечение, естетична дентална медицина, ендодонтско лечение и възстановителна дентална медицина."
+      "en": "Born in Van in 2000. He graduated from Çatalca Sınav High School in 2018 and then from Istanbul University Faculty of Dentistry, which he entered in 2019. His areas of work include conservative treatment, aesthetic dentistry, endodontic treatment and restorative dentistry.",
+      "de": "Geboren 2000 in Van. 2018 schloss er das Çatalca Sınav-Gymnasium ab und studierte ab 2019 an der Fakultät für Zahnmedizin der Universität Istanbul, die er erfolgreich abschloss. Zu seinen Arbeitsgebieten gehören konservierende Zahnheilkunde, ästhetische Zahnheilkunde, Wurzelbehandlung und restaurative Zahnheilkunde.",
+      "bg": "Роден във Ван през 2000 г. През 2018 г. завършва гимназия „Сънав“ в Чаталджа, а след това и Факултета по дентална медицина на Истанбулския университет, в който е приет през 2019 г. Работи в областта на консервативното лечение, естетичната дентална медицина, ендодонтското лечение и възстановителната дентална медицина."
     },
     "dernekler": {
-      "tr": ["Türk Diş Hekimleri Birliği", "İstanbul Diş Hekimleri Odası"],
-      "en": ["Turkish Dental Association", "Istanbul Chamber of Dentists"],
-      "de": ["Türkischer Zahnärzteverband", "Zahnärztekammer Istanbul"],
-      "bg": ["Турска дентална асоциация", "Истанбулска камара на зъболекарите"]
+      "tr": [
+        "Türk Diş Hekimleri Birliği",
+        "İstanbul Diş Hekimleri Odası"
+      ],
+      "en": [
+        "Turkish Dental Association",
+        "Istanbul Chamber of Dentists"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband",
+        "Zahnärztekammer Istanbul"
+      ],
+      "bg": [
+        "Турска дентална асоциация",
+        "Истанбулска камара на зъболекарите"
+      ]
     }
-  },
-  {
-  "id": "ahmet-firat-cokyasa",
-  "isim": "Dt. Ahmet Fırat Çokyaşa",
-  "resim": "/images/ahmet-firat-cokyasa.webp",
-  "klinikler": ["silivri"],
-  "uzmanlik_alanlari": ["genel-dis-hekimligi", "estetik-dis-hekimligi"],
-  "unvan": {
-    "tr": "Diş Hekimi ve Mesul Müdür",
-    "en": "Dentist & Responsible Manager",
-    "de": "Zahnarzt & Verantwortlicher Leiter",
-    "bg": "Зъболекар и Отговорен управител"
-  },
-  "alt_unvan": {
-    "tr": "Genel Diş Hekimliği",
-    "en": "General Dentistry",
-    "de": "Allgemeine Zahnheilkunde",
-    "bg": "Обща дентална медицина"
-  },
-  "ozgecmis": {
-    "tr": "2001 yılında İstanbul’da doğmuştur. Diş hekimliği eğitimini İstanbul Beykent Üniversitesi Diş Hekimliği Fakültesi’nde tamamlayarak 2024 yılında mezun olmuştur. Mesleki yaklaşımında hasta memnuniyeti, etik değerler ve bilimsel güncelliği ön planda tutmaktadır. Hastalarına kişiye özel ve kapsamlı bir tedavi anlayışıyla hizmet vermeyi hedeflemekte; diş hekimliğindeki güncel gelişmeleri yakından takip ederek mesleki bilgi ve deneyimini sürekli geliştirmektedir.",
-    "en": "Born in Istanbul in 2001. Completed dental education at Istanbul Beykent University Faculty of Dentistry and graduated in 2024. Prioritizes patient satisfaction, ethical values, and scientific updates in professional practice. Aims to serve patients with a personalized and comprehensive treatment approach, continuously improving professional knowledge and experience by closely following current developments in dentistry.",
-    "de": "Geboren 2001 in Istanbul. Schloss das Studium der Zahnmedizin an der Fakultät für Zahnmedizin der Universität Istanbul Beykent im Jahr 2024 erfolgreich ab. Stellt Kundenzufriedenheit, ethische Werte und wissenschaftliche Aktualität in den Mittelpunkt seiner beruflichen Praxis. Zielt darauf ab, Patientinnen und Patienten mit einem individuellen und umfassenden Behandlungskonzept zu betreuen, und entwickelt sein fachliches Wissen durch das Verfolgen aktueller Entwicklungen kontinuierlich weiter.",
-    "bg": "Роден в Истанбул през 2001 г. Завършва Факултета по дентална медицина на Университета Бейкент в Истанбул през 2024 г. В професионалния си подход поставя на първо място удовлетвореността на пациентите, етичните ценности и съвременните научни постижения. Стреми се да предоставя индивидуално и цялостно лечение, като следи отблизо актуалните развития в денталната медицина."
-  },
-  "dernekler": {
-    "tr": ["Türk Diş Hekimleri Birliği", "İstanbul Diş Hekimleri Odası"],
-    "en": ["Turkish Dental Association", "Istanbul Chamber of Dentists"],
-    "de": ["Türkischer Zahnärzteverband", "Zahnärztekammer Istanbul"],
-    "bg": ["Турска дентална асоциация", "Истанбулска камара на зъболекарите"]
   }
-}
 ]
