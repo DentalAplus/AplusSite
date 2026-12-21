@@ -1,4 +1,5 @@
 ---
+import RandevuFormu from '../../../components/RandevuFormu.astro';
 // BG (Bulgarca) versiyonu için:
 // src/pages/bg/klinikler/catalca.astro
 
@@ -37,34 +38,7 @@ const pageDescription = "В нашата модерна дентална кли�
           <p class="text-gray-600 mb-8">Можете да попълните формуляра по-долу, за да си запишете час, да попитате за цени или да получите информация за нашите лечения. Нашите експертни консултанти за пациенти ще се свържат с вас възможно най-скоро.</p>
           
           <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-            <form id="catalcaContactForm" class="space-y-5">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1">Име и Фамилия</label>
-                  <input type="text" placeholder="Вашето Име" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white" />
-                </div>
-                <div>
-                  <label class="block text-sm font-semibold text-gray-700 mb-1">Вашият телефон</label>
-                  <input type="tel" placeholder="+359 XXX XXX XX XX" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white" />
-                </div>
-              </div>
-              
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Имейл адрес (По избор)</label>
-                <input type="email" placeholder="primer@mail.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Вашето съобщение / оплакване</label>
-                <textarea rows="4" placeholder="Как можем да ви помогнем?" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white resize-none"></textarea>
-              </div>
-
-              <button type="submit" class="w-full bg-klinik-koyu text-white font-bold py-4 rounded-xl hover:bg-klinik-yesil transition-colors flex justify-center items-center gap-2">
-                Изпрати съобщение
-                <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>
-              </button>
-              <p class="text-xs text-gray-400 text-center mt-2">Вашите лични данни са защитени според законите за поверителност.</p>
-            </form>
+            <RandevuFormu lang="bg" klinik="catalca" />
           </div>
         </div>
 

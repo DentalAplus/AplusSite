@@ -1,0 +1,127 @@
+---
+// Randevu talep formu → Yüceler ERP "Web Randevu Talepleri" → MyVoip CRM (Zoho'nun yerine).
+// Kayıt ERP'de "dentalimplanttrakya.com" kaynağıyla (w: 'aplus') ayrı görünür.
+// Türk cep numarası SMS koduyla doğrulanır; kod 30 sn içinde gelmezse talep kodsuz da gönderilebilir.
+// Yurt dışı numaraya kod gitmez, talep doğrudan alınır. Görünmez alan ve süre kontrolü bot tuzağıdır.
+interface Props { lang?: string; klinik?: string }
+const { lang = 'tr', klinik = '' } = Astro.props;
+const dil = ['tr', 'en', 'de', 'bg'].includes(lang) ? lang : 'tr';
+const T = {
+  tr: { ad: 'Adınız Soyadınız', tel: 'Cep Telefonunuz', telPh: '05XX XXX XX XX', klinik: 'Klinik', sec: 'Seçin', tedavi: 'İlgilendiğiniz Tedavi', gun: 'Size Uygun Zaman', not: 'Mesajınız (isteğe bağlı)', notPh: 'Nasıl yardımcı olabiliriz?', kvkk: 'Bilgilerimin randevu için işlenmesine ve benimle iletişime geçilmesine onay veriyorum.', aydinlatma: 'Aydınlatma metni', kod: 'SMS ile gelen kod', kodPh: '6 haneli kod', yeniden: 'Kodu tekrar gönder', kodsuz: 'Kod gelmedi, talebimi kodsuz gönder', kodGonder: 'Onay kodu gönder', gonder: 'Talebi gönder', tamamB: 'Talebiniz alındı ✓', tamam: 'Hasta danışmanımız en kısa sürede sizi arayacak. Acil durumlarda kliniği arayabilirsiniz.',
+    tedaviler: ['Muayene / kontrol', 'İmplant', 'All-on-4 / All-on-6', 'Zirkonyum / kaplama', 'Gülüş tasarımı', 'Dolgu', 'Kanal tedavisi', 'Diş çekimi', 'Ortodonti / şeffaf plak', 'Diş beyazlatma', 'Diğer'],
+    zamanlar: ['Fark etmez', 'Hafta içi sabah', 'Hafta içi öğleden sonra', 'Hafta içi akşamüstü', 'Cumartesi'],
+    m: { adH: 'Lütfen adınızı ve soyadınızı yazın.', telH: 'Lütfen 05 ile başlayan cep telefonu numaranızı yazın.', klinikH: 'Lütfen bir klinik seçin.', kvkkH: 'Devam etmek için onay kutusunu işaretleyin.', kodH: 'Lütfen SMS ile gelen 6 haneli kodu yazın.', kodGidiyor: 'Kod gönderiliyor…', kodGitti: 'Telefonunuza 6 haneli bir kod gönderdik. Kodu yazıp "Talebi gönder"e basın.', gidiyor: 'Gönderiliyor…', hata: 'Şu an gönderilemedi, lütfen kliniği arayın: 0212 400 00 13' } },
+  en: { ad: 'Full Name', tel: 'Mobile Phone', telPh: 'With country code, e.g. +44 7…', klinik: 'Clinic', sec: 'Select', tedavi: 'Treatment of Interest', gun: 'Preferred Time', not: 'Your Message (optional)', notPh: 'How can we help you?', kvkk: 'I consent to my data being processed for my appointment and to being contacted.', aydinlatma: 'Privacy notice', kod: 'SMS code', kodPh: '6-digit code', yeniden: 'Resend code', kodsuz: "I didn't get a code, send my request anyway", kodGonder: 'Continue', gonder: 'Send request', tamamB: 'Request received ✓', tamam: 'Our patient coordinator will contact you shortly by phone or WhatsApp.',
+    tedaviler: ['Examination / check-up', 'Dental implant', 'All-on-4 / All-on-6', 'Zirconia crowns', 'Smile design', 'Filling', 'Root canal', 'Extraction', 'Orthodontics / aligners', 'Teeth whitening', 'Other'],
+    zamanlar: ['Any time', 'Weekday morning', 'Weekday afternoon', 'Weekday evening', 'Saturday'],
+    m: { adH: 'Please enter your full name.', telH: 'Please enter your phone number with country code (e.g. +44 …).', klinikH: 'Please select a clinic.', kvkkH: 'Please tick the consent box to continue.', kodH: 'Please enter the 6-digit SMS code.', kodGidiyor: 'Sending code…', kodGitti: 'We sent a 6-digit code to your phone. Enter it and press "Send request".', gidiyor: 'Sending…', hata: 'Could not send right now. Please message us on WhatsApp: +90 212 400 00 13' } },
+  de: { ad: 'Vor- und Nachname', tel: 'Mobilnummer', telPh: 'Mit Ländervorwahl, z. B. +49 1…', klinik: 'Klinik', sec: 'Bitte wählen', tedavi: 'Gewünschte Behandlung', gun: 'Bevorzugte Zeit', not: 'Ihre Nachricht (optional)', notPh: 'Wie können wir helfen?', kvkk: 'Ich willige ein, dass meine Daten für den Termin verarbeitet werden und ich kontaktiert werde.', aydinlatma: 'Datenschutzhinweis', kod: 'SMS-Code', kodPh: '6-stelliger Code', yeniden: 'Code erneut senden', kodsuz: 'Kein Code erhalten, Anfrage trotzdem senden', kodGonder: 'Weiter', gonder: 'Anfrage senden', tamamB: 'Anfrage erhalten ✓', tamam: 'Unsere Patientenkoordination meldet sich in Kürze telefonisch oder per WhatsApp.',
+    tedaviler: ['Untersuchung / Kontrolle', 'Zahnimplantat', 'All-on-4 / All-on-6', 'Zirkonkronen', 'Smile Design', 'Füllung', 'Wurzelbehandlung', 'Zahnextraktion', 'Kieferorthopädie / Aligner', 'Bleaching', 'Sonstiges'],
+    zamanlar: ['Egal', 'Werktags vormittags', 'Werktags nachmittags', 'Werktags abends', 'Samstag'],
+    m: { adH: 'Bitte geben Sie Ihren Vor- und Nachnamen ein.', telH: 'Bitte geben Sie Ihre Nummer mit Ländervorwahl ein (z. B. +49 …).', klinikH: 'Bitte wählen Sie eine Klinik.', kvkkH: 'Bitte bestätigen Sie die Einwilligung.', kodH: 'Bitte geben Sie den 6-stelligen SMS-Code ein.', kodGidiyor: 'Code wird gesendet…', kodGitti: 'Wir haben Ihnen einen 6-stelligen Code gesendet. Geben Sie ihn ein und drücken Sie „Anfrage senden".', gidiyor: 'Wird gesendet…', hata: 'Senden derzeit nicht möglich. Schreiben Sie uns per WhatsApp: +90 212 400 00 13' } },
+  bg: { ad: 'Име и фамилия', tel: 'Мобилен телефон', telPh: 'С код на държавата, напр. +359 8…', klinik: 'Клиника', sec: 'Изберете', tedavi: 'Лечение, което ви интересува', gun: 'Удобно време', not: 'Вашето съобщение (по желание)', notPh: 'Как можем да помогнем?', kvkk: 'Съгласен/на съм данните ми да бъдат обработени за записване на час и да се свържат с мен.', aydinlatma: 'Информация за поверителност', kod: 'SMS код', kodPh: '6-цифрен код', yeniden: 'Изпрати кода отново', kodsuz: 'Не получих код, изпрати заявката', kodGonder: 'Продължи', gonder: 'Изпрати заявка', tamamB: 'Заявката е получена ✓', tamam: 'Нашият координатор ще се свърже с вас скоро по телефона или в WhatsApp.',
+    tedaviler: ['Преглед', 'Зъбен имплант', 'All-on-4 / All-on-6', 'Циркониеви корони', 'Дизайн на усмивка', 'Пломба', 'Кореново лечение', 'Вадене на зъб', 'Ортодонтия / шини', 'Избелване', 'Друго'],
+    zamanlar: ['Без значение', 'Делничен ден сутрин', 'Делничен ден следобед', 'Делничен ден вечер', 'Събота'],
+    m: { adH: 'Моля, въведете име и фамилия.', telH: 'Моля, въведете номера с код на държавата (напр. +359 …).', klinikH: 'Моля, изберете клиника.', kvkkH: 'Моля, отбележете съгласието.', kodH: 'Моля, въведете 6-цифрения SMS код.', kodGidiyor: 'Изпращане на код…', kodGitti: 'Изпратихме 6-цифрен код на телефона ви. Въведете го и натиснете „Изпрати заявка".', gidiyor: 'Изпращане…', hata: 'В момента не може да се изпрати. Пишете ни в WhatsApp: +90 212 400 00 13' } }
+}[dil];
+const klinikler = [{ id: 'silivri', ad: 'Silivri' }, { id: 'catalca', ad: 'Çatalca' }];
+const alan = 'w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-klinik-yesil focus:border-klinik-yesil outline-none transition-all bg-gray-50 focus:bg-white';
+const etiket = 'block text-sm font-semibold text-gray-700 mb-1';
+---
+<div data-rf data-dil={dil} data-takip-klinik={klinik || undefined} data-m={JSON.stringify(T.m)}>
+  <form class="space-y-5" novalidate>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div><label class={etiket}>{T.ad}<input name="ad" autocomplete="name" required maxlength="80" class={`${alan} mt-1 font-normal`} /></label></div>
+      <div><label class={etiket}>{T.tel}<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder={T.telPh} class={`${alan} mt-1 font-normal`} /></label></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div><label class={etiket}>{T.klinik}
+        <select name="klinik" required class={`${alan} mt-1 font-normal`}>
+          {!klinik && <option value="">{T.sec}</option>}
+          {klinikler.map((k) => <option value={k.id} selected={k.id === klinik}>{k.ad}</option>)}
+        </select></label></div>
+      <div><label class={etiket}>{T.tedavi}<select name="tedavi" class={`${alan} mt-1 font-normal`}>{T.tedaviler.map((x) => <option value={x}>{x}</option>)}</select></label></div>
+      <div><label class={etiket}>{T.gun}<select name="gun" class={`${alan} mt-1 font-normal`}>{T.zamanlar.map((x) => <option value={x}>{x}</option>)}</select></label></div>
+    </div>
+    <div><label class={etiket}>{T.not}<textarea name="not" rows="3" maxlength="500" placeholder={T.notPh} class={`${alan} mt-1 font-normal`}></textarea></label></div>
+    <label class="flex items-start gap-3 text-sm text-gray-600"><input type="checkbox" name="kvkk" required class="mt-1 w-4 h-4 accent-[#006e35] shrink-0" /><span>{T.kvkk} <a href={`/${dil}/kvkk`} target="_blank" class="underline text-klinik-yesil">{T.aydinlatma}</a></span></label>
+    <label class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off" /></label>
+    <div class="flex flex-wrap items-end gap-4" hidden data-kod-alani>
+      <label class={`${etiket} min-w-[200px]`}>{T.kod}<input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder={T.kodPh} class={`${alan} mt-1 font-normal tracking-[.3em] text-lg`} /></label>
+      <button type="button" class="text-sm underline text-klinik-yesil py-2" data-yeniden hidden>{T.yeniden}</button>
+      <button type="button" class="text-sm underline text-klinik-yesil py-2" data-kodsuz hidden>{T.kodsuz}</button>
+    </div>
+    <p class="min-h-[1.4em] text-sm text-gray-500" role="status" aria-live="polite" data-mesaj></p>
+    <button type="button" data-kod-gonder class="w-full bg-klinik-koyu text-white font-bold py-4 rounded-xl hover:bg-klinik-yesil transition-colors">{T.kodGonder}</button>
+    <button type="submit" data-gonder hidden class="w-full bg-klinik-koyu text-white font-bold py-4 rounded-xl hover:bg-klinik-yesil transition-colors">{T.gonder}</button>
+  </form>
+  <div hidden data-tamam class="text-center py-10">
+    <p class="text-2xl font-extrabold text-klinik-yesil mb-2">{T.tamamB}</p>
+    <p class="text-gray-600">{T.tamam}</p>
+  </div>
+</div>
+
+<script>
+  const API = 'https://dentgoo.app/api/randevu';
+  document.querySelectorAll<HTMLElement>('[data-rf]').forEach((kok) => {
+    const form = kok.querySelector('form')!;
+    const dil = kok.dataset.dil || 'tr';
+    const M = JSON.parse(kok.dataset.m || '{}');
+    const $ = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
+    const trCep = (t: string) => /^(\+?90|0)?5\d{9}$/.test(t.replace(/\D/g, '').replace(/^0090/, '90'));
+    const yabanciTel = (t: string) => /^\+?\d[\d\s()-]{7,18}$/.test(t.trim()) && t.replace(/\D/g, '').length >= 9;
+    const mesaj = (m: string, tur = '') => { const p = $('[data-mesaj]'); p.textContent = m; p.className = `min-h-[1.4em] text-sm ${tur === 'hata' ? 'text-red-700' : tur === 'iyi' ? 'text-klinik-yesil' : 'text-gray-500'}`; };
+    let acilis = 0;
+    form.addEventListener('focusin', () => { acilis = acilis || Date.now(); });
+    const tuzak = () => ({ web: String(new FormData(form).get('web') || ''), sure: acilis ? Date.now() - acilis : 0 });
+    const kaynak = () => { try { return JSON.parse(localStorage.getItem('ykaynak') || 'null') || {}; } catch { return {}; } };
+    let zaman: ReturnType<typeof setTimeout>;
+    const istek = async (islem: string, govde: object) => {
+      const r = await fetch(`${API}?islem=${islem}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(govde) });
+      let b: any = {};
+      try { b = await r.json(); } catch {}
+      if (!r.ok) throw new Error((dil === 'tr' && b.error) || M.hata);
+      return b;
+    };
+    const alanlar = () => {
+      const f = new FormData(form);
+      return { ad: String(f.get('ad') || '').trim(), tel: String(f.get('tel') || '').trim(), klinik: String(f.get('klinik') || ''), tedavi: String(f.get('tedavi') || ''), gun: String(f.get('gun') || ''), not: String(f.get('not') || ''), kvkk: Boolean(f.get('kvkk')), kod: String(f.get('kod') || '').trim() };
+    };
+    const kontrol = (a: ReturnType<typeof alanlar>) => {
+      if (a.ad.length < 3) return M.adH;
+      if (dil === 'tr' ? !(trCep(a.tel) || (a.tel.trim().startsWith('+') && yabanciTel(a.tel))) : !(trCep(a.tel) || yabanciTel(a.tel))) return M.telH;
+      if (!a.klinik) return M.klinikH;
+      if (!a.kvkk) return M.kvkkH;
+      return '';
+    };
+    const gonder = async (kodsuz: boolean) => {
+      const a = alanlar(); const h = kontrol(a); if (h) return mesaj(h, 'hata');
+      if (!kodsuz && !/^\d{6}$/.test(a.kod)) return mesaj(M.kodH, 'hata');
+      const k = kaynak();
+      mesaj(M.gidiyor);
+      try {
+        await istek('talep', { ...a, not: dil !== 'tr' ? `[${dil.toUpperCase()}] ${a.not}`.trim() : a.not, dil, kod: kodsuz ? '' : a.kod, s: k.s || '', c: k.c || '', w: 'aplus', ...tuzak() });
+        clearTimeout(zaman);
+        document.dispatchEvent(new CustomEvent('takip', { detail: { t: 'form', el: form } }));
+        form.hidden = true;
+        $('[data-tamam]').hidden = false;
+      } catch (e: any) { mesaj(e.message, 'hata'); }
+    };
+    const kodGonder = async () => {
+      const a = alanlar(); const h = kontrol(a); if (h) return mesaj(h, 'hata');
+      if (!trCep(a.tel)) return gonder(true); // yurt dışı numaraya SMS kodu gitmez
+      const btn = $<HTMLButtonElement>('[data-kod-gonder]'); btn.disabled = true; mesaj(M.kodGidiyor);
+      try {
+        await istek('kod', { tel: a.tel, ...tuzak() });
+        $('[data-kod-alani]').hidden = false; btn.hidden = true; $('[data-gonder]').hidden = false;
+        $<HTMLInputElement>('[name=kod]').focus();
+        mesaj(M.kodGitti, 'iyi');
+        clearTimeout(zaman); zaman = setTimeout(() => { $('[data-kodsuz]').hidden = false; $('[data-yeniden]').hidden = false; }, 30000);
+      } catch (e: any) { mesaj(e.message, 'hata'); $('[data-kod-alani]').hidden = false; $('[data-kodsuz]').hidden = false; } finally { btn.disabled = false; }
+    };
+    $('[data-kod-gonder]').addEventListener('click', kodGonder);
+    $('[data-yeniden]').addEventListener('click', kodGonder);
+    $('[data-kodsuz]').addEventListener('click', () => gonder(true));
+    form.addEventListener('submit', (e) => { e.preventDefault(); gonder(false); });
+  });
+</script>
