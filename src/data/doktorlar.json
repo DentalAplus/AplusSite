@@ -111,6 +111,65 @@
     }
   },
   {
+    "id": "turan-ozturk",
+    "isim": "Uzm. Dt. Turan Öztürk",
+    "resim": "/images/doktorlar/turan-ozturk.jpg",
+    "klinikler": [
+      "catalca"
+    ],
+    "calisma": [
+      {
+        "id": "catalca",
+        "gunler": [
+          "Çarşamba",
+          "Perşembe"
+        ]
+      }
+    ],
+    "uzmanlik_alanlari": [
+      "apikal-rezeksiyon",
+      "dis-cekimi",
+      "gomulu-dis",
+      "cene-cerrahisi",
+      "implant",
+      "all-on-four",
+      "all-on-six",
+      "frenektomi"
+    ],
+    "unvan": {
+      "tr": "Ağız ve Çene Cerrahisi Uzmanı",
+      "en": "Oral and Maxillofacial Surgeon",
+      "de": "Facharzt für Mund-, Kiefer- und Gesichtschirurgie",
+      "bg": "Специалист по лицево-челюстна хирургия"
+    },
+    "alt_unvan": {
+      "tr": "İmplant ve Çene Cerrahisi",
+      "en": "Implant & Jaw Surgery",
+      "de": "Implantat- & Kieferchirurgie",
+      "bg": "Имплантна и челюстна хирургия"
+    },
+    "ozgecmis": {
+      "tr": "",
+      "en": "",
+      "de": "",
+      "bg": ""
+    },
+    "dernekler": {
+      "tr": [
+        "Türk Diş Hekimleri Birliği"
+      ],
+      "en": [
+        "Turkish Dental Association"
+      ],
+      "de": [
+        "Türkischer Zahnärzteverband"
+      ],
+      "bg": [
+        "Турска дентална асоциация"
+      ]
+    }
+  },
+  {
     "id": "ugur-alpar",
     "isim": "Uzm. Dt. Uğur Alpar",
     "resim": "/images/doktorlar/ugur-alpar.jpg",
