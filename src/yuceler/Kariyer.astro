@@ -1,0 +1,365 @@
+---
+// Kariyer: açık iş ilanları (ERP'den canlı) + hekim / personel başvuru formu.
+// Başvurular ERP → İK & Hakediş → İş Başvuruları'na gider; yalnızca yönetici ve İK görür.
+import { klinikler } from './data/klinikler-tum.js';
+interface Props { site?: 'yucelerdis' | 'aplus' }
+const { site = 'aplus' } = Astro.props;
+---
+<section class="kr" id="kariyer-arac" data-site={site}>
+  <div class="kr-ic">
+    <section class="kr-ilanlar" aria-labelledby="kr-ilan-bas">
+      <h2 id="kr-ilan-bas">Açık pozisyonlar</h2>
+      <div class="kr-filtre" role="group" aria-label="İlanları süz">
+        <button type="button" class="secili" data-f="hepsi" aria-pressed="true">Tümü</button>
+        <button type="button" data-f="hekim" aria-pressed="false">Hekim</button>
+        <button type="button" data-f="personel" aria-pressed="false">Personel</button>
+        <select data-fk aria-label="Klinik">
+          <option value="">Tüm klinikler</option>
+          {klinikler.map((k) => <option value={k.id}>{k.ad}</option>)}
+        </select>
+      </div>
+      <div class="kr-liste" data-liste aria-live="polite"><p class="kr-bos">İlanlar yükleniyor…</p></div>
+      <p class="kr-genel">Aradığınız pozisyonu göremediniz mi? <a href="#kr-form" data-genel>Genel başvuru yapın</a>, uygun bir pozisyon açıldığında sizi arayalım.</p>
+    </section>
+
+    <section class="kr-form-kutu" id="kr-form" aria-labelledby="kr-form-bas">
+      <h2 id="kr-form-bas">Başvuru formu</h2>
+      <p class="kr-secili" data-secili hidden></p>
+      <form data-form novalidate>
+        <fieldset class="kr-tur">
+          <legend>Hangi alanda başvuruyorsunuz?</legend>
+          <label><input type="radio" name="tur" value="personel" checked /> <span>Personel<small>asistan, banko, müdür, temizlik, aşçı, şoför…</small></span></label>
+          <label><input type="radio" name="tur" value="hekim" /> <span>Hekim<small>diş hekimi, uzman, doktora</small></span></label>
+        </fieldset>
+
+        <div class="kr-izgara">
+          <label>Ad soyad<input name="ad" autocomplete="name" required maxlength="80" /></label>
+          <label>Cep telefonu<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required /></label>
+          <label class="kr-genis">E-posta <span class="ist">(isteğe bağlı)</span><input name="eposta" type="email" autocomplete="email" maxlength="120" /></label>
+
+          <!-- Personel -->
+          <label data-personel>Pozisyon<select name="pozisyon" data-sec="pozisyon"><option value="">Seçin…</option></select></label>
+          <label data-personel data-diger hidden>Pozisyon adı<input name="pozisyonDiger" maxlength="80" /></label>
+          <label data-personel>Bu işte deneyiminiz<select name="deneyim" data-yil></select></label>
+          <label data-personel>Eğitim durumu<select name="egitim" data-sec="egitim"><option value="">Seçin…</option></select></label>
+          <label data-personel>Sertifika <span class="ist">(varsa)</span><input name="sertifika" maxlength="200" placeholder="ör. Diş hekimi asistanlığı" /></label>
+          <label data-personel data-ehliyet hidden>Ehliyet sınıfı<input name="ehliyet" maxlength="30" placeholder="ör. B, D" /></label>
+
+          <!-- Hekim -->
+          <label data-hekim hidden>Ünvan<select name="unvan" data-sec="unvan"><option value="">Seçin…</option></select></label>
+          <label data-hekim hidden>Uzmanlık dalı<select name="uzmanlik" data-sec="uzmanlik"><option value="">Seçin…</option></select></label>
+          <label data-hekim hidden>Mezun olduğunuz fakülte<input name="fakulte" maxlength="120" /></label>
+          <label data-hekim hidden>Mezuniyet yılı<input name="mezuniyet" inputmode="numeric" maxlength="4" placeholder="ör. 2015" /></label>
+          <label data-hekim hidden>Mesleki deneyim<select name="deneyim" data-yil disabled></select></label>
+          <label data-hekim data-uzm-den hidden>Uzmanlıkta deneyim<select name="uzmanlikDeneyim" data-yil disabled></select></label>
+          <label data-hekim hidden>İmplant deneyimi<select name="implant" data-sec="implant"><option value="">Seçin…</option></select></label>
+
+          <label>Çalışma şekli<select name="calisma" data-sec="calisma"></select></label>
+          <label>Ne zaman başlayabilirsiniz?<select name="baslama" data-sec="baslama"></select></label>
+        </div>
+
+        <fieldset class="kr-klinik">
+          <legend>Çalışmak istediğiniz klinikler <span class="ist">(birden fazla seçebilirsiniz)</span></legend>
+          {klinikler.map((k) => <label><input type="checkbox" name="klinik" value={k.id} /> {k.ad}</label>)}
+        </fieldset>
+
+        <label class="kr-dosya">CV dosyanız <span class="ist">(PDF, Word ya da fotoğraf, en fazla 3 MB)</span>
+          <input name="cv" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp" required />
+        </label>
+        <label class="kr-genis">Eklemek istedikleriniz <span class="ist">(isteğe bağlı)</span><textarea name="not" rows="3" maxlength="1500"></textarea></label>
+
+        <input type="text" name="web" tabindex="-1" autocomplete="off" class="kr-tuzak" aria-hidden="true" />
+        <label class="kr-onay"><input type="checkbox" name="kvkk" /> <span>Kişisel verilerimin (CV dahil) yalnızca iş başvurumun değerlendirilmesi amacıyla işlenmesini ve en fazla 1 yıl saklanmasını kabul ediyorum. <a href="/tr/kvkk" target="_blank">KVKK aydınlatma metni</a></span></label>
+
+        <div class="kr-kod" data-kod-alani hidden>
+          <label>SMS onay kodu<input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 haneli kod" /></label>
+        </div>
+        <p class="kr-mesaj" data-mesaj role="status"></p>
+        <div class="kr-dugmeler">
+          <button type="button" class="kr-ana" data-kod-gonder>Telefonumu doğrula</button>
+          <button type="button" class="kr-ana" data-gonder hidden>Başvurumu gönder</button>
+          <button type="button" class="kr-ikincil" data-yeniden hidden>Kodu tekrar gönder</button>
+          <button type="button" class="kr-ikincil" data-kodsuz hidden>Kod gelmedi, kodsuz gönder</button>
+        </div>
+      </form>
+      <div class="kr-tamam" data-tamam hidden tabindex="-1">
+        <h3>Başvurunuz bize ulaştı</h3>
+        <p>Teşekkür ederiz. İnsan kaynakları ekibimiz başvurunuzu inceleyecek; uygun bulunursa sizi arayacağız.</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<style is:global>
+.kr [hidden] { display: none !important; }
+/* A Plus sitesinde yucelerdis değişkenleri yok: burada tanımlı */
+.kr { --gen: 1200px; --kenar: clamp(16px, 3.2vw, 40px); --lacivert: #0f2a4a; --cizgi: #dbe3ec; --soluk: #56677d; --yazi: #1b2738; --r: 14px; --r-buyuk: 24px; font-size: 17px; line-height: 1.6; color: var(--yazi); }
+.kr a { color: var(--lacivert); text-decoration: underline; font-weight: 700; }
+.kr { max-width: var(--gen); margin: 0 auto; padding: 0 var(--kenar) 72px; }
+.kr-ic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: start; }
+@media (max-width: 960px) { .kr-ic { grid-template-columns: 1fr; } }
+.kr h2 { margin: 0 0 14px; font-size: 28px; color: var(--lacivert); }
+.kr-filtre { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.kr-filtre button, .kr-filtre select { min-height: 40px; border: 1px solid var(--cizgi); background: #fff; color: var(--lacivert); border-radius: 999px; padding: 6px 16px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.kr-filtre button.secili { background: var(--lacivert); color: #fff; border-color: var(--lacivert); }
+.kr-liste { display: grid; gap: 12px; }
+.kr-bos { color: var(--soluk); margin: 0; }
+.kr-ilan { background: #fff; border: 1px solid var(--cizgi); border-radius: var(--r); padding: 18px 20px; }
+.kr-ilan h3 { margin: 0; font-size: 20px; color: var(--lacivert); }
+.kr-ilan .ust { margin: 4px 0 8px; color: var(--soluk); font-size: 15px; }
+.kr-ilan details { margin-top: 6px; }
+.kr-ilan summary { cursor: pointer; font-weight: 700; color: var(--lacivert); min-height: 32px; display: inline-flex; align-items: center; }
+.kr-ilan .metin { white-space: pre-line; margin: 6px 0 0; }
+.kr-ilan .basvur { margin-top: 12px; min-height: 44px; border: 0; border-radius: 999px; padding: 10px 22px; background: var(--lacivert); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.kr-genel { margin-top: 18px; color: var(--soluk); }
+.kr-form-kutu { background: #fff; border: 1px solid var(--cizgi); border-radius: var(--r-buyuk); padding: clamp(18px, 3vw, 32px); scroll-margin-top: 90px; }
+.kr-secili { background: #eef3f9; border-radius: 12px; padding: 10px 14px; font-weight: 700; color: var(--lacivert); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.kr-secili button { border: 0; background: none; color: var(--soluk); font: inherit; text-decoration: underline; cursor: pointer; min-height: 32px; }
+.kr fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.kr legend { font-weight: 800; color: var(--lacivert); margin-bottom: 8px; }
+.kr-tur { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kr-tur label { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--cizgi); border-radius: 14px; padding: 12px 14px; cursor: pointer; font-weight: 800; color: var(--lacivert); }
+.kr-tur label:has(input:checked) { border-color: var(--lacivert); background: #f3f7fc; }
+.kr-tur small { display: block; font-weight: 500; color: var(--soluk); font-size: 13.5px; }
+.kr-tur input { margin-top: 5px; }
+.kr-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-bottom: 16px; }
+@media (max-width: 560px) { .kr-izgara, .kr-tur { grid-template-columns: 1fr; } }
+.kr label { font-weight: 700; font-size: 15px; color: var(--yazi); }
+.kr-genis { grid-column: 1 / -1; display: block; }
+.kr-izgara label { display: block; }
+.kr-izgara [hidden] { display: none; }
+.kr input:not([type=radio]):not([type=checkbox]):not([type=file]), .kr select, .kr textarea { display: block; width: 100%; margin-top: 4px; min-height: 46px; border: 1px solid #b9c6d6; border-radius: 12px; padding: 10px 12px; font: inherit; font-weight: 500; background: #fff; color: var(--yazi); }
+.kr textarea { min-height: 90px; }
+.kr .ist { font-weight: 500; color: var(--soluk); }
+.kr-klinik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .kr-klinik { grid-template-columns: 1fr 1fr; } }
+.kr-klinik legend { grid-column: 1 / -1; }
+.kr-klinik label { display: flex; gap: 8px; align-items: center; min-height: 44px; border: 1px solid var(--cizgi); border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+.kr-klinik label:has(input:checked) { border-color: var(--lacivert); background: #f3f7fc; }
+.kr-dosya { display: block; margin-bottom: 14px; }
+.kr-dosya input { display: block; margin-top: 6px; width: 100%; min-height: 46px; padding: 8px; border: 1px dashed #9fb0c4; border-radius: 12px; background: #fafcfe; font: inherit; }
+.kr-onay { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-weight: 500 !important; font-size: 14.5px !important; color: var(--soluk) !important; }
+.kr-onay input { margin-top: 5px; width: 20px; height: 20px; flex: none; }
+.kr-tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.kr-kod { max-width: 260px; margin-bottom: 8px; }
+.kr-mesaj { min-height: 24px; margin: 6px 0; font-weight: 700; }
+.kr-mesaj.hata { color: #b42318; }
+.kr-mesaj.iyi { color: #11713f; }
+.kr-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; }
+.kr-ana { min-height: 50px; border: 0; border-radius: 999px; padding: 12px 26px; background: #11713f; color: #fff; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; }
+.kr-ana:disabled { opacity: .6; cursor: wait; }
+.kr-ikincil { min-height: 44px; border: 1px solid var(--cizgi); border-radius: 999px; padding: 8px 18px; background: #fff; color: var(--lacivert); font: inherit; font-weight: 700; cursor: pointer; }
+.kr-tamam { text-align: center; padding: 28px 8px; }
+.kr-tamam h3 { font-size: 26px; color: #11713f; margin: 0 0 8px; }
+</style>
+
+<script>
+  const API = 'https://dentgoo.app/api/kariyer';
+  const kok = document.getElementById('kariyer-arac');
+  if (kok) {
+    const site = kok.dataset.site === 'aplus' ? 'aplus' : 'yucelerdis';
+    const $ = (q) => kok.querySelector(q);
+    const $$ = (q) => [...kok.querySelectorAll(q)];
+    const form = $('[data-form]');
+    const f$ = (q) => form.querySelector(q);
+    const acilis = Date.now();
+    let sec = null; // seçenekler (ERP'den)
+    let ilanlar = [];
+    let seciliIlan = null;
+    let filtre = { tur: 'hepsi', klinik: '' };
+
+    const mesaj = (m, tur = '') => { const p = f$('[data-mesaj]'); p.textContent = m; p.className = `kr-mesaj ${tur}`; };
+    const el = (tag, cls, metin) => { const e = document.createElement(tag); if (cls) e.className = cls; if (metin !== undefined) e.textContent = metin; return e; };
+    const tarihYaz = (iso) => { try { return new Date(`${iso}T12:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return iso; } };
+
+    // Seçenek kutularını doldur
+    const doldur = () => {
+      $$('select[data-sec]').forEach((s) => {
+        const liste = sec?.[s.dataset.sec] || {};
+        const bosVar = s.querySelector('option[value=""]');
+        s.querySelectorAll('option:not([value=""])').forEach((o) => o.remove());
+        Object.entries(liste).forEach(([k, v]) => { const o = el('option', '', v); o.value = k; s.append(o); });
+        if (!bosVar && s.options.length) s.selectedIndex = 0;
+      });
+      $$('select[data-yil]').forEach((s) => {
+        s.innerHTML = '';
+        const b = el('option', '', 'Seçin…'); b.value = ''; s.append(b);
+        const o0 = el('option', '', 'Deneyimim yok / 1 yıldan az'); o0.value = '0'; s.append(o0);
+        for (let i = 1; i <= 30; i += 1) { const o = el('option', '', i === 30 ? '30 yıl ve üzeri' : `${i} yıl`); o.value = String(i); s.append(o); }
+      });
+    };
+
+    // Hekim / personel alanlarını göster
+    const turGoster = () => {
+      const tur = form.tur.value;
+      $$('[data-hekim]').forEach((x) => { x.hidden = tur !== 'hekim'; x.querySelectorAll('select,input').forEach((i) => { i.disabled = tur !== 'hekim'; }); });
+      $$('[data-personel]').forEach((x) => { x.hidden = tur !== 'personel'; x.querySelectorAll('select,input').forEach((i) => { i.disabled = tur !== 'personel'; }); });
+      ekGoster();
+    };
+    const ekGoster = () => {
+      const tur = form.tur.value;
+      const poz = f$('[name=pozisyon]').value;
+      f$('[data-diger]').hidden = !(tur === 'personel' && poz === 'diger');
+      f$('[data-ehliyet]').hidden = !(tur === 'personel' && poz === 'sofor');
+      const uz = f$('[name=uzmanlik]').value;
+      f$('[data-uzm-den]').hidden = !(tur === 'hekim' && uz && uz !== 'yok');
+    };
+    form.addEventListener('change', (e) => { if (e.target.name === 'tur') turGoster(); else ekGoster(); });
+
+    // İlana başvur → formu o ilanla doldur
+    const ilanSec = (i) => {
+      seciliIlan = i;
+      const k = $('[data-secili]');
+      if (!i) { k.hidden = true; return; }
+      k.hidden = false; k.innerHTML = '';
+      k.append(el('span', '', `Başvurulan ilan: ${i.ad} – ${i.klinikAd}`));
+      const x = el('button', '', 'Genel başvuruya çevir'); x.type = 'button'; x.addEventListener('click', () => ilanSec(null)); k.append(x);
+      form.querySelector(`input[name=tur][value=${i.tur}]`).checked = true;
+      turGoster();
+      if (i.tur === 'personel' && i.pozisyon) f$('[name=pozisyon]').value = i.pozisyon;
+      if (i.tur === 'hekim') { if (i.unvan) f$('[name=unvan]').value = i.unvan; if (i.uzmanlik) f$('[name=uzmanlik]').value = i.uzmanlik; }
+      if (i.calisma) f$('[name=calisma]').value = i.calisma;
+      $$('input[name=klinik]').forEach((c) => { if (c.value === i.klinik) c.checked = true; });
+      ekGoster();
+      document.getElementById('kr-form').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => f$('[name=ad]').focus({ preventScroll: true }), 500);
+    };
+    $('[data-genel]').addEventListener('click', () => ilanSec(null));
+
+    // İlan listesi
+    const ciz = () => {
+      const kap = $('[data-liste]'); kap.innerHTML = '';
+      const liste = ilanlar.filter((i) => (filtre.tur === 'hepsi' || i.tur === filtre.tur) && (!filtre.klinik || i.klinik === filtre.klinik));
+      if (!liste.length) { kap.append(el('p', 'kr-bos', ilanlar.length ? 'Bu seçimde açık ilan yok.' : 'Şu an açık ilanımız yok. Aşağıdan genel başvuru yapabilirsiniz.')); return; }
+      liste.forEach((i) => {
+        const a = el('article', 'kr-ilan');
+        a.append(el('h3', '', `${i.ad} – ${i.klinikAd}`));
+        a.append(el('p', 'ust', [i.tur === 'hekim' ? 'Hekim' : 'Personel', sec?.calisma?.[i.calisma], i.sonTarih ? `Son başvuru: ${tarihYaz(i.sonTarih)}` : ''].filter(Boolean).join(' · ')));
+        if (i.aciklama || i.nitelikler) {
+          const d = el('details'); d.append(el('summary', '', 'İlan ayrıntıları'));
+          if (i.aciklama) { d.append(el('strong', '', 'İş tanımı')); d.append(el('p', 'metin', i.aciklama)); }
+          if (i.nitelikler) { d.append(el('strong', '', 'Aranan nitelikler')); d.append(el('p', 'metin', i.nitelikler)); }
+          a.append(d);
+        }
+        const b = el('button', 'basvur', 'Bu ilana başvur'); b.type = 'button'; b.addEventListener('click', () => ilanSec(i)); a.append(b);
+        kap.append(a);
+      });
+    };
+    $$('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      filtre.tur = b.dataset.f;
+      $$('[data-f]').forEach((x) => { x.classList.toggle('secili', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      ciz();
+    }));
+    $('[data-fk]').addEventListener('change', (e) => { filtre.klinik = e.target.value; ciz(); });
+
+    // Google iş ilanları (JobPosting) verisi
+    const isVerisi = () => {
+      const adres = Object.fromEntries([...$$('input[name=klinik]')].map((c) => [c.value, c.parentElement.textContent.trim()]));
+      const veri = ilanlar.map((i) => ({
+        '@context': 'https://schema.org', '@type': 'JobPosting',
+        title: `${i.ad} – ${i.klinikAd}`,
+        description: [i.aciklama, i.nitelikler].filter(Boolean).join('\n\n') || `${i.klinikAd} kliniğimiz için ${i.ad} arıyoruz.`,
+        datePosted: (i.yayin || '').slice(0, 10),
+        ...(i.sonTarih ? { validThrough: `${i.sonTarih}T23:59:59+03:00` } : {}),
+        employmentType: i.calisma === 'yari' ? 'PART_TIME' : 'FULL_TIME',
+        hiringOrganization: { '@type': 'Organization', name: site === 'aplus' ? 'Dental Implant Clinic A Plus' : 'Yüceler Ağız ve Diş Sağlığı Polikliniği', sameAs: location.origin },
+        jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: adres[i.klinik] || i.klinikAd, addressCountry: 'TR' } },
+        directApply: true
+      }));
+      if (!veri.length) return;
+      const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(veri); document.head.append(s);
+    };
+
+    fetch(`${API}?islem=ilanlar`).then((r) => r.json()).then((b) => {
+      sec = b.secenekler; ilanlar = b.ilanlar || [];
+      doldur(); turGoster(); ciz(); isVerisi();
+      const id = new URLSearchParams(location.search).get('ilan');
+      if (id) { const i = ilanlar.find((x) => x.id === id); if (i) ilanSec(i); }
+    }).catch(() => {
+      $('[data-liste]').innerHTML = '';
+      $('[data-liste]').append(el('p', 'kr-bos', 'İlanlar şu an yüklenemedi. Genel başvuru formunu kullanabilirsiniz.'));
+      mesaj('Form şu an çalışmıyor olabilir. Lütfen daha sonra tekrar deneyin ya da kliniğimizi arayın.', 'hata');
+    });
+
+    // Gönderim
+    const trCep = (t) => /^(90|0)?5\d{9}$/.test(String(t).replace(/\D/g, '').replace(/^0090/, '90'));
+    const istek = async (islem, govde) => {
+      const r = await fetch(`${API}?islem=${islem}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(govde) });
+      let b = {}; try { b = await r.json(); } catch {}
+      if (!r.ok) throw new Error(b.error || 'Şu an gönderilemedi, lütfen daha sonra tekrar deneyin.');
+      return b;
+    };
+    const dosyaOku = (file) => new Promise((ok, red) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = () => red(new Error('Dosya okunamadı.')); fr.readAsDataURL(file); });
+    const MAX = 3 * 1024 * 1024;
+
+    const alanlar = () => {
+      const d = new FormData(form);
+      const g = (k) => String(d.get(k) || '').trim();
+      return {
+        tur: g('tur'), ad: g('ad'), tel: g('tel'), eposta: g('eposta'), kod: g('kod'), not: g('not'),
+        klinikler: d.getAll('klinik').map(String), calisma: g('calisma'), baslama: g('baslama'),
+        pozisyon: g('pozisyon'), pozisyonDiger: g('pozisyonDiger'), egitim: g('egitim'), sertifika: g('sertifika'), ehliyet: g('ehliyet'),
+        unvan: g('unvan'), uzmanlik: g('uzmanlik'), fakulte: g('fakulte'), mezuniyet: g('mezuniyet'), implant: g('implant'),
+        deneyim: g('deneyim'), uzmanlikDeneyim: g('uzmanlikDeneyim'),
+        kvkk: Boolean(d.get('kvkk')), web: g('web')
+      };
+    };
+    const kontrol = (a) => {
+      if (a.ad.length < 3 || !a.ad.includes(' ')) return ['Lütfen adınızı ve soyadınızı yazın.', 'ad'];
+      if (!trCep(a.tel)) return ['Lütfen 05 ile başlayan cep telefonu numaranızı yazın.', 'tel'];
+      if (a.tur === 'personel' && !a.pozisyon) return ['Lütfen başvurduğunuz pozisyonu seçin.', 'pozisyon'];
+      if (a.tur === 'personel' && a.deneyim === '') return ['Lütfen bu işteki deneyiminizi seçin.', 'deneyim'];
+      if (a.tur === 'hekim' && !a.unvan) return ['Lütfen ünvanınızı seçin.', 'unvan'];
+      if (a.tur === 'hekim' && !a.uzmanlik) return ['Lütfen uzmanlık dalınızı seçin.', 'uzmanlik'];
+      if (a.tur === 'hekim' && a.deneyim === '') return ['Lütfen mesleki deneyiminizi seçin.', 'deneyim'];
+      if (!a.klinikler.length) return ['Çalışmak istediğiniz en az bir kliniği seçin.', 'klinik'];
+      const f = f$('[name=cv]').files[0];
+      if (!f) return ['Lütfen CV dosyanızı ekleyin.', 'cv'];
+      if (f.size > MAX) return ['CV dosyası en fazla 3 MB olabilir. Daha küçük bir dosya seçin (ör. PDF).', 'cv'];
+      if (!a.kvkk) return ['Devam etmek için KVKK onay kutusunu işaretleyin.', 'kvkk'];
+      return null;
+    };
+    const hataGoster = (h) => {
+      mesaj(h[0], 'hata');
+      const alan = form.querySelector(`[name=${h[1]}]:not([disabled])`);
+      if (alan) { alan.focus(); alan.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    };
+
+    let zaman;
+    const kodGonder = async () => {
+      const a = alanlar(); const h = kontrol(a); if (h) return hataGoster(h);
+      const btn = f$('[data-kod-gonder]'); btn.disabled = true; mesaj('Onay kodu gönderiliyor…');
+      try {
+        await istek('kod', { tel: a.tel, web: a.web, sure: Date.now() - acilis });
+        f$('[data-kod-alani]').hidden = false; btn.hidden = true; f$('[data-gonder]').hidden = false; f$('[name=kod]').focus();
+        mesaj('Telefonunuza 6 haneli bir kod gönderdik. Kodu yazıp "Başvurumu gönder"e basın.', 'iyi');
+        clearTimeout(zaman);
+        zaman = setTimeout(() => { f$('[data-kodsuz]').hidden = false; f$('[data-yeniden]').hidden = false; }, 30000);
+      } catch (e) {
+        mesaj(e.message, 'hata'); f$('[data-kod-alani]').hidden = false; f$('[data-kodsuz]').hidden = false; btn.hidden = true;
+      } finally { btn.disabled = false; }
+    };
+    const gonder = async (kodsuz) => {
+      const a = alanlar(); const h = kontrol(a); if (h) return hataGoster(h);
+      if (!kodsuz && !/^\d{6}$/.test(a.kod)) return mesaj('Lütfen SMS ile gelen 6 haneli kodu yazın.', 'hata');
+      const dugmeler = $$('.kr-dugmeler button'); dugmeler.forEach((b) => { b.disabled = true; });
+      mesaj('Başvurunuz gönderiliyor… (CV yükleniyor)');
+      try {
+        const f = f$('[name=cv]').files[0];
+        const dataUrl = await dosyaOku(f);
+        let k = {}; try { k = JSON.parse(localStorage.getItem('ykaynak') || 'null') || {}; } catch {}
+        await istek('basvuru', { ...a, kod: kodsuz ? '' : a.kod, ilanId: seciliIlan?.id || '', cv: { ad: f.name, dataUrl }, sure: Date.now() - acilis, w: site, s: k.s || '' });
+        clearTimeout(zaman);
+        form.hidden = true; $('[data-secili]').hidden = true;
+        const t = $('[data-tamam]'); t.hidden = false; t.focus();
+      } catch (e) {
+        mesaj(e.message, 'hata');
+      } finally { dugmeler.forEach((b) => { b.disabled = false; }); }
+    };
+    f$('[data-kod-gonder]').addEventListener('click', kodGonder);
+    f$('[data-yeniden]').addEventListener('click', () => { f$('[data-yeniden]').hidden = true; kodGonder(); });
+    f$('[data-gonder]').addEventListener('click', () => gonder(false));
+    f$('[data-kodsuz]').addEventListener('click', () => gonder(true));
+    f$('[name=cv]').addEventListener('change', (e) => { const f = e.target.files[0]; if (f && f.size > MAX) mesaj('Bu dosya 3 MB\'tan büyük. Lütfen daha küçük bir dosya seçin (ör. PDF).', 'hata'); else mesaj(''); });
+  }
+</script>
