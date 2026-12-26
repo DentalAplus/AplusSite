@@ -1,0 +1,74 @@
+---
+// "Ekibimize katılın" şeridi: ana sayfada (tüm ilanlar) ve klinik sayfalarında (yalnızca o kliniğin ilanları).
+// İlanlar ERP'den canlı okunur. Klinik sayfasında o klinikte açık ilan yoksa hiç görünmez.
+interface Props { klinik?: string; klinikAd?: string }
+const { klinik = '', klinikAd = '' } = Astro.props;
+---
+<aside class={`ks${klinik ? ' ks-klinik' : ''}`} data-ks data-klinik={klinik} data-klinik-ad={klinikAd} hidden={Boolean(klinik)} aria-label="Kariyer">
+  <div class="ks-ic">
+    <div class="ks-metin">
+      <p class="ks-ust">Kariyer</p>
+      <h2 data-ks-bas>{klinik ? `${klinikAd} kliniğimizde açık pozisyon var` : 'Ekibimize katılın'}</h2>
+      <p data-ks-alt>{klinik ? '' : 'Kliniklerimizde hekim ve personel arıyoruz. CV’nizi bırakın, uygun pozisyonda sizi arayalım.'}</p>
+      <ul class="ks-cip" data-ks-liste hidden></ul>
+    </div>
+    <a class="ks-btn" href={klinik ? '/tr/kariyer' : '/tr/kariyer#kr-form'} data-ks-btn>{klinik ? 'Başvur' : 'CV’nizi bırakın'}</a>
+  </div>
+</aside>
+
+<style is:global>
+.ks[hidden] { display: none !important; }
+/* A Plus: yucelerdis değişkenleri burada */
+.ks { --gen: 1200px; --kenar: clamp(16px, 3.2vw, 40px); --lacivert: #0f2a4a; --cizgi: #dbe3ec; --soluk: #56677d; --yazi: #1b2738; --r-buyuk: 24px; font-size: 17px; line-height: 1.6; }
+.ks { max-width: var(--gen); margin: 0 auto; padding: 32px var(--kenar) 56px; }
+.ks-ic { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; background: var(--lacivert); color: #fff; border-radius: var(--r-buyuk); padding: clamp(20px, 3vw, 34px) clamp(20px, 3.4vw, 44px); }
+.ks-klinik .ks-ic { background: #fff; color: var(--yazi); border: 1px solid var(--cizgi); }
+.ks-metin { flex: 1 1 420px; min-width: 0; }
+.ks-ust { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: #b9d98f; }
+.ks-klinik .ks-ust { color: #11713f; }
+.ks h2 { margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; color: inherit; }
+.ks-klinik h2 { color: var(--lacivert); }
+.ks-metin > p:not(.ks-ust) { margin: 8px 0 0; color: #d6e0ee; max-width: 62ch; }
+.ks-klinik .ks-metin > p:not(.ks-ust) { color: var(--soluk); }
+.ks-cip { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; }
+.ks-cip a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
+.ks-cip a:hover { background: rgba(255,255,255,.22); }
+.ks-klinik .ks-cip a { background: #eef3f9; color: var(--lacivert); }
+.ks-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 30px; border-radius: 999px; background: #fff; color: var(--lacivert); font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.ks-klinik .ks-btn { background: #11713f; color: #fff; }
+</style>
+
+<script>
+  document.querySelectorAll('[data-ks]').forEach((kutu) => {
+    const klinik = kutu.dataset.klinik;
+    const ad = kutu.dataset.klinikAd;
+    fetch('https://dentgoo.app/api/kariyer?islem=ilanlar').then((r) => r.json()).then((b) => {
+      const tum = b.ilanlar || [];
+      const ilanlar = klinik ? tum.filter((i) => i.klinik === klinik) : tum;
+      if (klinik && !ilanlar.length) return; // klinikte açık ilan yok: gösterme
+      kutu.hidden = false;
+      const liste = kutu.querySelector('[data-ks-liste]');
+      const bas = kutu.querySelector('[data-ks-bas]');
+      const alt = kutu.querySelector('[data-ks-alt]');
+      const btn = kutu.querySelector('[data-ks-btn]');
+      if (!ilanlar.length) return; // ana sayfa: ilan yoksa genel çağrı metni kalır
+      if (klinik) {
+        bas.textContent = ilanlar.length === 1 ? `${ad} kliniğimizde ${ilanlar[0].ad} arıyoruz` : `${ad} kliniğimizde ${ilanlar.length} açık pozisyon var`;
+        alt.textContent = 'Bu klinikte çalışmak isterseniz online başvurabilirsiniz.';
+        btn.href = ilanlar.length === 1 ? `/tr/kariyer?ilan=${encodeURIComponent(ilanlar[0].id)}#kr-form` : '/tr/kariyer';
+      } else {
+        alt.textContent = `Şu an ${ilanlar.length} açık pozisyonumuz var. Size uygun olana başvurun ya da genel başvuru yapın.`;
+        btn.textContent = 'Açık pozisyonlar';
+        btn.href = '/tr/kariyer';
+      }
+      ilanlar.slice(0, 6).forEach((i) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/tr/kariyer?ilan=${encodeURIComponent(i.id)}#kr-form`;
+        a.textContent = klinik ? i.ad : `${i.ad} · ${i.klinikAd}`;
+        li.append(a); liste.append(li);
+      });
+      liste.hidden = false;
+    }).catch(() => { if (!klinik) kutu.hidden = false; });
+  });
+</script>
