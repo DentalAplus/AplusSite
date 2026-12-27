@@ -1,6 +1,7 @@
 ---
 import RandevuFormu from '../../../components/RandevuFormu.astro';
 import MainLayout from '../../../layouts/MainLayout.astro';
+import KariyerSerit from '../../../yuceler/KariyerSerit.astro';
 import UygulayanDoktorlar from '../../../components/UygulayanDoktorlar.astro';
 
 // SEO için başlık ve açıklama (Sade ve güçlü)
@@ -186,6 +187,7 @@ const pageDescription = "Silivri'deki modern diş kliniğimizde uzman hekim kadr
   </section>
 
   <UygulayanDoktorlar filtre_tipi="klinik" filtre_degeri="silivri" />
+  <KariyerSerit klinik="silivri" klinikAd="Silivri" />
 
 
   <div class="h-16 md:hidden block"></div>

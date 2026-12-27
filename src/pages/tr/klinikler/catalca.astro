@@ -1,6 +1,7 @@
 ---
 import RandevuFormu from '../../../components/RandevuFormu.astro';
 import MainLayout from '../../../layouts/MainLayout.astro';
+import KariyerSerit from '../../../yuceler/KariyerSerit.astro';
 import UygulayanDoktorlar from '../../../components/UygulayanDoktorlar.astro';
 
 const pageTitle = "Çatalca Kliniği | Dental Implant Clinic A Plus";
@@ -138,6 +139,7 @@ const pageDescription = "Çatalca'daki modern diş kliniğimizde uzman hekim kad
   </section>
 
   <UygulayanDoktorlar filtre_tipi="klinik" filtre_degeri="catalca" />
+  <KariyerSerit klinik="catalca" klinikAd="Çatalca" />
 
 
   <div class="h-16 md:hidden block"></div>
