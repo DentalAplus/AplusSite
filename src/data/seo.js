@@ -46,5 +46,16 @@ export function baslikYap(ham) {
   if ((hepsi + ek).length <= 65) return hepsi + ek;
   if (parcalar.length > 1 && (parcalar[0] + ek).length <= 65) return parcalar[0] + ek;
   if (hepsi.length <= 65) return hepsi;
-  return parcalar[0];
+  const ilk = parcalar[0];
+  return ilk.length <= 65 ? ilk : ilk.slice(0, 65).replace(/\s+\S*$/, '');
+}
+
+// Açıklama en fazla 160 karakter: cümle sonunda, yoksa kelime sınırında kesilir
+export function aciklamaYap(ham) {
+  const t = String(ham || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= 160) return t;
+  const kes = t.slice(0, 160);
+  const nokta = Math.max(kes.lastIndexOf('. '), kes.lastIndexOf('! '), kes.lastIndexOf('? '));
+  if (nokta >= 90) return kes.slice(0, nokta + 1);
+  return kes.replace(/\s+\S*$/, '').replace(/[,;:–-]$/, '') + '…';
 }
